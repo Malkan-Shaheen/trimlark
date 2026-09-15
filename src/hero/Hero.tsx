@@ -18,6 +18,7 @@ interface HeroProps {
 }
 
 type HeroStep = 'profile' | 'contact';
+type SocialBrand = Platform | 'facebook' | 'x';
 
 const DEFAULT_ARTWORK = '/images/sanziq-hero-artwork.webp';
 
@@ -26,6 +27,15 @@ const PLATFORMS: ReadonlyArray<{ id: Platform; label: string }> = [
   { id: 'tiktok', label: 'TikTok' },
   { id: 'youtube', label: 'YouTube' },
   { id: 'snapchat', label: 'Snapchat' },
+];
+
+const SOCIAL_BANNER_ITEMS: ReadonlyArray<{ id: SocialBrand; label: string }> = [
+  { id: 'instagram', label: 'Instagram' },
+  { id: 'tiktok', label: 'TikTok' },
+  { id: 'snapchat', label: 'Snapchat' },
+  { id: 'facebook', label: 'Facebook' },
+  { id: 'x', label: 'X' },
+  { id: 'youtube', label: 'YouTube' },
 ];
 
 const COUNTRY_CODES = [
@@ -57,6 +67,16 @@ function PlatformIcon({ platform }: { platform: Platform }) {
   }
 }
 
+function SocialBannerIcon({ brand }: { brand: SocialBrand }) {
+  if (brand === 'facebook') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.75l.41-3.12H13.5V7.89c0-.9.25-1.51 1.55-1.51h1.66V3.59c-.29-.04-1.27-.12-2.42-.12-2.4 0-4.05 1.47-4.05 4.17v2.24H7.5V13h2.74v8h3.26Z" /></svg>;
+  }
+  if (brand === 'x') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2.25h3.37l-7.37 8.42 8.67 11.08h-6.79l-5.32-6.8-5.95 6.8H2.13l7.88-9.01L1.7 2.25h6.96l4.81 6.28 5.43-6.28Zm-1.18 17.47h1.87L7.64 4.17H5.63l12.09 15.55Z" /></svg>;
+  }
+  return <PlatformIcon platform={brand} />;
+}
+
 export const Hero = ({
   onAnalyze,
   isLoading = false,
@@ -66,6 +86,7 @@ export const Hero = ({
   const [username, setUsername] = useState('');
   const [inputError, setInputError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isDiscoveryMode, setIsDiscoveryMode] = useState(false);
   const [step, setStep] = useState<HeroStep>('profile');
   const [phone, setPhone] = useState('');
   const [countryCode, setCountryCode] = useState('+92');
@@ -75,6 +96,7 @@ export const Hero = ({
   const [isSendingResults, setIsSendingResults] = useState(false);
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const analyzerRef = useRef<HTMLDivElement>(null);
   const submitLock = useRef(false);
   const countryPickerRef = useRef<HTMLDivElement>(null);
   const busy = isLoading || isSubmitting;
@@ -82,6 +104,15 @@ export const Hero = ({
   const showError = (message: string) => {
     setInputError(message);
     inputRef.current?.focus();
+  };
+
+  const openProfileForm = () => {
+    setStep('profile');
+    setIsDiscoveryMode(true);
+    window.requestAnimationFrame(() => {
+      document.getElementById('hero-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.setTimeout(() => inputRef.current?.focus(), 350);
+    });
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -162,6 +193,7 @@ export const Hero = ({
 
   const closeSuccessModal = () => {
     setIsSuccessModalOpen(false);
+    setIsDiscoveryMode(false);
     setStep('profile');
     setUsername('');
     setPhone('');
@@ -192,7 +224,7 @@ export const Hero = ({
   const selectedCountry = COUNTRY_CODES.find((country) => country.code === countryCode) ?? COUNTRY_CODES[0];
 
   return (
-    <section id="hero-section" className="szh-hero" aria-labelledby="szh-title">
+    <section id="hero-section" className={`szh-hero${isDiscoveryMode ? ' szh-hero--form-mode' : ''}`} aria-labelledby="szh-title">
       <div className="szh-inner">
         <div className="szh-layout">
           <div className="szh-content">
@@ -201,17 +233,21 @@ export const Hero = ({
             </div>
 
             <h1 id="szh-title" className="szh-title">
-              <span>More than views.</span>
-              <span className="szh-title-accent">Your own product.</span>
+              <span>Turn your audience into</span>
+              <span className="szh-title-accent">a digital product.</span>
             </h1>
 
             <p className="szh-description">
-              We turn your expertise into a digital product built for your audience.
-              {' '}You approve every step. We handle the rest.
+              SANZIQ studies your expertise, content and audience, then develops a digital product your followers will genuinely want. You approve everything. We handle the rest.
             </p>
 
-            {step === 'profile' && (
-              <div id="hero-analyzer-box" className="szh-analyzer">
+            <button type="button" className="szh-discover" onClick={openProfileForm}>
+              <span>Discover My Product</span>
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+
+            {isDiscoveryMode && step === 'profile' && (
+              <div ref={analyzerRef} id="hero-analyzer-box" className="szh-analyzer">
                 <form onSubmit={handleSubmit} noValidate>
                 <fieldset className="szh-platforms" disabled={busy}>
                   <legend className="szh-sr-only">Choose your platform</legend>
@@ -275,7 +311,7 @@ export const Hero = ({
               </div>
             )}
 
-            {step === 'contact' && (
+            {isDiscoveryMode && step === 'contact' && (
               <div id="hero-analyzer-box" className="szh-contact-panel">
                 <p className="szh-contact-kicker">Your profile analysis is underway.</p>
                 <h2 className="szh-contact-title">Send results to:</h2>
@@ -347,6 +383,21 @@ export const Hero = ({
               Illustrative product concept, not a customer result.
             </figcaption>
           </figure>
+        </div>
+      </div>
+
+      <div className="szh-social-banner" aria-label="Creator platforms">
+        <div className="szh-social-track">
+          {[false, true].map((isDuplicate) => (
+            <div className="szh-social-group" aria-hidden={isDuplicate} key={String(isDuplicate)}>
+              {SOCIAL_BANNER_ITEMS.map(({ id, label }) => (
+                <div className={`szh-social-item szh-social-item--${id}`} key={id} role="img" aria-label={label} title={label}>
+                  <span className="szh-social-icon"><SocialBannerIcon brand={id} /></span>
+                  <span className="szh-social-name">{label}</span>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
 
