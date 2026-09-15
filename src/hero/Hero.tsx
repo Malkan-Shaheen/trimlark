@@ -72,6 +72,7 @@ export const Hero = ({
   const [isCountryPickerOpen, setIsCountryPickerOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [contactError, setContactError] = useState('');
+  const [isSendingResults, setIsSendingResults] = useState(false);
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const submitLock = useRef(false);
@@ -111,7 +112,7 @@ export const Hero = ({
     }
   };
 
-  const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleContactSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const phoneDigits = phone.replace(/\D/g, '');
     const fullPhoneLength = countryCode.replace(/\D/g, '').length + phoneDigits.length;
@@ -124,7 +125,26 @@ export const Hero = ({
       return;
     }
     setContactError('');
-    setIsSuccessModalOpen(true);
+    setIsSendingResults(true);
+    try {
+      const result = await fetch('/api/creator-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: username.trim().replace(/^@/, ''),
+          platform: selectedPlatform,
+          email: email.trim(),
+          phone: `${countryCode}${phoneDigits}`,
+        }),
+      });
+      const body = await result.json().catch(() => null) as { error?: string } | null;
+      if (!result.ok) throw new Error(body?.error ?? 'We could not send your details. Please try again.');
+      setIsSuccessModalOpen(true);
+    } catch (error) {
+      setContactError(error instanceof Error ? error.message : 'We could not send your details. Please try again.');
+    } finally {
+      setIsSendingResults(false);
+    }
   };
 
   const closeSuccessModal = () => {
@@ -270,7 +290,6 @@ export const Hero = ({
                         placeholder="300 123 4567"
                         autoComplete="tel-national"
                         inputMode="tel"
-                        pattern="[0-9 ()-]{6,18}"
                         required
                       />
                     </div>
@@ -291,9 +310,9 @@ export const Hero = ({
                     />
                   </label>
                   {contactError && <p className="szh-error" role="alert">{contactError}</p>}
-                  <button type="submit" className="szh-submit">
-                    <span>Send My Results</span>
-                    <ArrowRight size={18} aria-hidden="true" />
+                  <button type="submit" className="szh-submit" disabled={isSendingResults} aria-busy={isSendingResults}>
+                    <span>{isSendingResults ? 'Sending results...' : 'Send My Results'}</span>
+                    {isSendingResults ? <LoaderCircle size={18} className="szh-spinner" aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
                   </button>
                 </form>
               </div>

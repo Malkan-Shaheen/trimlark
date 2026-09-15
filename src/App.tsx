@@ -1,12 +1,22 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './hero/Hero';
 import { LandingSections } from './components/sanziq';
 import { LoginModal } from './components/LoginModal';
 import { Platform } from './types';
+import { AdminPanel } from './admin/AdminPanel';
 
 export default function App() {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [path, setPath] = useState(() => window.location.pathname);
+
+  useEffect(() => {
+    const updatePath = () => setPath(window.location.pathname);
+    window.addEventListener('popstate', updatePath);
+    return () => window.removeEventListener('popstate', updatePath);
+  }, []);
+
+  if (path.startsWith('/admin')) return <AdminPanel />;
 
   const handleAnalyze = (_username: string, _platform: Platform) => new Promise<void>((resolve) => {
     window.setTimeout(resolve, 1200);
