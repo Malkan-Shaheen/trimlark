@@ -5,6 +5,8 @@ import { creatorThankYouEmail } from '../emails/creatorThankYou';
 
 const allowedPlatforms = new Set(['instagram', 'tiktok', 'youtube', 'snapchat']);
 
+console.info('[creator-lead] Vercel function module loaded');
+
 /**
  * Vercel serverless function for the creator form.
  *
@@ -12,7 +14,16 @@ const allowedPlatforms = new Set(['instagram', 'tiktok', 'youtube', 'snapchat'])
  * static Vite build. This keeps the client request at /api/creator-lead.
  */
 export default async function handler(request: Request, response: Response) {
+  const requestId = crypto.randomUUID();
+  console.info('[creator-lead] Request received', {
+    requestId,
+    method: request.method,
+    url: request.url,
+    contentType: request.headers['content-type'],
+  });
+
   if (request.method !== 'POST') {
+    console.warn('[creator-lead] Unsupported request method', { requestId, method: request.method });
     response.setHeader('Allow', 'POST');
     return response.status(405).json({ error: 'Method not allowed.' });
   }
@@ -23,6 +34,7 @@ export default async function handler(request: Request, response: Response) {
   const validPhone = typeof phone === 'string' && /^\+[1-9]\d{6,14}$/.test(phone);
 
   if (!validUsername || !allowedPlatforms.has(platform) || !validEmail || !validPhone) {
+    console.warn('[creator-lead] Validation failed', { requestId, validUsername, validPlatform: allowedPlatforms.has(platform), validEmail, validPhone });
     return response.status(400).json({ error: 'Please check the submitted details and try again.' });
   }
 
@@ -31,11 +43,12 @@ export default async function handler(request: Request, response: Response) {
   const adminEmail = process.env.ADMIN_EMAIL;
 
   if (!apiKey || !from || !adminEmail) {
-    console.error('Email delivery is not configured. Set RESEND_API_KEY, RESEND_FROM_EMAIL, and ADMIN_EMAIL.');
+    console.error('[creator-lead] Email delivery is not configured', { requestId, hasApiKey: Boolean(apiKey), hasFrom: Boolean(from), hasAdminEmail: Boolean(adminEmail) });
     return response.status(503).json({ error: 'Results delivery is temporarily unavailable. Please try again later.' });
   }
 
   try {
+    console.info('[creator-lead] Sending Resend batch', { requestId, platform });
     const resend = new Resend(apiKey);
     const { error } = await resend.batch.send([
       {
@@ -64,13 +77,18 @@ export default async function handler(request: Request, response: Response) {
     ]);
 
     if (error) {
-      console.error('Resend rejected creator lead:', error.name, error.message);
+      console.error('[creator-lead] Resend rejected creator lead', { requestId, name: error.name, message: error.message });
       return response.status(502).json({ error: 'We could not send your details. Please try again.' });
     }
 
+    console.info('[creator-lead] Creator request sent', { requestId });
     return response.status(201).json({ ok: true });
   } catch (error) {
-    console.error('Creator lead delivery failed:', error instanceof Error ? error.name : 'UnknownError');
+    console.error('[creator-lead] Creator lead delivery failed', {
+      requestId,
+      name: error instanceof Error ? error.name : 'UnknownError',
+      message: error instanceof Error ? error.message : undefined,
+    });
     return response.status(500).json({ error: 'We could not send your details. Please try again.' });
   }
 }

@@ -127,6 +127,8 @@ export const Hero = ({
     setContactError('');
     setIsSendingResults(true);
     try {
+      const endpoint = '/api/creator-lead';
+      console.info('[SANZIQ lead] Submitting creator request', { endpoint, platform: selectedPlatform });
       const result = await fetch('/api/creator-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -137,10 +139,21 @@ export const Hero = ({
           phone: `${countryCode}${phoneDigits}`,
         }),
       });
-      const body = await result.json().catch(() => null) as { error?: string } | null;
+      const rawBody = await result.text();
+      let body: { error?: string } | null = null;
+      try { body = rawBody ? JSON.parse(rawBody) as { error?: string } : null; }
+      catch { /* The response was not JSON; its preview is logged below. */ }
+      console.info('[SANZIQ lead] API response', {
+        endpoint,
+        status: result.status,
+        statusText: result.statusText,
+        ok: result.ok,
+        body: body ?? rawBody.slice(0, 300),
+      });
       if (!result.ok) throw new Error(body?.error ?? 'We could not send your details. Please try again.');
       setIsSuccessModalOpen(true);
     } catch (error) {
+      console.error('[SANZIQ lead] Submission failed', error);
       setContactError(error instanceof Error ? error.message : 'We could not send your details. Please try again.');
     } finally {
       setIsSendingResults(false);
