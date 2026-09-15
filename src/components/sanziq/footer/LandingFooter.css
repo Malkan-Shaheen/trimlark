@@ -1,5 +1,11 @@
 ﻿.szl-footer { padding-block: 53px 27px; background: #191d1b; color: #f7f5ef; }
 .szl-footer-top { display: grid; grid-template-columns: 1fr 2.15fr 1.25fr; gap: 36px; }
+.szl-footer-top[data-szl-revealed='false'] { transform: translateY(42px); filter: blur(4px); }
+.szl-footer-brand[data-szl-revealed='false'] { transform: translateX(-28px); }
+.szl-footer-navigation[data-szl-revealed='false'] { transform: translateY(24px); }
+.szl-newsletter[data-szl-revealed='false'] { transform: translateX(28px); }
+.szl-footer-navigation { transition-delay: .1s !important; }
+.szl-newsletter { transition-delay: .18s !important; }
 .szl-wordmark { display: inline-block; font-family: var(--szl-serif); font-size: 31px; font-weight: 800; line-height: 1; letter-spacing: -.07em; }
 .szl-wordmark > span { color: #d1a749; }
 .szl-footer-brand > p { color: #e0bf76; font-size: 13px; line-height: 1.6; margin-top: 16px; }

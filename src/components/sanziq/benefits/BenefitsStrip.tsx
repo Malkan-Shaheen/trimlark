@@ -25,7 +25,7 @@ export function BenefitsStrip() {
       <h2 id="szl-benefits-heading" className="szl-sr-only">What you get with SANZIQ</h2>
       <div className="szl-container szl-benefits-grid">
         {BENEFITS.map(({ icon: Icon, title, text }) => (
-          <article className="szl-benefit" key={title}>
+          <article className="szl-benefit" data-szl-reveal key={title}>
             <span className="szl-benefit-icon"><Icon size={25} strokeWidth={1.8} aria-hidden="true" /></span>
             <div>
               <h3>{title}</h3>

@@ -41,14 +41,16 @@ export const EXAMPLE_PLANS: readonly PricingPlan[] = [
   },
 ];
 
-// Deliberately not fabricated endorsements or revenue claims.
-// Replace with approved customer quotes and set isExample: false for real stories.
+// The supplied portraits are paired with illustrative product scenarios, not
+// fabricated testimonials. Add approved social URLs before publishing them.
 export const EXAMPLE_STORIES: readonly CreatorStory[] = [
   {
     id: 'content-creator',
     quote: 'Your most-requested content could become your next product. Imagine your planning process, favorite prompts, and creative routines in one beautifully branded toolkit.',
     name: 'The content creator',
     role: 'Example idea: a content planning toolkit',
+    imageSrc: '/reviews/1.jpg',
+    imageAlt: 'Creator portrait',
     isExample: true,
   },
   {
@@ -56,6 +58,35 @@ export const EXAMPLE_STORIES: readonly CreatorStory[] = [
     quote: 'Turn the questions your audience asks every week into a practical guide. Bring your knowledge, keep your voice, and give your followers a clear next step.',
     name: 'The expert educator',
     role: 'Example idea: a step-by-step digital guide',
+    imageSrc: '/reviews/2.jpg',
+    imageAlt: 'Creator portrait',
+    isExample: true,
+  },
+  {
+    id: 'fitness-creator',
+    quote: 'Your practical routines can become a focused program that gives your audience a simple way to follow along, stay consistent, and make progress.',
+    name: 'The fitness creator',
+    role: 'Example idea: a guided training plan',
+    imageSrc: '/reviews/3.jpg',
+    imageAlt: 'Creator portrait',
+    isExample: true,
+  },
+  {
+    id: 'lifestyle-creator',
+    quote: 'The recommendations and rituals your followers save could become a beautiful resource they can return to whenever they need inspiration.',
+    name: 'The lifestyle creator',
+    role: 'Example idea: a curated lifestyle guide',
+    imageSrc: '/reviews/4.jpg',
+    imageAlt: 'Creator portrait',
+    isExample: true,
+  },
+  {
+    id: 'business-creator',
+    quote: 'Package the systems behind your work into useful templates and clear frameworks, so your audience can put your expertise into action.',
+    name: 'The business creator',
+    role: 'Example idea: a creator business toolkit',
+    imageSrc: '/reviews/5.jpg',
+    imageAlt: 'Creator portrait',
     isExample: true,
   },
 ];

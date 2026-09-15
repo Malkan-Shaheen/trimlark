@@ -52,19 +52,19 @@ export function LandingFooter({ groups, socialLinks, onSubscribe, copyrightYear 
   return (
     <footer className="szl-footer" aria-label="SANZIQ footer">
       <div className="szl-container">
-        <div className="szl-footer-top">
-          <div className="szl-footer-brand">
+        <div className="szl-footer-top" data-szl-reveal>
+          <div className="szl-footer-brand" data-szl-reveal>
             <span className="szl-wordmark">SANZIQ<span>.</span></span>
             <p>Turn your expertise<br />into what&apos;s next.</p>
             {socialLinks.length > 0 && <div className="szl-social-links">{socialLinks.map((link) => <a key={link.platform} href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`SANZIQ on ${link.platform === 'x' ? 'X' : link.platform}`}><SocialIcon platform={link.platform} /></a>)}</div>}
           </div>
-          <nav className="szl-footer-navigation" aria-label="Footer navigation">
+          <nav className="szl-footer-navigation" data-szl-reveal aria-label="Footer navigation">
             {groups.map((group) => <div className="szl-footer-group" key={group.title}>
               <h2>{group.title}</h2>
               <ul>{group.links.map((link) => <li key={link.label}>{link.href ? <a href={link.href}>{link.label}</a> : <span>{link.label}</span>}</li>)}</ul>
             </div>)}
           </nav>
-          <div className="szl-newsletter">
+          <div className="szl-newsletter" data-szl-reveal>
             <h2>Join our newsletter</h2>
             <form onSubmit={(event) => void subscribe(event)}>
               <label className="szl-sr-only" htmlFor={fieldId}>Your email address</label>

@@ -37,6 +37,8 @@ export interface CreatorStory {
   imageAlt?: string;
   /** Only populate a rating for a genuine, approved customer review. */
   rating?: 1 | 2 | 3 | 4 | 5;
+  /** Add verified profile URLs when a creator approves their story for publication. */
+  socials?: Partial<Record<'instagram' | 'tiktok' | 'snapchat', string>>;
   isExample?: boolean;
 }
 

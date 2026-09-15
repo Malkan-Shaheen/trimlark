@@ -5,6 +5,9 @@
 }
 .szl-benefits-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; }
 .szl-benefit { display: flex; align-items: center; gap: 17px; }
+.szl-benefit[data-szl-revealed='false'] { transform: translateY(34px) scale(.96); filter: blur(3px); }
+.szl-benefit:nth-child(2) { transition-delay: .12s; }
+.szl-benefit:nth-child(3) { transition-delay: .24s; }
 .szl-benefit + .szl-benefit { padding-left: 30px; border-left: 1px solid var(--szl-line); }
 .szl-benefit-icon {
   display: grid; place-items: center; flex: 0 0 56px; width: 56px; height: 56px;
