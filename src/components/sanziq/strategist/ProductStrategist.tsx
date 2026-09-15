@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChartNoAxesCombined, Compass, Lightbulb, ScanLine, Sparkles } from 'lucide-react';
+import { ArrowUpRight, ChartNoAxesCombined, Compass, Lightbulb, ScanLine } from 'lucide-react';
 import { AnalyzeAction } from '../shared/AnalyzeAction';
 import type { AnalysisActionOptions } from '../types';
 import './ProductStrategist.css';
@@ -21,13 +21,13 @@ export function ProductStrategist({ action }: { action: AnalysisActionOptions })
           <ul className="szl-capabilities" aria-label="Strategy tools">
             {CAPABILITIES.map(({ icon: Icon, text }, index) => <li key={text}><span>{String(index + 1).padStart(2, '0')}</span><Icon size={14} aria-hidden="true" />{text}</li>)}
           </ul>
-          <AnalyzeAction {...action} sparkle />
+          <AnalyzeAction {...action} />
         </div>
 
         <div className="szl-strategist-art" data-szl-reveal aria-hidden="true">
           <div className="szl-studio-label"><i /> LIVE CREATOR INTELLIGENCE</div>
           <div className="szl-studio-photo"><video src="/images/fb.mp4" autoPlay muted loop playsInline aria-label="Creator product preview" /><span>YOUR EXPERTISE.<br />YOUR PRODUCT.</span></div>
-          <div className="szl-studio-sticker">made for<br /><strong>your world</strong><Sparkles /></div>
+          <div className="szl-studio-sticker">made for<br /><strong>your world</strong></div>
           <div className="szl-studio-board">
             <div className="szl-studio-head"><span>SANZIQ <b>AI</b></span><span>01 / PRODUCT MAP</span></div>
             <div className="szl-studio-main">

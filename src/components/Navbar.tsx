@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 
 interface NavbarProps {
   onOpenLogin: () => void;
@@ -109,7 +109,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenLogin, onFocusAnalyzer }) 
                 id="nav-cta-analyze"
                 className="animate-gold-shimmer relative inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#C4911B] hover:bg-[#B38216] text-white font-medium text-xs tracking-normal transition-all duration-200 shadow-[0_4px_14px_rgba(196,145,27,0.3)] hover:shadow-[0_6px_20px_rgba(196,145,27,0.4)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-100" />
                 <span>Analyze My Profile</span>
               </button>
             </nav>
@@ -176,7 +175,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenLogin, onFocusAnalyzer }) 
                   }}
                   className="w-full py-3 rounded-full bg-[#C4911B] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm"
                 >
-                  <Sparkles className="w-4 h-4 text-amber-100" />
                   <span>Analyze My Profile</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>

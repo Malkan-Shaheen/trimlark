@@ -1,13 +1,12 @@
 ﻿'use client';
 
 import type { MouseEvent, ReactNode } from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { AnalysisActionOptions } from '../types';
 
 interface Props extends AnalysisActionOptions {
   children?: ReactNode;
   secondary?: boolean;
-  sparkle?: boolean;
   className?: string;
 }
 
@@ -17,7 +16,6 @@ export function AnalyzeAction({
   onStartAnalysis,
   children = 'Analyze My Profile',
   secondary = false,
-  sparkle = false,
   className = '',
 }: Props) {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -45,7 +43,6 @@ export function AnalyzeAction({
       href={`#${analyzerId}`}
       onClick={handleClick}
     >
-      {sparkle && <Sparkles size={16} aria-hidden="true" />}
       <span>{children}</span>
       {!secondary && <ArrowRight size={17} aria-hidden="true" />}
     </a>

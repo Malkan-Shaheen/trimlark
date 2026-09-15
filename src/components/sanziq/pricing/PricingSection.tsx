@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useRef, useState } from 'react';
-import { ArrowRight, Check, LoaderCircle, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, Check, LoaderCircle, Star } from 'lucide-react';
 import { AnalyzeAction } from '../shared/AnalyzeAction';
 import type { AnalysisActionOptions, PricingPlan } from '../types';
 import './PricingSection.css';
@@ -40,7 +40,7 @@ export function PricingSection({ plans, action, onChoosePlan }: Props) {
     <section id="pricing" className="szl-pricing" aria-labelledby="szl-pricing-heading">
       <div className="szl-container">
         <header className="szl-pricing-intro" data-szl-reveal>
-          <p className="szl-eyebrow"><Sparkles size={14} aria-hidden="true" /> A clear way to grow</p>
+          <p className="szl-eyebrow">A clear way to grow</p>
           <h2 id="szl-pricing-heading">Start where you are.<br /><em>Build what’s next.</em></h2>
           <p>Choose the level of support that fits your creator journey. Your voice and your product stay at the center.</p>
         </header>

@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowRight,
+  ChevronDown,
   Check,
-  Ghost,
   Instagram,
   LoaderCircle,
   PartyPopper,
-  Sparkles,
-  X,
   Youtube,
 } from 'lucide-react';
 import type { Platform } from '../types';
@@ -30,6 +28,16 @@ const PLATFORMS: ReadonlyArray<{ id: Platform; label: string }> = [
   { id: 'snapchat', label: 'Snapchat' },
 ];
 
+const COUNTRY_CODES = [
+  { code: '+92', short: 'PK', label: 'Pakistan' },
+  { code: '+1', short: 'US', label: 'United States / Canada' },
+  { code: '+44', short: 'GB', label: 'United Kingdom' },
+  { code: '+91', short: 'IN', label: 'India' },
+  { code: '+971', short: 'AE', label: 'United Arab Emirates' },
+  { code: '+966', short: 'SA', label: 'Saudi Arabia' },
+  { code: '+61', short: 'AU', label: 'Australia' },
+] as const;
+
 function PlatformIcon({ platform }: { platform: Platform }) {
   switch (platform) {
     case 'instagram':
@@ -37,7 +45,7 @@ function PlatformIcon({ platform }: { platform: Platform }) {
     case 'youtube':
       return <Youtube size={19} strokeWidth={2} />;
     case 'snapchat':
-      return <Ghost size={18} strokeWidth={1.7} />;
+      return <img src="/images/snap.svg" width="18" height="18" alt="" />;
     case 'tiktok':
       return (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -60,12 +68,14 @@ export const Hero = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [step, setStep] = useState<HeroStep>('profile');
   const [phone, setPhone] = useState('');
+  const [countryCode, setCountryCode] = useState('+92');
+  const [isCountryPickerOpen, setIsCountryPickerOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [contactError, setContactError] = useState('');
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const submitLock = useRef(false);
+  const countryPickerRef = useRef<HTMLDivElement>(null);
   const busy = isLoading || isSubmitting;
 
   const showError = (message: string) => {
@@ -103,8 +113,14 @@ export const Hero = ({
 
   const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const phoneDigits = phone.replace(/\D/g, '');
+    const fullPhoneLength = countryCode.replace(/\D/g, '').length + phoneDigits.length;
     if (!phone.trim() || !email.trim()) {
       setContactError('Enter both your phone number and email address.');
+      return;
+    }
+    if (!/^[\d\s()-]+$/.test(phone) || phoneDigits.length < 6 || phoneDigits.length > 14 || fullPhoneLength > 15) {
+      setContactError('Enter a valid phone number with 6–15 digits, including the country code.');
       return;
     }
     setContactError('');
@@ -122,7 +138,6 @@ export const Hero = ({
   useEffect(() => {
     if (!isSuccessModalOpen) return;
 
-    closeButtonRef.current?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') closeSuccessModal();
     };
@@ -130,13 +145,25 @@ export const Hero = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isSuccessModalOpen]);
 
+  useEffect(() => {
+    if (!isCountryPickerOpen) return;
+    const closeOnOutsidePress = (event: MouseEvent) => {
+      if (!countryPickerRef.current?.contains(event.target as Node)) setIsCountryPickerOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setIsCountryPickerOpen(false); };
+    window.addEventListener('mousedown', closeOnOutsidePress);
+    window.addEventListener('keydown', closeOnEscape);
+    return () => { window.removeEventListener('mousedown', closeOnOutsidePress); window.removeEventListener('keydown', closeOnEscape); };
+  }, [isCountryPickerOpen]);
+
+  const selectedCountry = COUNTRY_CODES.find((country) => country.code === countryCode) ?? COUNTRY_CODES[0];
+
   return (
     <section id="hero-section" className="szh-hero" aria-labelledby="szh-title">
       <div className="szh-inner">
         <div className="szh-layout">
           <div className="szh-content">
             <div className="szh-eyebrow">
-              <Sparkles size={15} aria-hidden="true" />
               <span>Built for creators</span>
             </div>
 
@@ -208,9 +235,9 @@ export const Hero = ({
                 </div>
 
                 {inputError && <p id="szh-error" className="szh-error" role="alert">{inputError}</p>}
-                <p className="szh-status" role="status" aria-live="polite" aria-atomic="true">
-                  {busy ? 'Your profile analysis is in progress. Please wait.' : ''}
-                </p>
+                <div className="szh-status" role="status" aria-live="polite" aria-atomic="true">
+                  {busy && <span className="szh-analysis-loader"><LoaderCircle size={18} aria-hidden="true" /><span>Analyzing your profile</span></span>}
+                </div>
                 </form>
               </div>
             )}
@@ -222,17 +249,32 @@ export const Hero = ({
                 <form onSubmit={handleContactSubmit} className="szh-contact-form" noValidate>
                   <label className="szh-field">
                     <span>Phone number</span>
-                    <input
-                      type="tel"
-                      value={phone}
-                      onChange={(event) => {
-                        setPhone(event.target.value);
-                        if (contactError) setContactError('');
-                      }}
-                      placeholder="Your phone number"
-                      autoComplete="tel"
-                      required
-                    />
+                    <div className="szh-phone-input">
+                      <div className="szh-country-picker" ref={countryPickerRef}>
+                        <button type="button" className="szh-country-trigger" aria-haspopup="listbox" aria-expanded={isCountryPickerOpen} onClick={() => setIsCountryPickerOpen((isOpen) => !isOpen)}>
+                          <span className="szh-country-flag">{selectedCountry.short}</span><span>{selectedCountry.code}</span><ChevronDown size={15} aria-hidden="true" />
+                        </button>
+                        {isCountryPickerOpen && <div className="szh-country-menu" role="listbox" aria-label="Country calling code">
+                          {COUNTRY_CODES.map((country) => <button type="button" role="option" aria-selected={country.code === countryCode} className={country.code === countryCode ? 'szh-country-option szh-country-option--selected' : 'szh-country-option'} key={country.code} onClick={() => { setCountryCode(country.code); setIsCountryPickerOpen(false); if (contactError) setContactError(''); }}>
+                            <span className="szh-country-flag">{country.short}</span><span>{country.label}</span><strong>{country.code}</strong>
+                          </button>)}
+                        </div>}
+                      </div>
+                      <input
+                        type="tel"
+                        value={phone}
+                        onChange={(event) => {
+                          setPhone(event.target.value);
+                          if (contactError) setContactError('');
+                        }}
+                        placeholder="300 123 4567"
+                        autoComplete="tel-national"
+                        inputMode="tel"
+                        pattern="[0-9 ()-]{6,18}"
+                        required
+                      />
+                    </div>
+                    <small>Choose your country code, then enter your number.</small>
                   </label>
                   <label className="szh-field">
                     <span>Email</span>
@@ -297,13 +339,8 @@ export const Hero = ({
             <span className="szh-party-piece szh-party-piece--sixteen" aria-hidden="true" />
             <span className="szh-party-piece szh-party-piece--seventeen" aria-hidden="true" />
             <span className="szh-party-piece szh-party-piece--eighteen" aria-hidden="true" />
-            <button ref={closeButtonRef} type="button" className="szh-success-close" onClick={closeSuccessModal} aria-label="Close success message">
-              <X size={20} aria-hidden="true" />
-            </button>
             <div className="szh-success-icon-wrap" aria-hidden="true">
-              <Sparkles className="szh-success-sparkle szh-success-sparkle--left" size={25} />
               <div className="szh-success-seal"><Check size={48} strokeWidth={3} /></div>
-              <Sparkles className="szh-success-sparkle szh-success-sparkle--right" size={22} />
             </div>
             <PartyPopper className="szh-success-party-icon" size={24} aria-hidden="true" />
             <h2 id="szh-success-title">Thank you! We’re reviewing your profile.</h2>

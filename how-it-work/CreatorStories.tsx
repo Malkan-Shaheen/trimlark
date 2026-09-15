@@ -148,7 +148,7 @@ export function CreatorStories({
                 aria-label={`${story.name}, ${slideIndex + 1} of ${count}`} aria-hidden={slideIndex !== active}>
                 <div className={styles.portraitFrame}>
                   <img src={story.image} alt={story.imageAlt ?? ""} width="320" height="410" loading="lazy" decoding="async" draggable="false" />
-                  <span className={styles.portraitCaption}><Icon name="sparkles" width="12" height="12" />Made of possibility.</span>
+                  <span className={styles.portraitCaption}>Made of possibility.</span>
                 </div>
                 <div className={styles.storyBody}>
                   <div className={styles.quoteTop}>
@@ -175,7 +175,7 @@ export function CreatorStories({
                 <div className={styles.badges}>
                   {story.badges.map((badge, badgeIndex) => (
                     <span key={badge.label} className={`${styles.badge} ${styles[badge.tone]}`}>
-                      <Icon name={badgeIndex === 0 ? "box" : badgeIndex === 1 ? "heart" : "sparkles"} width="14" height="14" />{badge.label}
+                      <Icon name={badgeIndex === 0 ? "box" : badgeIndex === 1 ? "heart" : "check"} width="14" height="14" />{badge.label}
                     </span>
                   ))}
                 </div>

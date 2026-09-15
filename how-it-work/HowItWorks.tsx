@@ -76,7 +76,6 @@ function InsightsVisual({ image }: { image: string }) {
           </div>
         ))}
       </div>
-      <span className={`${styles.sparkStamp} ${styles.floating}`}><Icon name="sparkles" width="34" height="34" /></span>
       <DoodleArrow className={styles.insightArrow} />
       <svg className={styles.pinkScribble} viewBox="0 0 70 58" fill="none">
         <path d="m8 43 45-32-24 35 29-22-15 24" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
@@ -93,7 +92,7 @@ function ProductVisual({ image }: { image: string }) {
       <div className={`${styles.planBook} ${styles.floating}`}>
         <span className={styles.bookKicker}>A LITTLE STRUCTURE. A LOT OF YOU.</span>
         <h4>The<br />Creator<br /><em>Plan</em></h4>
-        <div className={styles.bookOrbit}><Icon name="sparkles" width="28" height="28" /></div>
+        <div className={styles.bookOrbit} />
         <span className={styles.bookFooter}>MADE WITH SANZIQ</span>
       </div>
       <div className={`${styles.checklistCard} ${styles.paperCard} ${styles.floating}`}>
@@ -135,7 +134,6 @@ function ApprovalVisual() {
       <div className={`${styles.stickyNote} ${styles.floating}`}>
         <span className={styles.tape} />Approved!<br />Let&rsquo;s launch.
       </div>
-      <span className={styles.approvalSpark}><Icon name="sparkles" width="44" height="44" /></span>
     </div>
   );
 }
@@ -159,7 +157,6 @@ function RevenueVisual() {
         <span className={styles.chartCaption}>An illustrative look at your product dashboard</span>
       </div>
       <div className={`${styles.restBadge} ${styles.paperCard} ${styles.floating}`}>
-        <span className={styles.smallSpark}><Icon name="sparkles" /></span>
         <span>You create.<br /><strong>We handle the rest.</strong></span>
       </div>
       <DoodleArrow className={styles.revenueArrow} />
@@ -216,7 +213,7 @@ export function HowItWorks({
             </li>
           ))}
         </ol>
-        <div className={styles.endNote} data-sq-reveal><Icon name="sparkles" /><span>You bring the spark. We help it become something.</span></div>
+        <div className={styles.endNote} data-sq-reveal><span>You bring the spark. We help it become something.</span></div>
       </div>
     </section>
   );
