@@ -1,0 +1,6 @@
+.env
+google-service-account.json
+*.xlsx
+__pycache__/
+.venv/
+venv/

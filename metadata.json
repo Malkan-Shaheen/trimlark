@@ -1,0 +1,8 @@
+{
+  "name": "SANZIQ",
+  "description": "Turn your audience into a high-converting digital product. SANZIQ develops bespoke digital products tailored to your creator brand.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,26 @@
+﻿.szl-pricing { padding-top: 84px; padding-bottom: 75px; }
+.szl-example-note { text-align: center; font-size: 11px; line-height: 1.6; color: #78684c; margin-top: 15px; }
+.szl-pricing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px; max-width: 776px; margin: 40px auto 0; }
+.szl-pricing-grid--single { grid-template-columns: minmax(0, 365px); justify-content: center; }
+.szl-price-card { position: relative; display: flex; flex-direction: column; padding: 32px 29px 26px; background: #fffdfb; border: 1px solid #e8dfd1; border-radius: 22px; box-shadow: 0 15px 38px #37270d06; }
+.szl-price-card--featured { border-color: #c59837; box-shadow: 0 15px 38px #8b672f0b; }
+.szl-plan-badge { position: absolute; top: -13px; left: 27px; padding: 7px 13px; border-radius: 999px; background: #b38523; color: #fff; font-size: 10px; line-height: 1; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.szl-plan-header h3 { font-size: 24px; margin: 0 0 8px; line-height: 1.25; letter-spacing: -.04em; }
+.szl-plan-header p { color: #906512; font-size: 13px; line-height: 1.5; }
+.szl-plan-features { display: grid; gap: 13px; list-style: none; padding: 0; margin: 26px 0 30px; }
+.szl-plan-features li { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; line-height: 1.5; color: #435059; }
+.szl-plan-features li > span { display: grid; place-items: center; flex-shrink: 0; width: 17px; height: 17px; margin-top: 1px; border-radius: 50%; background: #f6ead0; color: #966a12; }
+.szl-plan-bottom { margin-top: auto; }
+.szl-plan-price { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 5px; row-gap: 4px; margin-bottom: 19px; }
+.szl-plan-price > strong { font-size: 39px; line-height: 1.1; font-weight: 700; letter-spacing: -.055em; }
+.szl-plan-price > span { font-size: 12px; }
+.szl-plan-price > small { font-size: 10px; margin-left: 7px; color: #68777d; }
+.szl-price-card .szl-button { width: 100%; min-height: 44px; }
+.szl-plan-feedback { max-width: 776px; margin-inline: auto; text-align: center; }
+.szl-plan-feedback:not(:empty) { margin-top: 16px; }
+@media (max-width: 650px) {
+  .szl-pricing { padding-top: 57px; padding-bottom: 52px; }
+  .szl-pricing-grid { grid-template-columns: minmax(0, 1fr); max-width: 400px; gap: 31px; margin-top: 32px; }
+  .szl-price-card { padding: 30px 25px 25px; }
+  .szl-example-note { max-width: 330px; margin-inline: auto; font-size: 10px; }
+}

@@ -1,0 +1,79 @@
+﻿.szl-mockup {
+  position: relative; aspect-ratio: 1.43; overflow: hidden; border-radius: 22px;
+  border: 1px solid #efe8dc; background: #f3eee5;
+  background: linear-gradient(130deg, #f7f3ed 0%, #f1e8da 100%);
+  container-type: inline-size;
+}
+.szl-mockup-caption { position: absolute; inset: auto 10px 10px; color: #766a58; text-align: center; font-size: 9px; line-height: 1.4; letter-spacing: .005em; }
+.szl-mini-heading { display: flex; align-items: center; gap: 8px; font-size: clamp(10px, 2.65cqw, 13px); font-weight: 650; color: var(--szl-ink); }
+.szl-mini-heading svg { color: var(--szl-gold-dark); flex-shrink: 0; }
+.szl-audience-photo { position: absolute; top: 13%; right: 5%; width: 35%; height: 65%; object-fit: cover; object-position: center 35%; border-radius: 13px; }
+.szl-insight-card { position: absolute; left: 5%; top: 8%; width: 64%; padding: 5% 4%; border: 1px solid #f2eee6; border-radius: 15px; background: #fff; box-shadow: 0 12px 25px #3325130c; }
+.szl-topic-list { display: grid; gap: 12px; gap: 3cqw; margin-top: 20px; margin-top: 4.5cqw; }
+.szl-topic > div { display: flex; justify-content: space-between; align-items: center; gap: 5px; font-size: clamp(8px, 2.3cqw, 11px); }
+.szl-topic strong { font-weight: 500; color: #596772; }
+.szl-topic-track { display: block; margin-top: 7px; height: 3px; border-radius: 4px; background: #f4f1eb; }
+.szl-topic-track > span { display: block; height: 100%; border-radius: inherit; background: #d6b164; }
+.szl-opportunity-card { position: absolute; bottom: 10%; right: 3%; display: flex; gap: 9px; align-items: center; padding: 3% 4%; background: #fff; border: 1px solid #f4eee6; border-radius: 13px; box-shadow: 0 12px 25px #33251312; }
+.szl-tiny-icon { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--szl-gold-soft); color: var(--szl-gold-dark); }
+.szl-opportunity-card > div > span { display: block; font-size: clamp(8px, 2.1cqw, 10px); color: var(--szl-muted); margin-bottom: 4px; }
+.szl-opportunity-card strong { display: block; font-size: clamp(10px, 2.5cqw, 12px); font-weight: 600; }
+/* Product illustration: real editable HTML, not a screenshot. */
+.szl-tablet { position: absolute; top: 10%; left: 12%; width: 54%; height: 92%; padding: 8px; border-radius: 16px; background: #242628; box-shadow: -6px 10px 20px #2d281329; transform: rotate(-8deg); }
+.szl-tablet-screen { display: flex; flex-direction: column; align-items: flex-start; height: 100%; overflow: hidden; padding: 8% 9% 0; border-radius: 9px; background: #fdfaf4; }
+.szl-cover-kicker { font-size: clamp(5px, 1.35cqw, 7px); letter-spacing: .13em; line-height: 1.7; }
+.szl-cover-title { font-family: var(--szl-serif); font-size: clamp(19px, 6.3cqw, 31px); letter-spacing: -.045em; line-height: 1.12; margin-block: 9% 5%; font-weight: 700; }
+.szl-cover-subtitle { font-size: clamp(6px, 1.6cqw, 8px); color: var(--szl-muted); line-height: 1.5; }
+.szl-tablet-screen img { width: 127%; max-width: none; margin: 9% -13.5% 0; height: 43%; object-fit: cover; }
+.szl-cover-author { font-size: 5px; margin-top: 8%; }
+.szl-product-note { position: absolute; top: 11%; right: 7%; font-family: var(--szl-serif); font-style: italic; font-size: clamp(13px, 3.4cqw, 18px); line-height: 1.45; color: #7b694a; transform: rotate(5deg); }
+.szl-phone { position: absolute; bottom: 3%; right: 11%; width: 27%; height: 73%; padding: 8% 3% 2%; overflow: hidden; background: #fffdf9; border: 5px solid #262727; border-radius: 20px; box-shadow: 0 8px 16px #28241325; transform: rotate(4deg); }
+.szl-phone-notch { position: absolute; top: 0; left: 23%; width: 54%; height: 10px; background: #262727; border-radius: 0 0 9px 9px; }
+.szl-phone-brand { font-family: var(--szl-serif); text-align: center; font-size: clamp(10px, 2.4cqw, 12px); font-weight: 700; }
+.szl-phone-brand > span { color: var(--szl-gold); }
+.szl-phone-welcome { margin-block: 15%; font-size: clamp(6px, 1.6cqw, 8px); line-height: 1.5; }
+.szl-phone-item { display: flex; gap: 6px; align-items: center; margin-bottom: 10%; font-size: clamp(6px, 1.55cqw, 8px); white-space: nowrap; }
+.szl-phone-item > span { display: grid; place-items: center; width: 16px; height: 16px; flex-shrink: 0; border-radius: 5px; background: #f4ebd9; color: var(--szl-gold-dark); font-size: 6px; }
+.szl-phone-bottom { font-size: 4px; letter-spacing: .08em; text-align: center; margin-top: 10%; }
+.szl-product-mockup .szl-mockup-caption { text-align: left; bottom: 9px; left: 10px; max-width: 90px; }
+/* Illustrative checkout: intentionally has no payment handler. */
+.szl-checkout-mockup { display: flex; align-items: center; justify-content: center; }
+.szl-checkout-card { width: 77%; padding: 5%; background: white; border-radius: 15px; box-shadow: 0 14px 24px #34270f0c; }
+.szl-checkout-summary { display: flex; align-items: center; gap: 9px; }
+.szl-checkout-summary img { width: 39px; height: 44px; object-fit: cover; border-radius: 8px; }
+.szl-checkout-summary > div { flex: 1; }
+.szl-checkout-summary > div > strong { display: block; font-size: clamp(9px, 2.3cqw, 12px); }
+.szl-checkout-summary > div > span { display: block; margin-top: 4px; font-size: clamp(8px, 2cqw, 10px); color: #6f7d80; }
+.szl-checkout-price { font-size: clamp(13px, 3.2cqw, 17px); }
+.szl-payment-options { display: flex; gap: 9px; margin-top: 20px; }
+.szl-payment-options > span { display: flex; flex: 1; align-items: center; justify-content: center; gap: 7px; border: 1px solid #d9dcdd; min-height: 37px; border-radius: 6px; font-size: clamp(9px, 2.2cqw, 11px); }
+.szl-payment-button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 39px; margin-top: 10px; border-radius: 6px; background: #222724; color: #fff; font-size: clamp(10px, 2.4cqw, 12px); font-weight: 500; }
+.szl-payment-button svg { color: #dbbd7b; }
+.szl-checkout-footnote { display: flex; gap: 5px; align-items: center; justify-content: center; font-size: clamp(7px, 1.75cqw, 9px); color: #5c7060; margin-top: 12px; }
+.szl-checkout-accent { display: grid; place-items: center; position: absolute; top: 8%; right: 7%; color: var(--szl-gold-dark); width: 38px; height: 38px; border: 1px solid #e0ca9f; border-radius: 50%; background: #fcf7ed; }
+/* Accessible, deterministic example chart. */
+.szl-revenue-card { position: absolute; top: 14%; left: 5%; width: 59%; padding: 5% 4% 3%; background: #fff; border-radius: 15px; box-shadow: 0 12px 25px #3325130c; }
+.szl-revenue-label { display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: clamp(9px, 2.3cqw, 12px); font-weight: 500; }
+.szl-revenue-label > span { color: #776852; font-size: clamp(6px, 1.5cqw, 8px); letter-spacing: .03em; }
+.szl-revenue-total { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: clamp(20px, 5.5cqw, 29px); font-weight: 700; letter-spacing: -.055em; }
+.szl-revenue-total > svg { color: #528367; }
+.szl-chart { display: flex; gap: 10px; margin-top: 6%; }
+.szl-chart-column { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.szl-bar-space { width: 100%; height: 95px; height: 21cqw; display: flex; align-items: flex-end; justify-content: center; }
+.szl-bar-space > span { display: block; width: 100%; max-width: 22px; border-radius: 5px 5px 0 0; background: linear-gradient(0deg, #f3dfb1, #c89932); }
+.szl-chart-column > span { color: #6e787c; font-size: clamp(7px, 1.7cqw, 9px); margin-top: 7px; }
+.szl-next-products { position: absolute; top: 8%; right: 3%; width: 43%; padding: 5% 4%; border: 1px solid #f0ede7; border-radius: 14px; background: #fff; box-shadow: 0 12px 25px #3325130c; }
+.szl-next-products > div:not(:first-child) { display: flex; gap: 8px; align-items: center; margin-top: 20px; font-size: clamp(8px, 2.25cqw, 11px); }
+.szl-next-products > div > svg { color: var(--szl-gold-dark); flex-shrink: 0; }
+@media (max-width: 900px) and (min-width: 761px), (max-width: 370px) {
+  .szl-mockup { aspect-ratio: 1.22; }
+  .szl-next-products > div:not(:first-child) { gap: 5px; margin-top: 15px; }
+  .szl-checkout-card { width: 85%; }
+  .szl-checkout-summary { gap: 6px; }
+  .szl-checkout-summary img { width: 31px; height: 37px; }
+  .szl-payment-options { margin-top: 13px; }
+  .szl-payment-options > span { gap: 4px; }
+  .szl-checkout-accent { top: 5%; right: 5%; width: 29px; height: 29px; }
+  .szl-phone { border-width: 4px; border-radius: 15px; }
+  .szl-phone-item { margin-bottom: 8%; }
+}
