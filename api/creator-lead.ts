@@ -1,4 +1,5 @@
 import type { Request, Response } from 'express';
+import { randomUUID } from 'node:crypto';
 import { Resend } from 'resend';
 import { creatorLeadEmail } from '../emails/creatorLead';
 import { creatorThankYouEmail } from '../emails/creatorThankYou';
@@ -14,7 +15,9 @@ console.info('[creator-lead] Vercel function module loaded');
  * static Vite build. This keeps the client request at /api/creator-lead.
  */
 export default async function handler(request: Request, response: Response) {
-  const requestId = crypto.randomUUID();
+  // Use Node's explicit import rather than the global Web Crypto object so
+  // this also runs on Vercel Node runtimes where that global is unavailable.
+  const requestId = randomUUID();
   console.info('[creator-lead] Request received', {
     requestId,
     method: request.method,
