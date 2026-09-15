@@ -11,6 +11,8 @@ export interface HowItWorksProps {
   id?: string;
   className?: string;
   creatorImage?: string;
+  stepOneImage?: string;
+  stepTwoImage?: string;
   /** Optional: connect these actions to your existing modal or navigation. */
   onStepAction?: (step: StepNumber) => void;
 }
@@ -166,13 +168,13 @@ function RevenueVisual() {
 }
 
 export function HowItWorks({
-  id = "how-it-works", className = "", creatorImage = "/images/creator-portrait.webp", onStepAction,
+  id = "how-it-works", className = "", creatorImage = "/images/creator-portrait.webp", stepOneImage, stepTwoImage, onStepAction,
 }: HowItWorksProps) {
   const ref = useSectionMotion();
   const titleId = useId();
   const visuals = [
-    <InsightsVisual image={creatorImage} />,
-    <ProductVisual image={creatorImage} />,
+    <InsightsVisual image={stepOneImage ?? creatorImage} />,
+    <ProductVisual image={stepTwoImage ?? creatorImage} />,
     <ApprovalVisual />,
     <RevenueVisual />,
   ];
