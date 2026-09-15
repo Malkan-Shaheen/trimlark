@@ -1,7 +1,23 @@
 import type { Request, Response } from 'express';
 import { randomUUID } from 'node:crypto';
+import { Resend } from 'resend';
 
 const allowedPlatforms = new Set(['instagram', 'tiktok', 'youtube', 'snapchat']);
+
+const escapeHtml = (value: string) => value.replace(/[&<>'"]/g, (character) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;',
+}[character] ?? character));
+
+const displayPlatform = (platform: string) => platform.charAt(0).toUpperCase() + platform.slice(1);
+
+// Kept inside this function because Vercel does not package our local /emails
+// TypeScript modules into standalone API functions for this Vite deployment.
+const adminEmailTemplate = ({ username, platform, email, phone }: { username: string; platform: string; email: string; phone: string }) => {
+  const profileUrl = platform === 'instagram' ? `https://instagram.com/${encodeURIComponent(username)}` : null;
+  return `<!doctype html><html lang="en"><body style="margin:0;padding:0;background:#f5f0e8;color:#1c2a33;font-family:Arial,Helvetica,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:36px 16px;background:#f5f0e8;"><tr><td align="center"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background:#fffdf9;border:1px solid #e6dccb;border-radius:20px;overflow:hidden;"><tr><td style="padding:28px 38px;background:#1d2b2a;color:#fffdf7;"><p style="margin:0;color:#e8bd61;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">New creator request</p><h1 style="margin:13px 0 0;font-family:Georgia,serif;font-size:36px;">SANZIQ<span style="color:#e8bd61;">.</span></h1></td></tr><tr><td style="padding:35px 38px 18px;"><p style="margin:0 0 8px;color:#9b701f;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;">Profile analysis underway</p><h2 style="margin:0;color:#1c2a33;font-family:Georgia,serif;font-size:31px;line-height:1.15;">A creator is ready<br />for their next offer.</h2><p style="margin:19px 0 0;color:#5a696d;font-size:15px;line-height:1.7;">Their contact details and profile information are below. Reply directly to begin the conversation.</p></td></tr><tr><td style="padding:14px 38px 31px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #e8dece;border-radius:12px;background:#fcfaf6;"><tr><td colspan="2" style="padding:14px 18px;border-bottom:1px solid #e8dece;color:#967020;font-size:10px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase;">Creator details</td></tr><tr><td style="padding:15px 18px 7px;color:#7c8582;font-size:11px;font-weight:bold;text-transform:uppercase;">Profile</td><td style="padding:15px 18px 7px;color:#1c2a33;font-size:15px;font-weight:bold;text-align:right;">@${escapeHtml(username)}</td></tr><tr><td style="padding:7px 18px;color:#7c8582;font-size:11px;font-weight:bold;text-transform:uppercase;">Platform</td><td style="padding:7px 18px;color:#1c2a33;font-size:14px;text-align:right;">${escapeHtml(displayPlatform(platform))}</td></tr><tr><td style="padding:7px 18px;color:#7c8582;font-size:11px;font-weight:bold;text-transform:uppercase;">Email</td><td style="padding:7px 18px;color:#1c2a33;font-size:14px;text-align:right;"><a href="mailto:${escapeHtml(email)}" style="color:#9b701f;text-decoration:none;">${escapeHtml(email)}</a></td></tr><tr><td style="padding:7px 18px 16px;color:#7c8582;font-size:11px;font-weight:bold;text-transform:uppercase;">Phone</td><td style="padding:7px 18px 16px;color:#1c2a33;font-size:14px;text-align:right;"><a href="tel:${escapeHtml(phone)}" style="color:#9b701f;text-decoration:none;">${escapeHtml(phone)}</a></td></tr></table></td></tr><tr><td style="padding:0 38px 35px;">${profileUrl ? `<a href="${profileUrl}" style="display:inline-block;padding:13px 20px;border-radius:999px;background:#ad771d;color:#fffdf8;font-size:13px;font-weight:bold;text-decoration:none;">View Instagram profile &rarr;</a>` : '<span style="color:#73807b;font-size:12px;">Profile link is available from the creator handle above.</span>'}</td></tr><tr><td style="padding:19px 38px;background:#f6f0e5;border-top:1px solid #e8dece;color:#7b827d;font-size:11px;">Built for creators, by people who get it.</td></tr></table></td></tr></table></body></html>`;
+};
+
+const creatorEmailTemplate = ({ username, platform }: { username: string; platform: string }) => `<!doctype html><html lang="en"><body style="margin:0;padding:0;background:#f5f0e8;color:#1c2a33;font-family:Arial,Helvetica,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:36px 16px;background:#f5f0e8;"><tr><td align="center"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;overflow:hidden;border:1px solid #e6dccb;border-radius:20px;background:#fffdf9;"><tr><td style="padding:26px 38px;background:#1d2b2a;color:#fffdf7;"><p style="margin:0;font-family:Georgia,serif;font-size:30px;font-weight:bold;">SANZIQ<span style="color:#e8bd61;">.</span></p></td></tr><tr><td align="center" style="padding:42px 38px 36px;"><div style="display:inline-block;width:68px;height:68px;border:5px solid #fff7e4;border-radius:50%;background:#c58b1d;color:#fffdf7;font-size:40px;font-weight:bold;line-height:68px;">&#10003;</div><p style="margin:26px 0 9px;color:#9b701f;font-size:10px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;">Request received</p><h1 style="margin:0;color:#1c2a33;font-family:Georgia,serif;font-size:36px;line-height:1.1;">We&rsquo;re on it, @${escapeHtml(username)}.</h1><p style="max-width:470px;margin:21px auto 0;color:#52636a;font-size:15px;line-height:1.75;">Thank you for sharing your ${escapeHtml(displayPlatform(platform))} profile. Our team is now reviewing your content, expertise, audience, and market.</p><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:28px;border:1px solid #e8ddcd;border-radius:12px;background:#faf6ee;"><tr><td style="padding:18px 21px;text-align:left;"><p style="margin:0;color:#9b701f;font-size:10px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase;">What happens next</p><p style="margin:9px 0 0;color:#42545a;font-size:13px;line-height:1.65;">We&rsquo;ll develop tailored product concepts and contact you directly when they&rsquo;re ready to share.</p></td></tr></table></td></tr><tr><td style="padding:18px 38px;background:#f6f0e5;border-top:1px solid #e8dece;color:#78817c;font-size:11px;text-align:center;">Your expertise. Your audience. Your next offer.</td></tr></table></td></tr></table></body></html>`;
 
 console.info('[creator-lead] Vercel function module loaded');
 
@@ -49,16 +65,6 @@ export default async function handler(request: Request, response: Response) {
 
   try {
     console.info('[creator-lead] Sending Resend batch', { requestId, platform });
-    // Load non-essential dependencies here. If Vercel cannot load one, the
-    // error below is returned and recorded rather than crashing on startup.
-    const [resendModule, leadTemplateModule, thankYouTemplateModule] = await Promise.all([
-      import('resend'),
-      import('../emails/creatorLead'),
-      import('../emails/creatorThankYou'),
-    ]);
-    const { Resend } = resendModule;
-    const { creatorLeadEmail } = leadTemplateModule;
-    const { creatorThankYouEmail } = thankYouTemplateModule;
     const resend = new Resend(apiKey);
     const { error } = await resend.batch.send([
       {
@@ -66,7 +72,7 @@ export default async function handler(request: Request, response: Response) {
         to: [adminEmail],
         replyTo: email,
         subject: `New SANZIQ profile request — @${username}`,
-        html: creatorLeadEmail({ username, platform, email, phone }),
+        html: adminEmailTemplate({ username, platform, email, phone }),
         text: [
           'A creator requested a SANZIQ profile analysis.',
           '',
@@ -81,7 +87,7 @@ export default async function handler(request: Request, response: Response) {
         to: [email],
         replyTo: adminEmail,
         subject: 'We received your SANZIQ profile request',
-        html: creatorThankYouEmail({ username, platform }),
+        html: creatorEmailTemplate({ username, platform }),
         text: `Thanks, @${username}. We received your ${platform} profile analysis request and will contact you directly when your tailored product concepts are ready.`,
       },
     ]);
