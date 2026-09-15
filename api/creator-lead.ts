@@ -1,8 +1,5 @@
 import type { Request, Response } from 'express';
 import { randomUUID } from 'node:crypto';
-import { Resend } from 'resend';
-import { creatorLeadEmail } from '../emails/creatorLead';
-import { creatorThankYouEmail } from '../emails/creatorThankYou';
 
 const allowedPlatforms = new Set(['instagram', 'tiktok', 'youtube', 'snapchat']);
 
@@ -52,6 +49,16 @@ export default async function handler(request: Request, response: Response) {
 
   try {
     console.info('[creator-lead] Sending Resend batch', { requestId, platform });
+    // Load non-essential dependencies here. If Vercel cannot load one, the
+    // error below is returned and recorded rather than crashing on startup.
+    const [resendModule, leadTemplateModule, thankYouTemplateModule] = await Promise.all([
+      import('resend'),
+      import('../emails/creatorLead'),
+      import('../emails/creatorThankYou'),
+    ]);
+    const { Resend } = resendModule;
+    const { creatorLeadEmail } = leadTemplateModule;
+    const { creatorThankYouEmail } = thankYouTemplateModule;
     const resend = new Resend(apiKey);
     const { error } = await resend.batch.send([
       {
