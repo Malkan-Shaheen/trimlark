@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Check, Instagram, Linkedin, LoaderCircle, Youtube } from 'lucide-react';
 import type { FooterGroup, SocialLink } from '../types';
+import { FooterShader } from './FooterShader';
 import './LandingFooter.css';
 
 interface Props {
@@ -51,6 +52,7 @@ export function LandingFooter({ groups, socialLinks, onSubscribe, copyrightYear 
 
   return (
     <footer className="szl-footer" aria-label="SANZIQ footer">
+      <FooterShader />
       <div className="szl-container">
         <div className="szl-footer-top" data-szl-reveal>
           <div className="szl-footer-brand" data-szl-reveal>

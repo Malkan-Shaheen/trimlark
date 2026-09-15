@@ -4,6 +4,7 @@ import './LandingSections.css';
 import { DEFAULT_ASSETS, DEFAULT_FOOTER_GROUPS, EXAMPLE_PLANS, EXAMPLE_STORIES } from './content';
 import { BenefitsStrip } from './benefits/BenefitsStrip';
 import { HowItWorks } from '../../../how-it-work/HowItWorks';
+import { CreatorSignal } from './signal/CreatorSignal';
 import { ProductStrategist } from './strategist/ProductStrategist';
 import { PricingSection } from './pricing/PricingSection';
 import { CreatorStories } from '../../../how-it-work/CreatorStories';
@@ -50,8 +51,9 @@ export function LandingSections({
     <div ref={landingRef} className="szl-page" id="sanziq-landing-sections">
       <BenefitsStrip />
       <HowItWorks creatorImage={artwork.creator} />
-      <ProductStrategist action={action} />
+      <CreatorSignal />
       <PricingSection plans={plans} action={action} onChoosePlan={onChoosePlan} />
+      <ProductStrategist action={action} />
       <CreatorStories stories={creatorStories} />
       {showFooter && <LandingFooter groups={footerGroups} socialLinks={socialLinks} onSubscribe={onSubscribe} copyrightYear={copyrightYear} />}
     </div>
