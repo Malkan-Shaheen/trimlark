@@ -13,7 +13,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: var(--szh-top-space) 0 88px;
+  padding: var(--szh-top-space) 0 0;
   background: var(--szh-bg);
   color: var(--szh-ink);
   font-family: 'Inter', system-ui, sans-serif;
@@ -373,7 +373,7 @@
   .szh-submit { padding-inline: 17px; gap: 8px; }
 }
 @media (max-width: 1099px) {
-  .szh-hero { --szh-top-space: 120px; padding-bottom: 64px; }
+  .szh-hero { --szh-top-space: 120px; padding-bottom: 0; }
   .szh-layout { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .szh-content { width: 100%; max-width: 680px; margin-inline: auto; }
   .szh-title { font-size: clamp(48px, 8.2vw, 78px); }
@@ -381,7 +381,7 @@
   .szh-visual { width: 100%; max-width: 600px; }
 }
 @media (max-width: 599px) {
-  .szh-hero { --szh-top-space: 104px; padding-bottom: 48px; }
+  .szh-hero { --szh-top-space: 104px; padding-bottom: 0; }
   .szh-inner { padding-inline: 24px; }
   .szh-layout { gap: 44px; }
   .szh-eyebrow { margin-bottom: 22px; font-size: 10px; padding: 8px 11px; }
