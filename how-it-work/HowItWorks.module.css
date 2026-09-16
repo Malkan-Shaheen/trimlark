@@ -28,6 +28,10 @@
 .step3 { bottom: 14%; left: 7%; }
 .step4 { right: 8%; bottom: 13%; }
 
+@media (max-width: 1550px) and (min-width: 821px) {
+  .phone { width: min(350px, 36vw); bottom: clamp(-142px, -12vh, -76px); }
+}
+
 @media (max-width: 820px) {
   .canvas { width: calc(100% - 40px); }
   .phone { width: min(390px, 62vw); }

@@ -1,4 +1,4 @@
-import { Menu } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './VisualHero.css';
 
@@ -94,13 +94,13 @@ export function VisualHero({ onOpenLogin }: VisualHeroProps) {
         <div className="szv-actions">
           <a className="szv-explore" href="#creator-form-section">Explore</a>
           <div className="szv-menu-wrap">
-            <button className="szv-menu" type="button" aria-label="Open menu" aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen((isOpen) => !isOpen)}><Menu size={27} aria-hidden="true" /></button>
-            {isMenuOpen && (
-              <nav className="szv-menu-panel" aria-label="Account menu">
-                <button type="button" onClick={() => { setIsMenuOpen(false); onOpenLogin(); }}>Log In</button>
-                <a href="#creator-form-section" onClick={() => setIsMenuOpen(false)}>Register</a>
-              </nav>
-            )}
+            <button className="szv-menu" type="button" aria-label={isMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen((isOpen) => !isOpen)}>
+              {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+            </button>
+            <nav className={`szv-menu-panel${isMenuOpen ? ' is-open' : ''}`} aria-label="Account menu" aria-hidden={!isMenuOpen}>
+              <button type="button" onClick={() => { setIsMenuOpen(false); onOpenLogin(); }}>Log In</button>
+              <a href="#creator-form-section" onClick={() => setIsMenuOpen(false)}>Register</a>
+            </nav>
           </div>
         </div>
       </header>

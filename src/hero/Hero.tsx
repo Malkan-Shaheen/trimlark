@@ -16,6 +16,7 @@ interface HeroProps {
   isLoading?: boolean;
   artworkSrc?: string;
   initialFormMode?: boolean;
+  animateOnEnter?: boolean;
 }
 
 type HeroStep = 'profile' | 'contact';
@@ -83,6 +84,7 @@ export const Hero = ({
   isLoading = false,
   artworkSrc = DEFAULT_ARTWORK,
   initialFormMode = false,
+  animateOnEnter = false,
 }: HeroProps) => {
   const [selectedPlatform, setSelectedPlatform] = useState<Platform>('instagram');
   const [username, setUsername] = useState('');
@@ -99,7 +101,9 @@ export const Hero = ({
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const analyzerRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
   const submitLock = useRef(false);
+  const [hasEnteredView, setHasEnteredView] = useState(!animateOnEnter);
   const countryPickerRef = useRef<HTMLDivElement>(null);
   const busy = isLoading || isSubmitting;
 
@@ -229,10 +233,25 @@ export const Hero = ({
     return () => { window.removeEventListener('mousedown', closeOnOutsidePress); window.removeEventListener('keydown', closeOnEscape); };
   }, [isCountryPickerOpen]);
 
+  useEffect(() => {
+    if (!animateOnEnter || !heroRef.current) return;
+    let frameId = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      frameId = window.requestAnimationFrame(() => setHasEnteredView(true));
+      observer.disconnect();
+    }, { threshold: 0.45 });
+    observer.observe(heroRef.current);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      observer.disconnect();
+    };
+  }, [animateOnEnter]);
+
   const selectedCountry = COUNTRY_CODES.find((country) => country.code === countryCode) ?? COUNTRY_CODES[0];
 
   return (
-    <section id="creator-form-section" className={`szh-hero${isDiscoveryMode ? ' szh-hero--form-mode' : ''}`} aria-labelledby="szh-title">
+    <section ref={heroRef} id="creator-form-section" className={`szh-hero${isDiscoveryMode ? ' szh-hero--form-mode' : ''}${animateOnEnter ? ' szh-hero--scroll-reveal' : ''}${hasEnteredView ? ' szh-hero--revealed' : ''}`} aria-labelledby="szh-title">
       <div className="szh-inner">
         <div className="szh-layout">
           <div className="szh-content">

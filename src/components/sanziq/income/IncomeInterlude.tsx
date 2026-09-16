@@ -49,7 +49,7 @@ export function IncomeInterlude({ action }: IncomeInterludeProps) {
               Turn your <span className={`szl-income-image szl-income-image--one${activeLine(.33) ? ' is-space' : ''}${activeLine(.41) ? ' is-inserted' : ''}`}><img src="/images/step1a.jpg" alt="Creator planning content" /></span> content into
             </span>
             <span className={`szl-income-line${activeLine(.45) ? ' is-active' : ''}`}>
-              income — in just one <span className={`szl-income-image szl-income-image--two${activeLine(.60) ? ' is-space' : ''}${activeLine(.68) ? ' is-inserted' : ''}`}><img src="/images/step2.jpg" alt="Digital product planning" /></span>
+              income , in just one <span className={`szl-income-image szl-income-image--two${activeLine(.60) ? ' is-space' : ''}${activeLine(.68) ? ' is-inserted' : ''}`}><img src="/images/step2.jpg" alt="Digital product planning" /></span>
             </span>
             <span className={`szl-income-line${activeLine(.72) ? ' is-active' : ''}`}>simple step.</span>
           </h2>

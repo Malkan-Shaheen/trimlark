@@ -49,7 +49,15 @@ export default function App() {
         <Hero onAnalyze={handleAnalyze} /> */}
         <VisualHero onOpenLogin={() => setIsLoginOpen(true)} />
         <section className="szv-form-stage">
-          <Hero onAnalyze={handleAnalyze} initialFormMode />
+          <svg className="szv-form-waves" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+            <g>
+              <path d="M-80 175C190 78 165 520 395 400S553 19 726 202s193 406 443 202 263-155 382 18 147 109 440-29" />
+              <path d="M-70 572c245-125 292 153 503 37s101-338 317-265 189 246 425 149 244-130 427 45 222 25 380-69" />
+              <path d="M-90 851c162-179 365-18 416 119s229 66 302-95 205-230 356-61 252 296 489 142 260-118 389-12 186 86 357 2" />
+              <path d="M225-58c5 208 126 185 205 57s173-80 235 45 223 156 337-11 214-105 271 40 195 193 372 56 229-54 333 54" />
+            </g>
+          </svg>
+          <Hero onAnalyze={handleAnalyze} initialFormMode animateOnEnter />
         </section>
         <LandingSections />
       </main>
