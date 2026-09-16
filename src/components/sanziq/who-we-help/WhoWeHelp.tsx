@@ -5,7 +5,7 @@ const creators = [
   { video: '/images/v1.mp4', label: 'Beauty creators', description: 'Turn your signature routines into products your community can use every day.' },
   { video: '/images/v2.mp4', label: 'Wellness creators', description: 'Package the systems and rituals your audience already comes to you for.' },
   { video: '/images/v3.mp4', label: 'Style creators', description: 'Create an offer that turns your point of view into a lasting resource.' },
-  { video: '/images/v4.mp4', label: 'Food creators', description: 'Give your followers a practical way to bring your best ideas into their kitchens.' },
+  { video: '/images/v4a.mp4', label: 'Food creators', description: 'Give your followers a practical way to bring your best ideas into their kitchens.' },
   { video: '/images/v5.mp4', label: 'Education creators', description: 'Build guides, templates and tools that help your audience make real progress.' },
 ] as const;
 
