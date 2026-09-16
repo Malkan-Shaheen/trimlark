@@ -2,7 +2,7 @@
 .szl-who-we-help-heading { width: min(100% - 48px, 720px); margin: 0 auto clamp(24px, 3vw, 36px); text-align: center; }
 .szl-who-we-help-heading h2 { margin: 0; font-family: var(--szl-serif); font-size: clamp(39px, 4.4vw, 58px); font-weight: 700; letter-spacing: -.055em; line-height: 1.05; }
 .szl-who-we-help-heading > p:last-child { max-width: 440px; margin: 15px auto 0; color: #66767b; font-size: 14px; line-height: 1.7; }
-.szl-who-we-help-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 4); align-items: stretch; flex: 1; gap: 16px; width: min(100% - 96px, 1240px); margin-inline: auto; overflow-x: auto; scroll-snap-type: x mandatory; -ms-overflow-style: none; scrollbar-width: none; }
+.szl-who-we-help-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 4); align-items: stretch; flex: 1; gap: 16px; width: min(100% - 96px, 1240px); margin-inline: auto; overflow-x: scroll; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; touch-action: pan-x; -ms-overflow-style: none; scrollbar-width: none; }
 .szl-who-we-help-row::-webkit-scrollbar { display: none; }
 .szl-creator-reel { position: relative; align-self: center; aspect-ratio: 9 / 16; max-height: 100%; overflow: hidden; border: 1px solid #e3ddd3; border-radius: 15px; background: #dce2dd; box-shadow: 0 12px 30px rgba(28, 42, 51, .08); cursor: pointer; outline: none; scroll-snap-align: start; transition: transform .32s cubic-bezier(.16, 1, .3, 1), box-shadow .32s ease; }
 .szl-creator-reel:hover, .szl-creator-reel:focus-visible { z-index: 1; transform: translateY(-8px) scale(1.025); box-shadow: 0 20px 42px rgba(28, 42, 51, .18); }

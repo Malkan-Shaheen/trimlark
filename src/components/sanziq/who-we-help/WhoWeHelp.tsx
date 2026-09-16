@@ -1,4 +1,4 @@
-import type { FocusEvent, MouseEvent } from 'react';
+import { useRef, type FocusEvent, type MouseEvent, type WheelEvent } from 'react';
 import './WhoWeHelp.css';
 
 const creators = [
@@ -22,6 +22,21 @@ const stopVideo = (event: MouseEvent<HTMLElement> | FocusEvent<HTMLElement>) => 
 };
 
 export function WhoWeHelp() {
+  const reelRowRef = useRef<HTMLDivElement>(null);
+
+  const scrollReels = (event: WheelEvent<HTMLDivElement>) => {
+    const row = reelRowRef.current;
+    if (!row || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
+    const maxScrollLeft = row.scrollWidth - row.clientWidth;
+    const nextScrollLeft = Math.max(0, Math.min(maxScrollLeft, row.scrollLeft + event.deltaY));
+
+    // Keep normal page scrolling available once the reel reaches either end.
+    if (nextScrollLeft === row.scrollLeft) return;
+    event.preventDefault();
+    row.scrollTo({ left: nextScrollLeft, behavior: 'smooth' });
+  };
+
   return (
     <section className="szl-who-we-help" aria-labelledby="who-we-help-title">
       <header className="szl-who-we-help-heading" data-szl-reveal>
@@ -29,7 +44,7 @@ export function WhoWeHelp() {
         <h2 id="who-we-help-title">Who We Help</h2>
         <p>From your everyday content to the product your audience comes back for.</p>
       </header>
-      <div className="szl-who-we-help-row" aria-label="Creator categories">
+      <div ref={reelRowRef} className="szl-who-we-help-row" aria-label="Creator categories" onWheel={scrollReels}>
         {creators.map((creator) => (
           <article
             className="szl-creator-reel"

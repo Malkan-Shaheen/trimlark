@@ -1,10 +1,12 @@
 "use client";
 
-import { useId, type CSSProperties } from "react";
-import { DoodleArrow, Icon } from "./Icon";
-import { useSectionMotion } from "./useSectionMotion";
+import { useId, useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ui from "./Sanziq.module.css";
 import styles from "./HowItWorks.module.css";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export type StepNumber = 1 | 2 | 3 | 4;
 export interface HowItWorksProps {
@@ -13,207 +15,94 @@ export interface HowItWorksProps {
   creatorImage?: string;
   stepOneImage?: string;
   stepTwoImage?: string;
-  /** Optional: connect these actions to your existing modal or navigation. */
   onStepAction?: (step: StepNumber) => void;
 }
 
 const steps = [
-  {
-    number: 1, title: "We study your audience",
-    description: "We analyse your content, expertise, audience and existing market opportunities.",
-    action: "See the insights",
-    detail: "Your strongest topics, the questions your audience keeps asking, and the existing opportunities in your niche become the starting point for your product.",
-  },
-  {
-    number: 2, title: "You receive tailored concepts",
-    description: "We present digital product ideas designed specifically for your followers.",
-    action: "See a sample",
-    detail: "Concepts can include a practical guide, reusable templates, or a creator toolkit. Each is shaped around your expertise and the needs of your audience.",
-  },
-  {
-    number: 3, title: "We build everything",
-    description: "SANZIQ handles the content, design, storefront and launch materials.",
-    action: "See what we build",
-    detail: "From the product content and design to the storefront and launch assets, SANZIQ handles the production work behind the scenes.",
-  },
-  {
-    number: 4, title: "You approve and launch",
-    description: "Nothing goes live without your approval. We publish and you start earning directly.",
-    action: "Your product, your call",
-    detail: "You review the final direction, content, design and launch materials before approval. Once you are ready, we publish your product for your audience.",
-  },
+  { number: 1, title: "We study your audience", description: "We analyse your content, expertise, audience and existing market opportunities." },
+  { number: 2, title: "You receive tailored concepts", description: "We present digital product ideas designed specifically for your followers." },
+  { number: 3, title: "We build everything", description: "SANZIQ handles the content, design, storefront and launch materials." },
+  { number: 4, title: "You approve and launch", description: "Nothing goes live without your approval. We publish and you start earning directly." },
 ] as const;
 
-function Tick({ green = false }: { green?: boolean }) {
-  return <span className={`${styles.tick} ${green ? styles.greenTick : ""}`}><Icon name="check" /></span>;
-}
-
-function Portrait({ src, className = "" }: { src: string; className?: string }) {
-  return (
-    <div className={`${styles.polaroid} ${className}`}>
-      <img src={src} alt="" width="300" height="410" loading="lazy" decoding="async" />
-      <span>YOUR VOICE. YOUR WORLD.</span>
-    </div>
-  );
-}
-
-function InsightsVisual({ image }: { image: string }) {
-  return (
-    <div className={`${styles.scene} ${styles.insightsScene}`} data-sq-scene aria-hidden="true">
-      <div className={styles.halo} />
-      <Portrait src={image} className={`${styles.heroPortrait} ${styles.floating}`} />
-      <div className={`${styles.insightsCard} ${styles.paperCard} ${styles.floating}`}>
-        <div className={styles.cardTitle}><Icon name="chart" /> Audience insights</div>
-        <span className={styles.sampleLabel}>SAMPLE ANALYSIS</span>
-        {[
-          ["Content that resonates", "92%", "92%"],
-          ["Top audience interests", "87%", "87%"],
-          ["Product opportunities", "6 ideas", "68%"],
-        ].map(([label, value, width]) => (
-          <div className={styles.insight} key={label}>
-            <div><span>{label}</span><strong>{value}</strong></div>
-            <span className={styles.track}><i style={{ "--fill": width } as CSSProperties} /></span>
-          </div>
-        ))}
-      </div>
-      <DoodleArrow className={styles.insightArrow} />
-      <svg className={styles.pinkScribble} viewBox="0 0 70 58" fill="none">
-        <path d="m8 43 45-32-24 35 29-22-15 24" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </div>
-  );
-}
-
-function ProductVisual({ image }: { image: string }) {
-  return (
-    <div className={`${styles.scene} ${styles.productScene}`} data-sq-scene aria-hidden="true">
-      <div className={styles.halo} />
-      <Portrait src={image} className={`${styles.smallPortrait} ${styles.floating}`} />
-      <div className={`${styles.planBook} ${styles.floating}`}>
-        <span className={styles.bookKicker}>A LITTLE STRUCTURE. A LOT OF YOU.</span>
-        <h4>The<br />Creator<br /><em>Plan</em></h4>
-        <div className={styles.bookOrbit} />
-        <span className={styles.bookFooter}>MADE WITH SANZIQ</span>
-      </div>
-      <div className={`${styles.checklistCard} ${styles.paperCard} ${styles.floating}`}>
-        <div className={styles.cardTitle}>The Creator Plan</div>
-        {["Outline", "Content & design", "Pricing strategy", "Launch plan"].map((item) => (
-          <div className={styles.checklistItem} key={item}><Tick /><span>{item}</span></div>
-        ))}
-      </div>
-      <div className={`${styles.audienceBadge} ${styles.paperCard} ${styles.floating}`}>
-        <span>Built for <strong>your</strong> audience</span>
-        <div className={styles.audienceBottom}>
-          <span className={styles.avatars}>
-            <img src={image} alt="" loading="lazy" width="26" height="26" />
-            <span>Y</span><span>A</span><span>+YOU</span>
-          </span>
-          <Icon name="heart" width="17" height="17" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ApprovalVisual() {
-  return (
-    <div className={`${styles.scene} ${styles.approvalScene}`} data-sq-scene aria-hidden="true">
-      <div className={styles.halo} />
-      <div className={`${styles.toolkitBook} ${styles.floating}`}>
-        <span className={styles.bookKicker}>YOUR NEXT CHAPTER STARTS HERE</span>
-        <h4>The Creator<br /><em>Toolkit</em></h4>
-        <span className={styles.toolkitRule} />
-        <span className={styles.bookFooter}>PLAN &nbsp; / &nbsp; CREATE &nbsp; / &nbsp; GROW</span>
-      </div>
-      <div className={`${styles.approvalCard} ${styles.paperCard} ${styles.floating}`}>
-        <div className={styles.cardTitle}>Product preview <span className={styles.approvalDot} /></div>
-        {["Content", "Design", "Pricing", "Everything looks great!"].map((item) => (
-          <div className={styles.checklistItem} key={item}><Tick green /><span>{item}</span></div>
-        ))}
-      </div>
-      <div className={`${styles.stickyNote} ${styles.floating}`}>
-        <span className={styles.tape} />Approved!<br />Let&rsquo;s launch.
-      </div>
-    </div>
-  );
-}
-
-function RevenueVisual() {
-  const bars = [18, 29, 42, 56, 73, 94];
-  return (
-    <div className={`${styles.scene} ${styles.revenueScene}`} data-sq-scene aria-hidden="true">
-      <div className={styles.halo} />
-      <div className={`${styles.revenueCard} ${styles.paperCard} ${styles.floating}`}>
-        <div className={styles.revenueTop}><span>Total revenue</span><span>DEMO DATA</span></div>
-        <div className={styles.revenueAmount}>$12,480<span><Icon name="chart" width="19" height="19" /></span></div>
-        <div className={styles.chart}>
-          {bars.map((height, index) => (
-            <div className={styles.chartColumn} key={height}>
-              <div className={styles.barSlot}><i style={{ height: `${height}%`, "--bar-delay": `${index * 85}ms` } as CSSProperties} /></div>
-              <span>{["JAN", "FEB", "MAR", "APR", "MAY", "JUN"][index]}</span>
-            </div>
-          ))}
-        </div>
-        <span className={styles.chartCaption}>An illustrative look at your product dashboard</span>
-      </div>
-      <div className={`${styles.restBadge} ${styles.paperCard} ${styles.floating}`}>
-        <span>You create.<br /><strong>We handle the rest.</strong></span>
-      </div>
-      <DoodleArrow className={styles.revenueArrow} />
-    </div>
-  );
-}
-
-export function HowItWorks({
-  id = "how-it-works", className = "", creatorImage = "/images/creator-portrait.webp", stepOneImage, stepTwoImage, onStepAction,
-}: HowItWorksProps) {
-  const ref = useSectionMotion();
+export function HowItWorks({ id = "how-it-works", className = "", onStepAction }: HowItWorksProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const titleId = useId();
-  const visuals = [
-    <InsightsVisual image={stepOneImage ?? creatorImage} />,
-    <ProductVisual image={stepTwoImage ?? creatorImage} />,
-    <ApprovalVisual />,
-    <RevenueVisual />,
-  ];
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const context = gsap.context(() => {
+      const entrance = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top 85%",
+          end: "top top",
+          scrub: 1,
+        },
+      });
+
+      entrance
+        .fromTo("[data-hiw-intro]", { autoAlpha: 0, x: -110 }, { autoAlpha: 1, x: 0, duration: 1, ease: "none" })
+        .fromTo("[data-hiw-phone]", { yPercent: 95, rotate: -4 }, { yPercent: 0, rotate: 0, duration: 1, ease: "none" }, "<");
+
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "+=2200",
+          scrub: 1,
+          pin: true,
+          anticipatePin: 1,
+        },
+      });
+
+      timeline
+        .to({}, { duration: 0.24 })
+        .to("[data-hiw-intro]", { autoAlpha: 0, y: -26, duration: 0.5, ease: "none" })
+        .to("[data-hiw-logo]", { autoAlpha: 0, scale: 0.94, duration: 0.34, ease: "none" }, "<")
+        .to("[data-hiw-screen]", { backgroundColor: "#29404e", duration: 0.72, ease: "none" })
+        .to(section, { backgroundColor: "#fbf7f1", duration: 0.72, ease: "none" }, "<")
+        .to("[data-hiw-phone]", { x: 10, rotate: 1.5, duration: 0.46, ease: "none" }, "<")
+        .fromTo("[data-hiw-message]", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.56, ease: "none" }, "<0.22")
+        .fromTo("[data-hiw-step]", { autoAlpha: 0, y: 28, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, stagger: 0.12, duration: 0.6, ease: "none" }, "<0.08")
+        .to({}, { duration: 0.45 });
+    }, section);
+
+    return () => context.revert();
+  }, []);
 
   return (
-    <section ref={ref} id={id} aria-labelledby={titleId} className={`${ui.section} ${styles.section} ${className}`}>
-      <div className={ui.container}>
-        <header className={styles.header} data-sq-reveal>
+    <section ref={sectionRef} id={id} aria-labelledby={titleId} className={`${ui.section} ${styles.section} ${className}`}>
+      <div className={styles.canvas}>
+        <header className={styles.intro} data-hiw-intro>
           <p className={ui.eyebrow}>How it works</p>
-          <h2 id={titleId} className={ui.heading}>
-            From idea to income,<br />without the <span className={styles.underlined}>overwhelm.
-              <svg viewBox="0 0 330 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11Q164-3 325 9M29 16Q179 7 304 14" /></svg>
-            </span>
-          </h2>
-          <p className={ui.subtitle}>Your expertise. Our behind-the-scenes magic. Something your audience will love.</p>
-          <div className={`${ui.handwritten} ${styles.leftNote}`} aria-hidden="true">Your expertise<br />matters.<DoodleArrow /></div>
-          <div className={`${ui.handwritten} ${styles.rightNote}`} aria-hidden="true">Less guesswork.<br />More freedom.</div>
+          <h2 id={titleId} className={ui.heading}>Your audience already knows<br />what they want.</h2>
+          <p>SANZIQ turns the signals in your content into a digital product made for the people already following you.</p>
         </header>
 
-        <ol className={styles.steps}>
-          {steps.map((step, index) => (
-            <li className={styles.step} key={step.number}>
-              <div className={`${styles.copy} ${styles.stepCopyReveal}`} data-sq-reveal>
-                <span className={styles.stepNumber} aria-hidden="true">0{step.number}<span /></span>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-                {onStepAction ? (
-                  <button className={styles.action} type="button" onClick={() => onStepAction(step.number)}>
-                    {step.action}<Icon name="arrow" width="18" height="18" />
-                  </button>
-                ) : (
-                  <details className={styles.details}>
-                    <summary className={styles.action}>{step.action}<Icon name="arrow" width="18" height="18" /></summary>
-                    <p>{step.detail}</p>
-                  </details>
-                )}
-              </div>
-              <div className={`${styles.visual} ${styles.stepVisualReveal}`} data-sq-reveal>{visuals[index]}</div>
+        <div className={styles.phone} data-hiw-phone aria-hidden="true">
+          <div className={styles.phoneScreen} data-hiw-screen>
+            <div className={styles.phoneLogo} data-hiw-logo>
+              <strong>SANZIQ</strong>
+              <span>Your next product starts here.</span>
+            </div>
+            <p className={styles.phoneMessage} data-hiw-message>Your expertise.<br /><em>Turned into products.</em></p>
+          </div>
+          <img src="/images/hand.png" alt="" />
+        </div>
+
+        <ol className={styles.steps} aria-label="The four SANZIQ steps">
+          {steps.map((step) => (
+            <li className={`${styles.step} ${styles[`step${step.number}`]}`} data-hiw-step key={step.number}>
+              <span>0{step.number}</span>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+              {onStepAction && <button type="button" onClick={() => onStepAction(step.number)}>Explore step</button>}
             </li>
           ))}
         </ol>
-        <div className={styles.endNote} data-sq-reveal><span>You bring the spark. We help it become something.</span></div>
       </div>
     </section>
   );
