@@ -115,6 +115,12 @@ export const Hero = ({
     });
   };
 
+  useEffect(() => {
+    const handleOpenProfileForm = () => openProfileForm();
+    window.addEventListener('sanziq:open-profile-form', handleOpenProfileForm);
+    return () => window.removeEventListener('sanziq:open-profile-form', handleOpenProfileForm);
+  }, []);
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (busy || submitLock.current) return;

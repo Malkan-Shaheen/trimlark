@@ -19,28 +19,28 @@ export interface HowItWorksProps {
 
 const steps = [
   {
-    number: 1, title: "We study your world.",
-    description: "We explore your expertise, content, and audience to discover the product your followers will genuinely want.",
+    number: 1, title: "We study your audience",
+    description: "We analyse your content, expertise, audience and existing market opportunities.",
     action: "See the insights",
-    detail: "Your strongest topics, the questions your audience keeps asking, and the problems you can help them solve become the starting point for your product.",
+    detail: "Your strongest topics, the questions your audience keeps asking, and the existing opportunities in your niche become the starting point for your product.",
   },
   {
-    number: 2, title: "Get a product built for you.",
-    description: "From the first outline to the finishing touches, we turn your knowledge into a digital product that sounds, looks, and feels like you.",
+    number: 2, title: "You receive tailored concepts",
+    description: "We present digital product ideas designed specifically for your followers.",
     action: "See a sample",
-    detail: "A product could be a practical guide, a reusable template collection, or a creator toolkit. Its content and format are shaped around your expertise and audience.",
+    detail: "Concepts can include a practical guide, reusable templates, or a creator toolkit. Each is shaped around your expertise and the needs of your audience.",
   },
   {
-    number: 3, title: "You approve everything.",
-    description: "Review the product, suggest changes, and make sure it feels 100% you. Nothing goes live without your approval.",
+    number: 3, title: "We build everything",
+    description: "SANZIQ handles the content, design, storefront and launch materials.",
+    action: "See what we build",
+    detail: "From the product content and design to the storefront and launch assets, SANZIQ handles the production work behind the scenes.",
+  },
+  {
+    number: 4, title: "You approve and launch",
+    description: "Nothing goes live without your approval. We publish and you start earning directly.",
     action: "Your product, your call",
-    detail: "You review the direction, content, design, and final product. Give feedback before launch so the finished product represents your voice and standards.",
-  },
-  {
-    number: 4, title: "We handle the tech.",
-    description: "Checkout, digital delivery, and the behind-the-scenes setup. We take care of the moving parts so you can keep doing what you do best.",
-    action: "Focus on creating",
-    detail: "SANZIQ handles the product's technical setup and delivery flow. The revenue dashboard shown here is an illustrative interface, not a promise of earnings.",
+    detail: "You review the final direction, content, design and launch materials before approval. Once you are ready, we publish your product for your audience.",
   },
 ] as const;
 

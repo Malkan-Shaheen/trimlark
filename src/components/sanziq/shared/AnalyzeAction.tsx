@@ -29,7 +29,13 @@ export function AnalyzeAction({
     }
 
     const analyzer = document.getElementById(analyzerId);
-    if (!analyzer) return; // Keep the ordinary anchor fallback.
+    if (!analyzer) {
+      // The hero starts in its introductory state and creates the form only
+      // after a CTA is chosen. Ask it to reveal the form, then focus it there.
+      event.preventDefault();
+      window.dispatchEvent(new Event('sanziq:open-profile-form'));
+      return;
+    }
 
     event.preventDefault();
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

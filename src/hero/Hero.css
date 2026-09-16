@@ -319,16 +319,22 @@
 .szh-social-track {
   display: flex;
   width: max-content;
-  animation: szh-social-marquee 12s linear infinite;
+  animation: szh-social-marquee 20s linear infinite;
   will-change: transform;
 }
-.szh-social-group { display: flex; flex: 0 0 auto; gap: 36px; padding-right: 36px; }
+.szh-social-group {
+  display: flex;
+  flex: 0 0 max(100vw, 920px);
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 16px;
+}
 .szh-social-item {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-width: 150px;
+  min-width: 0;
   min-height: 72px;
   padding: 14px 8px;
   color: #263238;
@@ -345,7 +351,11 @@
 .szh-social-item .szh-social-icon { color: #263238; filter: grayscale(1) contrast(1.6); }
 .szh-social-item .szh-social-icon img { filter: grayscale(1) contrast(3); opacity: .9; }
 .szh-social-name { opacity: .86; }
+/* Two identical full-width groups make the -50% reset invisible. */
 @keyframes szh-social-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .szh-social-track { animation-play-state: paused; }
+}
 .szh-sr-only {
   position: absolute;
   width: 1px;
@@ -388,7 +398,7 @@
   .szh-country-trigger { padding-inline: 8px; font-size: 12px; }
   .szh-visual { width: 100%; max-width: 440px; }
   .szh-social-banner { margin-top: 42px; }
-  .szh-social-group { gap: 24px; padding-right: 24px; }
+  .szh-social-group { flex-basis: max(100vw, 760px); gap: 18px; }
   .szh-social-item { min-width: 130px; min-height: 64px; gap: 8px; padding: 13px 6px; font-size: 12px; }
   .szh-social-icon { width: 25px; height: 25px; }
   .szh-social-icon svg, .szh-social-icon img { width: 24px; height: 24px; }
