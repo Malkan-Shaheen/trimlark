@@ -1,5 +1,5 @@
-.section { height: 100svh; min-height: 640px; padding: 0; background: #18221f; }
-.section::before { content: ""; position: absolute; z-index: -1; inset: 0; background: #18221f; }
+.section { --hiw-background: #1b2a33; height: 100svh; min-height: 640px; padding: 0; background: var(--hiw-background); }
+.section::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--hiw-background); }
 .canvas { position: relative; width: min(1160px, calc(100% - 64px)); height: 100%; margin-inline: auto; overflow: hidden; }
 .intro { position: absolute; z-index: 5; top: clamp(52px, 9vh, 104px); left: 50%; width: min(100%, 680px); transform: translateX(-50%); text-align: center; }
 .intro > p:first-child { margin-bottom: 17px; }

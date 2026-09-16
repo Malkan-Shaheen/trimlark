@@ -15,6 +15,7 @@ interface HeroProps {
   onAnalyze: (username: string, platform: Platform) => void | Promise<void>;
   isLoading?: boolean;
   artworkSrc?: string;
+  initialFormMode?: boolean;
 }
 
 type HeroStep = 'profile' | 'contact';
@@ -81,12 +82,13 @@ export const Hero = ({
   onAnalyze,
   isLoading = false,
   artworkSrc = DEFAULT_ARTWORK,
+  initialFormMode = false,
 }: HeroProps) => {
   const [selectedPlatform, setSelectedPlatform] = useState<Platform>('instagram');
   const [username, setUsername] = useState('');
   const [inputError, setInputError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isDiscoveryMode, setIsDiscoveryMode] = useState(false);
+  const [isDiscoveryMode, setIsDiscoveryMode] = useState(initialFormMode);
   const [step, setStep] = useState<HeroStep>('profile');
   const [phone, setPhone] = useState('');
   const [countryCode, setCountryCode] = useState('+92');
@@ -230,7 +232,7 @@ export const Hero = ({
   const selectedCountry = COUNTRY_CODES.find((country) => country.code === countryCode) ?? COUNTRY_CODES[0];
 
   return (
-    <section id="hero-section" className={`szh-hero${isDiscoveryMode ? ' szh-hero--form-mode' : ''}`} aria-labelledby="szh-title">
+    <section id="creator-form-section" className={`szh-hero${isDiscoveryMode ? ' szh-hero--form-mode' : ''}`} aria-labelledby="szh-title">
       <div className="szh-inner">
         <div className="szh-layout">
           <div className="szh-content">

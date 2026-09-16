@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Navbar } from './components/Navbar';
+// import { Navbar } from './components/Navbar';
 import { Hero } from './hero/Hero';
+import { VisualHero } from './hero/VisualHero';
 import { LandingSections } from './components/sanziq';
 import { LoginModal } from './components/LoginModal';
 import { Platform } from './types';
@@ -37,14 +38,19 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#192428] font-['Plus_Jakarta_Sans'] antialiased selection:bg-[#D49B37] selection:text-white">
-      {/* 1. Header / Navigation */}
+      {/* Existing header / navigation — temporarily hidden while the visual hero is developed.
       <Navbar
         onOpenLogin={() => setIsLoginOpen(true)}
         onFocusAnalyzer={handleFocusAnalyzer}
-      />
+      /> */}
 
       <main>
-        <Hero onAnalyze={handleAnalyze} />
+        {/* Existing functional hero — retained for the upcoming content pass.
+        <Hero onAnalyze={handleAnalyze} /> */}
+        <VisualHero onOpenLogin={() => setIsLoginOpen(true)} />
+        <section className="szv-form-stage">
+          <Hero onAnalyze={handleAnalyze} initialFormMode />
+        </section>
         <LandingSections />
       </main>
 
