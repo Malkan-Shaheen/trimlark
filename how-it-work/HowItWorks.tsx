@@ -73,8 +73,8 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
           .to({}, { duration: 0.45 });
       } else {
         timeline
-          .fromTo("[data-hiw-step]", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.32, ease: "none" }, "<")
-          .to("[data-hiw-steps]", { yPercent: -20, duration: 1.2, ease: "none" })
+          .fromTo("[data-hiw-step], [data-hiw-step-lines]", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.32, ease: "none" }, "<")
+          .to("[data-hiw-steps], [data-hiw-step-lines]", { yPercent: -20, duration: 1.2, ease: "none" })
           .to({}, { duration: 0.05 });
       }
     }, section);
@@ -101,6 +101,12 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
           </div>
           <img src="/images/hand1.png" alt="" />
         </div>
+
+        <svg className={styles.stepLines} data-hiw-step-lines aria-hidden="true" viewBox="0 0 1000 1500" preserveAspectRatio="none">
+          <path d="M 145 185 C 235 118, 300 276, 392 222 S 545 342, 630 304 S 706 430, 765 465" />
+          <path d="M 765 465 C 696 525, 648 489, 588 565 S 438 618, 374 686 S 265 709, 205 745" />
+          <path d="M 205 745 C 302 806, 365 744, 455 815 S 612 844, 690 928 S 805 966, 870 1010" />
+        </svg>
 
         <ol className={styles.steps} data-hiw-steps aria-label="The four SANZIQ steps">
           {steps.map((step) => (
