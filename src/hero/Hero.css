@@ -26,7 +26,7 @@
 .szh-hero--embedded .szh-inner { max-width: none; padding: 0; }
 .szh-hero--embedded .szh-layout { display: block; min-height: 0; }
 .szh-hero--embedded.szh-hero--form-mode .szh-layout { min-height: 0; }
-.szh-hero--embedded .szh-content { max-width: 610px; }
+.szh-hero--embedded .szh-content { max-width: 500px; }
 .szh-hero--embedded .szh-analyzer, .szh-hero--embedded .szh-contact-panel { margin-top: 22px; }
 .szh-hero :where(h1, h2, p, figure, fieldset) { margin: 0; }
 .szh-hero :where(button, input) { font: inherit; }
@@ -115,6 +115,8 @@
   min-height: min(620px, calc(100vh - var(--szh-top-space) - 88px));
 }
 .szh-hero--form-mode .szh-content { width: 100%; max-width: 640px; }
+.szh-hero--embedded.szh-hero--form-mode .szh-content { max-width: 460px; }
+.szh-hero--embedded .szh-contact-panel { max-width: 420px; }
 .szh-hero--form-mode .szh-description,
 .szh-hero--form-mode .szh-discover { display: none; }
 .szh-hero--form-mode .szh-analyzer,
