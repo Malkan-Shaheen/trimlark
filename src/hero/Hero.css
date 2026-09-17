@@ -22,6 +22,12 @@
 }
 
 .szh-hero *, .szh-hero *::before, .szh-hero *::after { box-sizing: border-box; }
+.szh-hero--embedded { overflow: visible; padding: 0; background: transparent; }
+.szh-hero--embedded .szh-inner { max-width: none; padding: 0; }
+.szh-hero--embedded .szh-layout { display: block; min-height: 0; }
+.szh-hero--embedded.szh-hero--form-mode .szh-layout { min-height: 0; }
+.szh-hero--embedded .szh-content { max-width: 610px; }
+.szh-hero--embedded .szh-analyzer, .szh-hero--embedded .szh-contact-panel { margin-top: 22px; }
 .szh-hero :where(h1, h2, p, figure, fieldset) { margin: 0; }
 .szh-hero :where(button, input) { font: inherit; }
 .szh-hero button { cursor: pointer; }

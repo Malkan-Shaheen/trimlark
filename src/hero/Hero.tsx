@@ -17,6 +17,7 @@ interface HeroProps {
   artworkSrc?: string;
   initialFormMode?: boolean;
   animateOnEnter?: boolean;
+  embedded?: boolean;
 }
 
 type HeroStep = 'profile' | 'contact';
@@ -85,6 +86,7 @@ export const Hero = ({
   artworkSrc = DEFAULT_ARTWORK,
   initialFormMode = false,
   animateOnEnter = false,
+  embedded = false,
 }: HeroProps) => {
   const [selectedPlatform, setSelectedPlatform] = useState<Platform>('instagram');
   const [username, setUsername] = useState('');
@@ -251,18 +253,20 @@ export const Hero = ({
   const selectedCountry = COUNTRY_CODES.find((country) => country.code === countryCode) ?? COUNTRY_CODES[0];
 
   return (
-    <section ref={heroRef} id="creator-form-section" className={`szh-hero${isDiscoveryMode ? ' szh-hero--form-mode' : ''}${animateOnEnter ? ' szh-hero--scroll-reveal' : ''}${hasEnteredView ? ' szh-hero--revealed' : ''}`} aria-labelledby="szh-title">
+    <section ref={heroRef} id="creator-form-section" className={`szh-hero${embedded ? ' szh-hero--embedded' : ''}${isDiscoveryMode ? ' szh-hero--form-mode' : ''}${animateOnEnter ? ' szh-hero--scroll-reveal' : ''}${hasEnteredView ? ' szh-hero--revealed' : ''}`} aria-labelledby={embedded ? undefined : 'szh-title'} aria-label={embedded ? 'Creator profile analysis form' : undefined}>
       <div className="szh-inner">
         <div className="szh-layout">
           <div className="szh-content">
-            <div className="szh-eyebrow">
-              <span>Built for creators</span>
-            </div>
+            {!embedded && <>
+              <div className="szh-eyebrow">
+                <span>Built for creators</span>
+              </div>
 
-            <h1 id="szh-title" className="szh-title">
-              <span>Turn your audience into</span>
-              <span className="szh-title-accent">a digital product.</span>
-            </h1>
+              <h1 id="szh-title" className="szh-title">
+                <span>Turn your audience into</span>
+                <span className="szh-title-accent">a digital product.</span>
+              </h1>
+            </>}
 
             <p className="szh-description">
               SANZIQ studies your expertise, content and audience, then develops a digital product your followers will genuinely want. You approve everything. We handle the rest.
@@ -396,7 +400,7 @@ export const Hero = ({
 
           </div>
 
-          <figure className="szh-visual">
+          {!embedded && <figure className="szh-visual">
             <img
               className="szh-artwork"
               src={artworkSrc}
@@ -409,11 +413,11 @@ export const Hero = ({
             <figcaption className="szh-sr-only">
               Illustrative product concept, not a customer result.
             </figcaption>
-          </figure>
+          </figure>}
         </div>
       </div>
 
-      <div className="szh-social-banner" aria-label="Creator platforms">
+      {!embedded && <div className="szh-social-banner" aria-label="Creator platforms">
         <div className="szh-social-track">
           {[false, true].map((isDuplicate) => (
             <div className="szh-social-group" aria-hidden={isDuplicate} key={String(isDuplicate)}>
@@ -426,7 +430,7 @@ export const Hero = ({
             </div>
           ))}
         </div>
-      </div>
+      </div>}
 
       {isSuccessModalOpen && (
         <div className="szh-success-backdrop" onMouseDown={closeSuccessModal}>

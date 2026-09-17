@@ -19,10 +19,10 @@ export interface HowItWorksProps {
 }
 
 const steps = [
-  { number: 1, title: "We study your audience", description: "We analyse your content, expertise, audience and existing market opportunities." },
-  { number: 2, title: "You receive tailored concepts", description: "We present digital product ideas designed specifically for your followers." },
-  { number: 3, title: "We build everything", description: "SANZIQ handles the content, design, storefront and launch materials." },
-  { number: 4, title: "You approve and launch", description: "Nothing goes live without your approval. We publish and you start earning directly." },
+  { number: 1, image: "/images/img1.jpeg", title: "We study your audience", description: "We analyse your content, expertise, audience and existing market opportunities." },
+  { number: 2, image: "/images/img5.jpg", title: "You receive tailored concepts", description: "We present digital product ideas designed specifically for your followers." },
+  { number: 3, image: "/images/img3.jpeg", title: "We build everything", description: "SANZIQ handles the content, design, storefront and launch materials." },
+  { number: 4, image: "/images/img4.jpeg", title: "You approve and launch", description: "Nothing goes live without your approval. We publish and you start earning directly." },
 ] as const;
 
 export function HowItWorks({ id = "how-it-works", className = "", onStepAction }: HowItWorksProps) {
@@ -65,9 +65,18 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
         .to(section, { "--hiw-background": "#fbf7f1", duration: 0.72, ease: "none" }, "<")
         .to("[data-hiw-phone]", { x: 10, rotate: 1.5, duration: 0.46, ease: "none" }, "<")
         .fromTo("[data-hiw-message]", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.56, ease: "none" }, "<0.22")
-        .to("[data-hiw-intro]", { autoAlpha: 0, y: -26, duration: 0.5, ease: "none" }, "<0.08")
-        .fromTo("[data-hiw-step]", { autoAlpha: 0, y: 28, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, stagger: 0.12, duration: 0.6, ease: "none" }, "<")
-        .to({}, { duration: 0.45 });
+        .to("[data-hiw-intro]", { autoAlpha: 0, y: -26, duration: 0.5, ease: "none" }, "<0.08");
+
+      if (window.matchMedia("(max-width: 820px)").matches) {
+        timeline
+          .fromTo("[data-hiw-step]", { autoAlpha: 0, y: 28, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, stagger: 0.12, duration: 0.6, ease: "none" }, "<")
+          .to({}, { duration: 0.45 });
+      } else {
+        timeline
+          .fromTo("[data-hiw-step]", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.32, ease: "none" }, "<")
+          .to("[data-hiw-steps]", { yPercent: -20, duration: 1.2, ease: "none" })
+          .to({}, { duration: 0.05 });
+      }
     }, section);
 
     return () => context.revert();
@@ -90,16 +99,39 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
             </div>
             <p className={styles.phoneMessage} data-hiw-message>Your expertise.<br /><em>Turned into products.</em></p>
           </div>
-          <img src="/images/hand.png" alt="" />
+          <img src="/images/hand1.png" alt="" />
         </div>
 
-        <ol className={styles.steps} aria-label="The four SANZIQ steps">
+        <ol className={styles.steps} data-hiw-steps aria-label="The four SANZIQ steps">
           {steps.map((step) => (
             <li className={`${styles.step} ${styles[`step${step.number}`]}`} data-hiw-step key={step.number}>
-              <span>0{step.number}</span>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-              {onStepAction && <button type="button" onClick={() => onStepAction(step.number)}>Explore step</button>}
+              <img className={styles.stepImage} src={step.image} alt="" />
+              <span className={styles.stepNumber}>0{step.number}</span>
+              <div className={styles.stepContent}>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+                {onStepAction && <button type="button" onClick={() => onStepAction(step.number)}>Explore step</button>}
+              </div>
+              {step.number === 2 && (
+                <>
+                  <div className={styles.miniCards} aria-hidden="true">
+                    <span className={`${styles.miniCard} ${styles.miniLogoCard}`}><img src="/images/asos.svg" alt="" /></span>
+                  </div>
+                  <div className={`${styles.miniCards} ${styles.miniCardsReverse}`} aria-hidden="true">
+                    <span className={`${styles.miniCard} ${styles.miniLogoCard}`}><img src="/images/tiktok.svg" alt="" /></span>
+                  </div>
+                </>
+              )}
+              {step.number === 3 && (
+                <>
+                  <div className={styles.miniCards} aria-hidden="true">
+                    <span className={`${styles.miniCard} ${styles.miniLogoCard}`}><img src="/images/adidas.svg" alt="" /></span>
+                  </div>
+                  <div className={`${styles.miniCards} ${styles.miniCardsReverse}`} aria-hidden="true">
+                    <span className={`${styles.miniCard} ${styles.miniLogoCard}`}><img src="/images/dyson.svg" alt="" /></span>
+                  </div>
+                </>
+              )}
             </li>
           ))}
         </ol>
