@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ui from "./Sanziq.module.css";
@@ -28,6 +28,18 @@ const steps = [
 export function HowItWorks({ id = "how-it-works", className = "", onStepAction }: HowItWorksProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleId = useId();
+  const [activeStep, setActiveStep] = useState<StepNumber>(1);
+  const [hoveredStep, setHoveredStep] = useState<StepNumber | null>(null);
+
+  useEffect(() => {
+    if (hoveredStep !== null) return;
+
+    const cycle = window.setInterval(() => {
+      setActiveStep((step) => (step === 4 ? 1 : (step + 1) as StepNumber));
+    }, 2600);
+
+    return () => window.clearInterval(cycle);
+  }, [hoveredStep]);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -103,14 +115,22 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
         </div>
 
         <svg className={styles.stepLines} data-hiw-step-lines aria-hidden="true" viewBox="0 0 1000 1500" preserveAspectRatio="none">
-          <path d="M 145 185 C 235 118, 300 276, 392 222 S 545 342, 630 304 S 706 430, 765 465" />
+          <path d="M 145 265 C 235 198, 302 345, 395 288 S 548 388, 632 342 S 708 430, 765 465" />
           <path d="M 765 465 C 696 525, 648 489, 588 565 S 438 618, 374 686 S 265 709, 205 745" />
           <path d="M 205 745 C 302 806, 365 744, 455 815 S 612 844, 690 928 S 805 966, 870 1010" />
         </svg>
 
         <ol className={styles.steps} data-hiw-steps aria-label="The four SANZIQ steps">
           {steps.map((step) => (
-            <li className={`${styles.step} ${styles[`step${step.number}`]}`} data-hiw-step key={step.number}>
+            <li
+              className={`${styles.step} ${styles[`step${step.number}`]} ${(hoveredStep ?? activeStep) === step.number ? styles.stepSpeechActive : ""}`}
+              data-hiw-step
+              key={step.number}
+              onMouseEnter={() => setHoveredStep(step.number)}
+              onMouseLeave={() => setHoveredStep(null)}
+              onFocus={() => setHoveredStep(step.number)}
+              onBlur={() => setHoveredStep(null)}
+            >
               <img className={styles.stepImage} src={step.image} alt="" />
               <span className={styles.stepNumber}>0{step.number}</span>
               <div className={styles.stepContent}>

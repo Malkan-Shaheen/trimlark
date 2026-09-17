@@ -23,12 +23,20 @@
 .step { position: absolute; width: clamp(132px, 13vw, 182px); aspect-ratio: 1; overflow: visible; border: 1px solid #e5ddd1; border-radius: 16px; background: #fffdf8; box-shadow: 0 15px 30px rgba(29, 42, 39, .1); opacity: 0; pointer-events: auto; transform: translateY(28px); }
 .stepImage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 round 15px); transition: transform .55s cubic-bezier(.22, .8, .2, 1), filter .45s ease; }
 .stepNumber { position: absolute; z-index: 2; top: 10px; left: 10px; padding: 5px 7px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(255,253,248,.88); color: #9c6f14; font-size: 9px; font-weight: 800; letter-spacing: .14em; line-height: 1; }
-.stepContent { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; justify-content: end; padding: 14px; border-radius: 15px; background: linear-gradient(180deg, rgba(20,31,37,.05) 18%, rgba(20,31,37,.93) 100%); opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .4s cubic-bezier(.22, .8, .2, 1); }
+.stepContent { position: absolute; z-index: 1; display: flex; box-sizing: border-box; width: calc(100% + 14px); flex-direction: column; padding: 10px 11px; border: 1px solid rgba(229, 221, 209, .9); border-radius: 12px; background: rgba(255, 253, 248, .96); box-shadow: 0 9px 18px rgba(22, 32, 36, .18); opacity: 0; transition: opacity .28s ease, transform .42s cubic-bezier(.22, .8, .2, 1); }
+.stepContent::after { position: absolute; bottom: -6px; left: 18px; width: 12px; height: 12px; border-right: 1px solid rgba(229, 221, 209, .9); border-bottom: 1px solid rgba(229, 221, 209, .9); background: rgba(255, 253, 248, .96); content: ''; transform: rotate(45deg); }
 .step:hover .stepImage, .step:focus-within .stepImage { filter: saturate(.84); transform: scale(1.08); }
 .step:hover .stepContent, .step:focus-within .stepContent { opacity: 1; transform: translateY(0); }
-.step h3 { margin: 0; color: #fffdf8; font-family: var(--sq-serif); font-size: clamp(16px, 1.3vw, 20px); font-weight: 400; letter-spacing: -.045em; line-height: 1.04; }
-.step p { margin: 7px 0 0; color: rgba(255,253,248,.82); font-size: 10px; line-height: 1.42; }
-.step button { margin-top: 8px; padding: 0; border: 0; background: none; color: #e2bd67; font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; text-align: left; }
+.stepSpeechActive .stepContent { opacity: 1; transform: translateY(0) scale(1); }
+.step h3 { position: relative; z-index: 1; margin: 0; color: #1b2a33; font-family: var(--sq-serif); font-size: clamp(15px, 1.15vw, 18px); font-weight: 400; letter-spacing: -.045em; line-height: 1.04; }
+.step p { position: relative; z-index: 1; margin: 5px 0 0; color: #5e6d71; font-size: 9px; line-height: 1.38; }
+.step button { position: relative; z-index: 1; margin-top: 8px; padding: 0; border: 0; background: none; color: #a67413; font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; text-align: left; }
+.step1 .stepContent { top: calc(100% + 10px); left: -12px; transform: translateY(12px) scale(.9); transform-origin: left top; }
+.step2 .stepContent { top: calc(100% + 10px); right: -12px; transform: translateY(12px) scale(.9); transform-origin: right top; }
+.step3 .stepContent { top: calc(100% + 10px); left: -12px; transform: translateY(12px) scale(.9); transform-origin: left top; }
+.step4 .stepContent { top: calc(100% + 10px); right: -12px; transform: translateY(12px) scale(.9); transform-origin: right top; }
+.step1 .stepContent::after, .step3 .stepContent::after { top: -6px; bottom: auto; }
+.step2 .stepContent::after, .step4 .stepContent::after { top: -6px; right: 18px; bottom: auto; left: auto; }
 .miniCards { position: absolute; z-index: 3; top: 50%; left: calc(100% + 10px); display: flex; gap: 7px; align-items: center; transform: translateY(-50%); }
 .miniCardsReverse { right: calc(100% + 13px); left: auto; }
 .step2 .miniCards:not(.miniCardsReverse) { right: calc(100% + 10px); left: auto; }
@@ -49,7 +57,7 @@
 .step3 .miniCardsReverse .miniLogoCard { background: #f6dce5; }
 @keyframes hiw-float-left { 0%, 100% { transform: translateY(-50%) translate(0, 0) rotate(-2deg); } 50% { transform: translateY(-50%) translate(-4px, -8px) rotate(2deg); } }
 @keyframes hiw-float-right { 0%, 100% { transform: translateY(-50%) translate(0, 0) rotate(2deg); } 50% { transform: translateY(-50%) translate(5px, 7px) rotate(-2deg); } }
-.step1 { top: 12svh; left: 4%; }
+.step1 { top: 20svh; left: 4%; }
 .step2 { top: 37svh; right: 13%; }
 .step3 { top: 62svh; left: 10%; }
 .step4 { top: 87svh; right: 4%; }
