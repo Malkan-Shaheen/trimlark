@@ -64,8 +64,8 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
         .to("[data-hiw-screen]", { backgroundColor: "#29404e", duration: 0.72, ease: "none" }, "<")
         .to(section, { "--hiw-background": "#fbf7f1", duration: 0.72, ease: "none" }, "<")
         .to("[data-hiw-phone]", { x: 10, rotate: 1.5, duration: 0.46, ease: "none" }, "<")
-        .fromTo("[data-hiw-message]", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.56, ease: "none" }, "<0.22")
-        .to("[data-hiw-intro]", { autoAlpha: 0, y: -26, duration: 0.5, ease: "none" }, "<0.08");
+        .to("[data-hiw-intro]", { autoAlpha: 0, y: -26, duration: 0.55, ease: "none" }, "<")
+        .fromTo("[data-hiw-message]", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.56, ease: "none" }, "<0.22");
 
       if (window.matchMedia("(max-width: 820px)").matches) {
         timeline
