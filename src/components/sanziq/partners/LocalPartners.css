@@ -1,5 +1,5 @@
 .szl-local-partners { display: flex; flex-direction: column; height: 100svh; padding: clamp(42px, 5vw, 68px) 0; overflow: hidden; background: radial-gradient(circle at 15% 12%, #f6f0e3 0, rgba(246, 240, 227, 0) 34%), radial-gradient(circle at 88% 86%, #d5dfd4 0, rgba(213, 223, 212, 0) 38%), #e7ede5; color: #1c2a33; }
-.szl-local-partners-heading { flex: 0 0 auto; width: min(100% - 48px, 720px); margin: 0 auto clamp(24px, 3vw, 36px); text-align: center; }
+.szl-local-partners-heading { flex: 0 0 auto; width: min(100% - 48px, 720px); margin: 0 auto clamp(44px, 4.2vw, 62px); text-align: center; }
 .szl-local-partners-heading h2 { margin: 0; font-family: var(--szl-serif); font-size: clamp(39px, 4.7vw, 62px); font-weight: 700; letter-spacing: -.06em; line-height: 1.02; }
 .szl-local-partners-heading h2 span { color: #b58212; }
 .szl-local-partners-heading > p:last-child { max-width: 490px; margin: 16px auto 0; color: #65767a; font-size: 14px; line-height: 1.7; }

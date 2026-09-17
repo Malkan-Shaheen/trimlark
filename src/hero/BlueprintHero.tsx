@@ -21,7 +21,7 @@ const socialPlatforms = [
 function SocialLogo({ id }: { id: (typeof socialPlatforms)[number]['id'] }) {
   if (id === 'instagram') return <Instagram aria-hidden="true" />;
   if (id === 'youtube') return <Youtube aria-hidden="true" />;
-  if (id === 'snapchat') return <img src="/images/snap.svg" alt="" />;
+  if (id === 'snapchat') return <img src="/images/snapchat.svg" alt="" />;
   if (id === 'tiktok') return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.6a2.9 2.9 0 1 1-2.5-2.9V9.2a6.3 6.3 0 1 0 5.9 6.3V8.7a8.2 8.2 0 0 0 4.8 1.5V6.8A4.8 4.8 0 0 1 16.6 2Z" /></svg>;
   if (id === 'facebook') return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.75l.41-3.12H13.5V7.89c0-.9.25-1.51 1.55-1.51h1.66V3.59c-.29-.04-1.27-.12-2.42-.12-2.4 0-4.05 1.47-4.05 4.17v2.24H7.5V13h2.74v8h3.26Z" /></svg>;
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2.25h3.37l-7.37 8.42 8.67 11.08h-6.79l-5.32-6.8-5.95 6.8H2.13l7.88-9.01L1.7 2.25h6.96l4.81 6.28 5.43-6.28Zm-1.18 17.47h1.87L7.64 4.17H5.63l12.09 15.55Z" /></svg>;
