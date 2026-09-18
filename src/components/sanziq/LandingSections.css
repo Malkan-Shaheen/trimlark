@@ -6,9 +6,9 @@
   --szl-bg: #faf8f5;
   --szl-ink: #1c2a33;
   --szl-muted: #52616a;
-  --szl-gold: #c4911b;
-  --szl-gold-dark: #906414;
-  --szl-gold-soft: #f8efdd;
+  --szl-gold: #2a414e;
+  --szl-gold-dark: #2a414e;
+  --szl-gold-soft: #edf1f3;
   --szl-line: #eee7dc;
   --szl-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --szl-serif: 'Playfair Display', Georgia, serif;
@@ -29,15 +29,15 @@
 .szl-page img { display: block; max-width: 100%; }
 .szl-page svg { flex-shrink: 0; }
 .szl-page section[id] { scroll-margin-top: 95px; }
-.szl-page :where(a, button):focus-visible { outline: 2px solid #a57a25; outline-offset: 4px; }
+.szl-page :where(a, button):focus-visible { outline: 2px solid #2a414e; outline-offset: 4px; }
 .szl-page .szl-footer :where(a, button):focus-visible { outline-color: #f1d18c; }
 .szl-container { width: min(100% - 96px, 1152px); margin-inline: auto; }
 .szl-section-heading { text-align: center; max-width: 780px; margin-inline: auto; }
 .szl-eyebrow { margin-bottom: 13px; font-size: 11px; font-weight: 650; line-height: 1.3; letter-spacing: .16em; text-transform: uppercase; color: var(--szl-gold-dark); }
 .szl-heading { font-family: var(--szl-serif); font-size: clamp(34px, 3.5vw, 48px); font-weight: 700; letter-spacing: -.045em; line-height: 1.15; }
 .szl-section-description { max-width: 558px; margin: 19px auto 0; color: var(--szl-muted); font-size: 14px; line-height: 1.8; }
-.szl-button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 44px; padding: 12px 20px; border: 1px solid #996c12; border-radius: 999px; background: #996c12; color: white; font-size: 12px; font-weight: 600; line-height: 1.4; text-decoration: none; transition: background-color .18s, border-color .18s, box-shadow .18s; }
-.szl-button:hover { background: #80590c; border-color: #80590c; box-shadow: 0 5px 13px #9a701b15; }
+.szl-button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 44px; padding: 12px 20px; border: 1px solid #2a414e; border-radius: 999px; background: #2a414e; color: white; font-size: 12px; font-weight: 600; line-height: 1.4; text-decoration: none; transition: background-color .18s, border-color .18s, box-shadow .18s; }
+.szl-button:hover { background: #1c323e; border-color: #1c323e; box-shadow: 0 5px 13px rgba(42, 65, 78, .12); }
 .szl-button--secondary { color: var(--szl-ink); background: #f8f5ef; border-color: #e9e2d8; }
 .szl-button--secondary:hover { background: #f3eadb; border-color: #d9c69e; }
 .szl-button:disabled { opacity: .65; cursor: wait; }

@@ -5,7 +5,7 @@
 .szl-income-glow { position: absolute; z-index: 0; width: 46vw; height: 46vw; border-radius: 50%; filter: blur(24px); pointer-events: none; }
 .szl-income-glow--one { top: -31vw; left: -11vw; background: radial-gradient(circle, rgba(225, 184, 93, .24), transparent 68%); opacity: calc(.34 - (var(--szl-income-progress) * .17)); }
 .szl-income-glow--two { right: -18vw; bottom: -38vw; background: radial-gradient(circle, rgba(104, 180, 159, .2), transparent 70%); opacity: calc(.3 - (var(--szl-income-progress) * .13)); }
-.szl-income-kicker { margin: 0 0 18px; color: #e7bf68; font-size: 10px; font-weight: 700; letter-spacing: .19em; line-height: 1; text-transform: uppercase; opacity: .13; transform: translateY(9px); transition: opacity .55s ease, transform .55s ease; }
+.szl-income-kicker { margin: 0 0 18px; color: #2a414e; font-size: 10px; font-weight: 700; letter-spacing: .19em; line-height: 1; text-transform: uppercase; opacity: .13; transform: translateY(9px); transition: opacity .55s ease, transform .55s ease; }
 .szl-income-kicker.is-active { opacity: 1; transform: none; }
 .szl-income-title { max-width: 970px; margin: 0 auto; font-family: var(--szl-serif); font-size: clamp(42px, 6.2vw, 80px); font-weight: 600; letter-spacing: -.06em; line-height: 1.05; }
 .szl-income-line { display: block; color: transparent; background: linear-gradient(90deg, #fffdf8 0%, #fffdf8 50%, #777873 50%, #777873 100%); background-position: 100% 0; background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; opacity: .52; filter: blur(4px); transform: translateY(14px); transition: background-position .95s cubic-bezier(.22, .76, .25, 1), opacity .55s ease, filter .6s ease, transform .7s cubic-bezier(.16, 1, .3, 1); }
@@ -18,7 +18,7 @@
 .szl-income-image--two.is-inserted { transform: translateY(0) rotate(4deg) scale(1); }
 .szl-income-action { margin-top: 35px; opacity: 0; transform: translateY(18px); pointer-events: none; transition: opacity .55s ease, transform .6s cubic-bezier(.16, 1, .3, 1); }
 .szl-income-action.is-active { opacity: 1; transform: none; pointer-events: auto; }
-.szl-income-button { min-height: 52px; padding: 14px 23px; background: #c4911b; border-color: #c4911b; font-size: 13px; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); }
-.szl-income-button:hover { background: #dfab35; border-color: #dfab35; color: #1c2a33; }
+.szl-income-button { min-height: 52px; padding: 14px 23px; background: #2a414e; border-color: #2a414e; font-size: 13px; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); }
+.szl-income-button:hover { background: #1c323e; border-color: #1c323e; color: #fff; }
 @media (max-width: 650px) { .szl-income-interlude { height: 185vh; }.szl-income-sticky { min-height: 520px; }.szl-income-inner { width: min(100% - 36px, 560px); }.szl-income-title { font-size: clamp(38px, 11.2vw, 58px); line-height: 1.08; }.szl-income-action { margin-top: 30px; }.szl-income-button { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .szl-income-interlude { height: 100svh; }.szl-income-line, .szl-income-kicker, .szl-income-image, .szl-income-action { opacity: 1; filter: none; transform: none; pointer-events: auto; transition: none; }.szl-income-veil { opacity: .75; } }
