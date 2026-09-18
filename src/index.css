@@ -48,11 +48,11 @@ body {
   background: #F4EFE6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C4911B;
+  background: #2a414e;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #B38216;
+  background: #1c323e;
 }
 
 /* Shimmer shine animation on gold buttons */
