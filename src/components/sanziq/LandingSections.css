@@ -3,7 +3,7 @@
 
 /* All rules are scoped. No body, h1, button, or other global overrides. */
 .szl-page {
-  --szl-bg: #faf8f5;
+  --szl-bg: #fff;
   --szl-ink: #1c2a33;
   --szl-muted: #52616a;
   --szl-gold: #2a414e;

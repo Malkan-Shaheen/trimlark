@@ -38,7 +38,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#192428] font-['Plus_Jakarta_Sans'] antialiased selection:bg-[#D49B37] selection:text-white">
+    <div className="min-h-screen bg-white text-[#192428] antialiased selection:bg-[#D49B37] selection:text-white">
       {/* Existing header / navigation — temporarily hidden while the visual hero is developed.
       <Navbar
         onOpenLogin={() => setIsLoginOpen(true)}

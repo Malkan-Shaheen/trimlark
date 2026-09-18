@@ -26,12 +26,12 @@
 
 .szl-footer-links a:hover,
 .szl-footer-links a:focus-visible {
-  color: #d7ab4d;
+  color: #2a414e;
   transform: translateY(-2px);
 }
 
 .szl-footer-links a:focus-visible {
-  outline: 2px solid #d7ab4d;
+  outline: 2px solid #2a414e;
   outline-offset: 5px;
 }
 
