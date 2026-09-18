@@ -80,10 +80,12 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
 
       if (window.matchMedia("(max-width: 820px)").matches) {
         timeline
+          .set("[data-hiw-intro]", { autoAlpha: 0 })
           .fromTo("[data-hiw-step]", { autoAlpha: 0, y: 28, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, stagger: 0.12, duration: 0.6, ease: "none" }, "<")
           .to({}, { duration: 0.45 });
       } else {
         timeline
+          .set("[data-hiw-intro]", { autoAlpha: 0 })
           .fromTo("[data-hiw-step], [data-hiw-step-lines]", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.32, ease: "none" }, "<")
           .to("[data-hiw-steps], [data-hiw-step-lines]", { yPercent: -20, duration: 1.2, ease: "none" })
           .to({}, { duration: 0.05 });
