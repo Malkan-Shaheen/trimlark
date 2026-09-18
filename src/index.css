@@ -26,6 +26,11 @@ body {
   overflow-x: hidden;
 }
 
+::selection {
+  color: #fff;
+  background: #2a414e;
+}
+
 /* One type system for the entire application, including section-specific UI. */
 #root {
   font-family: var(--font-sans);

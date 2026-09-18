@@ -74,7 +74,7 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
         .to({}, { duration: 0.24 })
         .to("[data-hiw-screen-one]", { autoAlpha: 0, scale: 1.03, duration: 0.5, ease: "none" })
         .fromTo("[data-hiw-screen-two]", { autoAlpha: 0, scale: 1.03 }, { autoAlpha: 1, scale: 1, duration: 0.58, ease: "none" }, "<0.1")
-        .to(section, { "--hiw-background": "#fbf7f1", duration: 0.72, ease: "none" }, "<")
+        .to(section, { "--hiw-background": "#ffffff", duration: 0.72, ease: "none" }, "<")
         .to("[data-hiw-phone]", { x: 10, rotate: 1.5, duration: 0.46, ease: "none" }, "<")
         .to("[data-hiw-intro]", { autoAlpha: 0, y: -26, duration: 0.55, ease: "none" }, "<");
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowRight,
   ChevronDown,
@@ -432,7 +433,7 @@ export const Hero = ({
         </div>
       </div>}
 
-      {isSuccessModalOpen && (
+      {isSuccessModalOpen && createPortal(
         <div className="szh-success-backdrop" onMouseDown={closeSuccessModal}>
           <div className="szh-success-modal" role="dialog" aria-modal="true" aria-labelledby="szh-success-title" onMouseDown={(event) => event.stopPropagation()}>
             <span className="szh-party-piece szh-party-piece--one" aria-hidden="true" />
@@ -462,7 +463,7 @@ export const Hero = ({
             <button type="button" className="szh-success-done" onClick={closeSuccessModal}>Awesome, got it</button>
           </div>
         </div>
-      )}
+      , document.body)}
     </section>
   );
 };
