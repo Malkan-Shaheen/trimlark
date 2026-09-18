@@ -53,7 +53,7 @@ export function LandingSections({
   return (
     <div ref={landingRef} className="szl-page" id="sanziq-landing-sections">
       {/* <BenefitsStrip /> */}
-      <HowItWorks creatorImage={artwork.creator} stepOneImage="/images/step1a.jpg" stepTwoImage="/images/step2.jpg" />
+      <HowItWorks creatorImage={artwork.creator} stepOneImage="/images/turn1.png" stepTwoImage="/images/turn2.png" />
       <IncomeInterlude action={action} />
       <TrustFilm />
       <WhoWeHelp />

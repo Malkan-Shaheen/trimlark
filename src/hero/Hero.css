@@ -7,7 +7,7 @@
   --szh-muted: #52636c;
   --szh-gold: #c4911b;
   --szh-gold-ink: #91630e;
-  --szh-button: #976a0b;
+  --szh-button: #2a414e;
   --szh-line: #e5dfd5;
   --szh-top-space: 144px;
   position: relative;
@@ -146,9 +146,9 @@
   transition: background-color .18s, border-color .18s;
 }
 .szh-platform[aria-pressed='true'] {
-  border-color: var(--szh-gold);
-  background: #fbf2df;
-  box-shadow: inset 0 0 0 .5px var(--szh-gold);
+  border-color: #2a414e;
+  background: #e9f0f2;
+  box-shadow: inset 0 0 0 .5px #2a414e;
 }
 .szh-platform:not(:disabled):hover { border-color: #bd923f; background: #fbf3e6; }
 .szh-platform-icon { display: inline-flex; align-items: center; justify-content: center; }
@@ -200,6 +200,7 @@
   border-radius: 999px;
   background: var(--szh-button);
   color: #fff;
+  font-family: 'URW Geometric', 'Century Gothic', Futura, Inter, sans-serif;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.2;
@@ -207,7 +208,7 @@
   box-shadow: 0 5px 14px #976a0b14;
   transition: background-color .18s, box-shadow .18s;
 }
-.szh-submit:not(:disabled):hover { background: #805807; box-shadow: 0 7px 18px #976a0b22; }
+.szh-submit:not(:disabled):hover { background: #435b6a; box-shadow: 0 7px 18px rgba(67, 91, 106, .18); }
 .szh-hero button:focus-visible { outline: 2px solid var(--szh-gold-ink); outline-offset: 4px; }
 .szh-error { margin-top: 12px; color: #a63636; font-size: 13px; line-height: 1.5; }
 .szh-status { margin-top: 10px; color: var(--szh-muted); font-size: 12px; line-height: 1.6; }

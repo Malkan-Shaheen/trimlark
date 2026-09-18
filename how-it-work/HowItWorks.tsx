@@ -63,7 +63,7 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=2200",
+          end: "+=1800",
           scrub: 1,
           pin: true,
           anticipatePin: 1,
@@ -72,12 +72,11 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
 
       timeline
         .to({}, { duration: 0.24 })
-        .to("[data-hiw-logo]", { autoAlpha: 0, scale: 0.94, duration: 0.34, ease: "none" })
-        .to("[data-hiw-screen]", { backgroundColor: "#29404e", duration: 0.72, ease: "none" }, "<")
+        .to("[data-hiw-screen-one]", { autoAlpha: 0, scale: 1.03, duration: 0.5, ease: "none" })
+        .fromTo("[data-hiw-screen-two]", { autoAlpha: 0, scale: 1.03 }, { autoAlpha: 1, scale: 1, duration: 0.58, ease: "none" }, "<0.1")
         .to(section, { "--hiw-background": "#fbf7f1", duration: 0.72, ease: "none" }, "<")
         .to("[data-hiw-phone]", { x: 10, rotate: 1.5, duration: 0.46, ease: "none" }, "<")
-        .to("[data-hiw-intro]", { autoAlpha: 0, y: -26, duration: 0.55, ease: "none" }, "<")
-        .fromTo("[data-hiw-message]", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.56, ease: "none" }, "<0.22");
+        .to("[data-hiw-intro]", { autoAlpha: 0, y: -26, duration: 0.55, ease: "none" }, "<");
 
       if (window.matchMedia("(max-width: 820px)").matches) {
         timeline
@@ -95,21 +94,33 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
   }, []);
 
   return (
-    <section ref={sectionRef} id={id} aria-labelledby={titleId} className={`${ui.section} ${styles.section} ${className}`}>
+    <section
+      ref={sectionRef}
+      id={id}
+      aria-labelledby={titleId}
+      className={`${ui.section} ${styles.section} ${className}`}
+      onPointerMove={(event) => {
+        const bounds = sectionRef.current?.getBoundingClientRect();
+        if (!bounds) return;
+        sectionRef.current?.style.setProperty("--hiw-pointer-x", ((event.clientX - bounds.left) / bounds.width - .5).toFixed(3));
+        sectionRef.current?.style.setProperty("--hiw-pointer-y", ((event.clientY - bounds.top) / bounds.height - .5).toFixed(3));
+      }}
+      onPointerLeave={() => {
+        sectionRef.current?.style.setProperty("--hiw-pointer-x", "0");
+        sectionRef.current?.style.setProperty("--hiw-pointer-y", "0");
+      }}
+    >
       <div className={styles.canvas}>
         <header className={styles.intro} data-hiw-intro>
-          <p className={ui.eyebrow}>How it works</p>
+          <p className={ui.eyebrow}></p>
           <h2 id={titleId} className={ui.heading}>Your audience already knows<br />what they want.</h2>
           <p>SANZIQ turns the signals in your content into a digital product made for the people already following you.</p>
         </header>
 
         <div className={styles.phone} data-hiw-phone aria-hidden="true">
           <div className={styles.phoneScreen} data-hiw-screen>
-            <div className={styles.phoneLogo} data-hiw-logo>
-              <strong>SANZIQ</strong>
-              <span>Your next product starts here.</span>
-            </div>
-            <p className={styles.phoneMessage} data-hiw-message>Your expertise.<br /><em>Turned into products.</em></p>
+            <img className={styles.phoneScreenImage} data-hiw-screen-one src="/images/hand-in1.png" alt="" />
+            <img className={styles.phoneScreenImage} data-hiw-screen-two src="/images/hand-in2.png" alt="" />
           </div>
           <img src="/images/hand1.png" alt="" />
         </div>
@@ -131,12 +142,14 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
               onFocus={() => setHoveredStep(step.number)}
               onBlur={() => setHoveredStep(null)}
             >
-              <img className={styles.stepImage} src={step.image} alt="" />
-              <span className={styles.stepNumber}>0{step.number}</span>
-              <div className={styles.stepContent}>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-                {onStepAction && <button type="button" onClick={() => onStepAction(step.number)}>Explore step</button>}
+              <div className={styles.stepSurface}>
+                <img className={styles.stepImage} src={step.image} alt="" />
+                <span className={styles.stepNumber}>0{step.number}</span>
+                <div className={styles.stepContent}>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                  {onStepAction && <button type="button" onClick={() => onStepAction(step.number)}>Explore step</button>}
+                </div>
               </div>
               {step.number === 2 && (
                 <>

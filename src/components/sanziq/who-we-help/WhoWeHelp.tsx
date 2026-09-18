@@ -40,7 +40,7 @@ export function WhoWeHelp() {
   return (
     <section className="szl-who-we-help" aria-labelledby="who-we-help-title">
       <header className="szl-who-we-help-heading" data-szl-reveal>
-        <p className="szl-eyebrow">MADE FOR THE PEOPLE WHO MAKE CULTURE</p>
+        <p className="szl-eyebrow"></p>
         <h2 id="who-we-help-title">Who We Help</h2>
         <p>From your everyday content to the product your audience comes back for.</p>
       </header>

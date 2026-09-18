@@ -8,7 +8,7 @@ export function TrustFilm() {
         <source src="/images/vid.mp4" type="video/mp4" />
       </video>
       <div className="szl-trust-content" data-szl-reveal>
-        <p className="szl-trust-kicker">BUILT WITH CREATORS IN MIND</p>
+        <p className="szl-trust-kicker"></p>
         <h2 id="trust-film-title">Built for what<br />creators <em>really</em> need.</h2>
       </div>
     </section>

@@ -1,4 +1,4 @@
-.section { --hiw-background: #1b2a33; height: 100svh; min-height: 640px; padding: 0; background: var(--hiw-background); }
+.section { --hiw-background: #1b2a33; --hiw-pointer-x: 0; --hiw-pointer-y: 0; height: 100svh; min-height: 640px; padding: 0; background: var(--hiw-background); }
 .section::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--hiw-background); }
 .canvas { position: relative; width: min(1160px, calc(100% - 64px)); height: 100%; margin-inline: auto; overflow: hidden; }
 .intro { position: absolute; z-index: 5; top: clamp(52px, 9vh, 104px); left: 50%; width: min(100%, 680px); transform: translateX(-50%); text-align: center; }
@@ -9,18 +9,15 @@
 
 .phone { position: absolute; z-index: 3; bottom: clamp(-95px, -8vh, -38px); left: 50%; width: min(430px, 48vw); transform: translateX(-50%); transform-origin: 50% 100%; will-change: transform; }
 .phone > img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
-.phoneScreen { position: absolute; z-index: 2; top: 11.4%; left: 17%; width: 49%; height: 71.6%; display: grid; place-items: center; overflow: hidden; border-radius: clamp(22px, 3vw, 36px); background: #c3911a; box-shadow: inset 0 0 0 1px rgba(255,255,255,.13); transition: background-color .15s linear; }.phoneScreen::before { position: absolute; z-index: 4; top: clamp(7px, 1.15vw, 12px); left: 50%; width: clamp(38px, 6.5vw, 62px); height: clamp(10px, 1.5vw, 14px); border-radius: 999px; content: ""; background: #101619; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); transform: translateX(-50%); }
-.phoneLogo, .phoneMessage { position: absolute; left: 10%; width: 80%; margin: 0; text-align: center; }
-.phoneLogo { display: grid; gap: 10px; color: #1c2a33; }
-.phoneLogo strong { font-family: var(--sq-serif); font-size: clamp(24px, 3vw, 38px); letter-spacing: -.06em; }
-.phoneLogo span { font-size: clamp(8px, .9vw, 11px); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.phoneMessage { color: #fffdf8; font-family: var(--sq-serif); font-size: clamp(18px, 2.25vw, 29px); font-weight: 400; letter-spacing: -.045em; line-height: 1.03; opacity: 0; visibility: hidden; }
-.phoneMessage em { color: #e2bd67; font-style: italic; }
+.phoneScreen { position: absolute; z-index: 2; top: 11.4%; left: 17%; width: 49%; height: 71.6%; overflow: hidden; border-radius: clamp(22px, 3vw, 36px); background: #dbe9f2; box-shadow: inset 0 0 0 1px rgba(255,255,255,.13); }.phoneScreen::before { position: absolute; z-index: 4; top: clamp(7px, 1.15vw, 12px); left: 50%; width: clamp(38px, 6.5vw, 62px); height: clamp(10px, 1.5vw, 14px); border-radius: 999px; content: ""; background: #101619; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); transform: translateX(-50%); }
+.phoneScreenImage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: center; }
+[data-hiw-screen-two] { opacity: 0; visibility: hidden; }
 
 .stepLines { position: absolute; z-index: 2; top: 0; left: 0; width: 100%; height: 150%; overflow: visible; opacity: 0; pointer-events: none; }
 .stepLines path { fill: none; stroke: #c59b45; stroke-width: 2; stroke-dasharray: 2 11; stroke-linecap: round; opacity: .68; }
 .steps { position: absolute; z-index: 4; top: 0; left: 0; width: 100%; height: 150%; margin: 0; padding: 0; list-style: none; pointer-events: none; }
-.step { position: absolute; width: clamp(132px, 13vw, 182px); aspect-ratio: 1; overflow: visible; border: 1px solid #e5ddd1; border-radius: 16px; background: #fffdf8; box-shadow: 0 15px 30px rgba(29, 42, 39, .1); opacity: 0; pointer-events: auto; transform: translateY(28px); }
+.step { position: absolute; width: clamp(148px, 14.5vw, 202px); aspect-ratio: 1; overflow: visible; opacity: 0; pointer-events: auto; transform: translateY(28px); }
+.stepSurface { position: absolute; inset: 0; overflow: visible; border: 1px solid #e5ddd1; border-radius: 16px; background: #fffdf8; box-shadow: 0 15px 30px rgba(29, 42, 39, .1); translate: calc(var(--hiw-pointer-x) * var(--card-pointer-x, 1) * 12px) calc(var(--hiw-pointer-y) * var(--card-pointer-y, 1) * 12px); transition: translate .55s cubic-bezier(.16, 1, .3, 1); animation: hiw-card-float var(--card-float-duration, 5s) ease-in-out infinite var(--card-float-delay, 0s); }
 .stepImage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 round 15px); transition: transform .55s cubic-bezier(.22, .8, .2, 1), filter .45s ease; }
 .stepNumber { position: absolute; z-index: 2; top: 10px; left: 10px; padding: 5px 7px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(255,253,248,.88); color: #9c6f14; font-size: 9px; font-weight: 800; letter-spacing: .14em; line-height: 1; }
 .stepContent { position: absolute; z-index: 1; display: flex; box-sizing: border-box; width: calc(100% + 14px); flex-direction: column; padding: 10px 11px; border: 1px solid rgba(229, 221, 209, .9); border-radius: 12px; background: rgba(255, 253, 248, .96); box-shadow: 0 9px 18px rgba(22, 32, 36, .18); opacity: 0; transition: opacity .28s ease, transform .42s cubic-bezier(.22, .8, .2, 1); }
@@ -31,6 +28,11 @@
 .step h3 { position: relative; z-index: 1; margin: 0; color: #1b2a33; font-family: var(--sq-serif); font-size: clamp(15px, 1.15vw, 18px); font-weight: 400; letter-spacing: -.045em; line-height: 1.04; }
 .step p { position: relative; z-index: 1; margin: 5px 0 0; color: #5e6d71; font-size: 9px; line-height: 1.38; }
 .step button { position: relative; z-index: 1; margin-top: 8px; padding: 0; border: 0; background: none; color: #a67413; font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; text-align: left; }
+.step1 { --card-pointer-x: -1; --card-pointer-y: -1; --card-float-duration: 5.8s; --card-float-delay: -.8s; }
+.step2 { --card-pointer-x: 1; --card-pointer-y: -.8; --card-float-duration: 6.6s; --card-float-delay: -2.2s; }
+.step3 { --card-pointer-x: -.8; --card-pointer-y: 1; --card-float-duration: 5.2s; --card-float-delay: -1.5s; }
+.step4 { --card-pointer-x: 1; --card-pointer-y: .8; --card-float-duration: 6.1s; --card-float-delay: -3s; }
+@keyframes hiw-card-float { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-.6deg); } 50% { transform: translate3d(0, -10px, 0) rotate(.6deg); } }
 .step1 .stepContent { top: calc(100% + 10px); left: -12px; transform: translateY(12px) scale(.9); transform-origin: left top; }
 .step2 .stepContent { top: calc(100% + 10px); right: -12px; transform: translateY(12px) scale(.9); transform-origin: right top; }
 .step3 .stepContent { top: calc(100% + 10px); left: -12px; transform: translateY(12px) scale(.9); transform-origin: left top; }
@@ -84,8 +86,8 @@
   .stepContent { padding: 11px; }.step h3 { font-size: 17px; }.step p { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .miniCards { animation: none !important; }
+  .miniCards, .stepSurface { animation: none !important; }
   .phone { transform: translateX(-50%) !important; }
   .intro { opacity: 1 !important; visibility: visible !important; }
-  .phoneScreen { background: #29404e; }.phoneLogo { display: none; }.phoneMessage, .step, .stepLines { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+  [data-hiw-screen-one] { opacity: 0 !important; visibility: hidden !important; }.phoneScreenImage[data-hiw-screen-two] { opacity: 1 !important; visibility: visible !important; }.step, .stepLines { opacity: 1 !important; visibility: visible !important; transform: none !important; }
 }

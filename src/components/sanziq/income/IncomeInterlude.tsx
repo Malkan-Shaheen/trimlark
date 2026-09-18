@@ -43,13 +43,13 @@ export function IncomeInterlude({ action }: IncomeInterludeProps) {
         <div className="szl-income-glow szl-income-glow--one" aria-hidden="true" />
         <div className="szl-income-glow szl-income-glow--two" aria-hidden="true" />
         <div className="szl-income-inner">
-          <p className={`szl-income-kicker${activeLine(.08) ? ' is-active' : ''}`}>THE NEXT MOVE</p>
+          <p className={`szl-income-kicker${activeLine(.08) ? ' is-active' : ''}`}></p>
           <h2 id="income-interlude-title" className="szl-income-title">
             <span className={`szl-income-line${activeLine(.18) ? ' is-active' : ''}`}>
-              Turn your <span className={`szl-income-image szl-income-image--one${activeLine(.33) ? ' is-space' : ''}${activeLine(.41) ? ' is-inserted' : ''}`}><img src="/images/step1a.jpg" alt="Creator planning content" /></span> content into
+              Turn your <span className={`szl-income-image szl-income-image--one${activeLine(.33) ? ' is-space' : ''}${activeLine(.41) ? ' is-inserted' : ''}`}><img src="/images/turn1.png" alt="Creator planning content" /></span> content into
             </span>
             <span className={`szl-income-line${activeLine(.45) ? ' is-active' : ''}`}>
-              income , in just one <span className={`szl-income-image szl-income-image--two${activeLine(.60) ? ' is-space' : ''}${activeLine(.68) ? ' is-inserted' : ''}`}><img src="/images/step2.jpg" alt="Digital product planning" /></span>
+              income , in just one <span className={`szl-income-image szl-income-image--two${activeLine(.60) ? ' is-space' : ''}${activeLine(.68) ? ' is-inserted' : ''}`}><img src="/images/turn2.png" alt="Digital product planning" /></span>
             </span>
             <span className={`szl-income-line${activeLine(.72) ? ' is-active' : ''}`}>simple step.</span>
           </h2>

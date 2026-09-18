@@ -23,7 +23,7 @@ export function LocalPartners() {
   return (
     <section className="szl-local-partners" aria-labelledby="local-partners-title">
       <header className="szl-local-partners-heading" data-szl-reveal>
-        <p className="szl-eyebrow">A GLOBAL CREATOR NETWORK</p>
+        <p className="szl-eyebrow"></p>
         <h2 id="local-partners-title">Meet your local partner<br />at <span>SANZIQ.</span></h2>
         <p>Local market insight, creator-first strategy, and a partner who understands your audience.</p>
       </header>

@@ -39,7 +39,7 @@ export function FinalCta({ action }: FinalCtaProps) {
     <section ref={sectionRef} className="szl-final-cta" aria-labelledby="final-cta-title">
       <div className="szl-final-cta-panel" style={panelStyle}>
         <div className="szl-final-cta-inner">
-          <p className="szl-eyebrow">YOUR NEXT MOVE</p>
+          <p className="szl-eyebrow"></p>
           <h2 id="final-cta-title">Ready to build what your audience is already asking for?</h2>
           <p>Start with a quick profile analysis and discover the digital product opportunities inside your content.</p>
           <AnalyzeAction {...action} className="szl-final-cta-button">Analyze My Profile</AnalyzeAction>
