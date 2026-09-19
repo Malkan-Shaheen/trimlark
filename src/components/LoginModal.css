@@ -1,0 +1,36 @@
+.sanziq-login-overlay {
+  background-color: rgb(27 42 51 / 55%) !important;
+}
+
+.sanziq-login-panel {
+  background: linear-gradient(135deg, #dceaf3 0%, #ffffff 52%, #ffe9f5 100%) !important;
+  border-color: rgb(255 255 255 / 72%) !important;
+}
+
+.sanziq-login-input {
+  border-color: #c7d5dc !important;
+  background-color: rgb(255 255 255 / 78%) !important;
+}
+
+.sanziq-login-input:focus {
+  border-color: #58707f !important;
+}
+
+.sanziq-login-forgot {
+  color: #58707f !important;
+}
+
+.sanziq-login-forgot:hover {
+  color: #1b2a33 !important;
+}
+
+.sanziq-login-submit {
+  border-color: #1b2a33 !important;
+  background: #1b2a33 !important;
+  color: #ffffff !important;
+}
+
+.sanziq-login-submit:hover {
+  border-color: #2a414e !important;
+  background: #2a414e !important;
+}

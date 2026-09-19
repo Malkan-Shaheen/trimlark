@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { X, Lock, Mail, ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Mail, X } from 'lucide-react';
+import './LoginModal.css';
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -13,8 +14,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
     if (!email) return;
     setIsSubmitted(true);
     setTimeout(() => {
@@ -24,62 +25,63 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="sanziq-login-overlay fixed inset-0 z-50 flex items-center justify-center bg-[#1B2A33]/55 p-4 backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-md rounded-3xl bg-[#FAF8F5] border border-[#EAE5DC] shadow-2xl p-6 sm:p-8 text-left overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
+        className="sanziq-login-panel relative isolate w-full max-w-md overflow-hidden rounded-[30px] border border-white/70 bg-gradient-to-br from-[#DCEAF3] via-white to-[#FFE9F5] p-6 text-left shadow-[0_32px_90px_rgba(27,42,51,0.3)] sm:p-8"
+        onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-center justify-between mb-5">
-          <div className="flex items-center gap-2">
-            <span className="font-['Playfair_Display'] font-bold text-xl text-[#10232A]">
-              Creator Portal
-            </span>
-          </div>
+        <span className="pointer-events-none absolute -left-20 -top-24 -z-10 h-52 w-52 rounded-full bg-[#DCEAF3] blur-3xl" aria-hidden="true" />
+        <span className="pointer-events-none absolute -bottom-24 -right-16 -z-10 h-52 w-52 rounded-full bg-[#FFE9F5] blur-3xl" aria-hidden="true" />
+
+        <div className="relative z-10 mb-5 flex items-center justify-between">
+          <span className="text-xl font-semibold tracking-[-0.03em] text-[#1B2A33]">Creator Portal</span>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full text-[#788A92] hover:text-[#10232A] hover:bg-[#EAE5DC] transition-colors cursor-pointer"
+            className="cursor-pointer rounded-full border border-[#58707F]/15 bg-white/55 p-2 text-[#58707F] transition-colors hover:bg-white hover:text-[#1B2A33]"
+            aria-label="Close creator portal"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {isSubmitted ? (
-          <div className="text-center py-6 space-y-2">
-            <div className="w-10 h-10 rounded-full bg-[#D49B37]/20 text-[#D49B37] flex items-center justify-center mx-auto">
-              <Check className="w-5 h-5" />
+          <div className="relative z-10 space-y-3 py-6 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1B2A33] text-white shadow-[0_10px_24px_rgba(27,42,51,0.22)]">
+              <Check className="h-5 w-5" />
             </div>
-            <h4 className="font-['Playfair_Display'] text-lg font-bold text-[#10232A]">
-              Magic Link Sent
-            </h4>
-            <p className="text-xs text-[#52636B]">
-              Check your inbox at <span className="text-[#D49B37] font-semibold">{email}</span> for instant dashboard access.
+            <h4 className="text-lg font-semibold text-[#1B2A33]">Magic Link Sent</h4>
+            <p className="text-xs leading-relaxed text-[#52666F]">
+              Check your inbox at <span className="font-semibold text-[#58707F]">{email}</span> for instant dashboard access.
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="relative z-10 space-y-4">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#52636B] mb-1.5">
+              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#52666F]">
                 Creator Email
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-[#8C9DA4] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#708691]" />
                 <input
                   type="email"
                   required
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(event) => setEmail(event.target.value)}
                   placeholder="creator@brand.com"
-                  className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#EAE5DC] rounded-xl text-xs sm:text-sm text-[#10232A] placeholder-[#8C9DA4] focus:outline-none focus:border-[#D49B37]"
+                  className="sanziq-login-input w-full rounded-xl border border-[#C7D5DC] bg-white/75 py-2.5 pl-10 pr-4 text-xs text-[#1B2A33] placeholder-[#82949C] outline-none transition-shadow focus:border-[#58707F] focus:ring-4 focus:ring-[#DCEAF3]/70 sm:text-sm"
                 />
               </div>
             </div>
 
             <div>
-              <div className="flex justify-between items-center mb-1.5">
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#52636B]">
-                  Password
-                </label>
-                <a href="#forgot" onClick={(e) => { e.preventDefault(); alert('Reset link sent to your email.'); }} className="text-xs text-[#D49B37] hover:underline">
+              <div className="mb-1.5 flex items-center justify-between">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#52666F]">Password</label>
+                <a
+                  href="#forgot"
+                  onClick={(event) => { event.preventDefault(); alert('Reset link sent to your email.'); }}
+                  className="sanziq-login-forgot text-xs font-medium text-[#58707F] hover:text-[#1B2A33] hover:underline"
+                >
                   Forgot?
                 </a>
               </div>
@@ -87,21 +89,21 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                 type="password"
                 required
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(event) => setPassword(event.target.value)}
                 placeholder="••••••••••••"
-                className="w-full px-4 py-2.5 bg-white border border-[#EAE5DC] rounded-xl text-xs sm:text-sm text-[#10232A] placeholder-[#8C9DA4] focus:outline-none focus:border-[#D49B37]"
+                className="sanziq-login-input w-full rounded-xl border border-[#C7D5DC] bg-white/75 px-4 py-2.5 text-xs text-[#1B2A33] placeholder-[#82949C] outline-none transition-shadow focus:border-[#58707F] focus:ring-4 focus:ring-[#FFE9F5]/75 sm:text-sm"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-3 rounded-full bg-[#D49B37] hover:bg-[#C28B2B] text-white font-semibold text-xs tracking-wide flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+              className="sanziq-login-submit flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1B2A33] py-3 text-xs font-semibold tracking-wide text-white shadow-[0_10px_22px_rgba(27,42,51,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#2A414E] hover:shadow-[0_13px_26px_rgba(27,42,51,0.24)]"
             >
               <span>Access Dashboard</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
 
-            <div className="pt-2 text-center text-[10px] text-[#8C9DA4]">
+            <div className="pt-2 text-center text-[10px] text-[#708691]">
               Protected by 256-bit SSL encrypted Stripe verification
             </div>
           </form>
