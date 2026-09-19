@@ -97,7 +97,6 @@ export const Hero = ({
   const [phone, setPhone] = useState('');
   const [countryCode, setCountryCode] = useState('+92');
   const [isCountryPickerOpen, setIsCountryPickerOpen] = useState(false);
-  const [isPlatformPickerOpen, setIsPlatformPickerOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [contactError, setContactError] = useState('');
   const [isSendingResults, setIsSendingResults] = useState(false);
@@ -285,41 +284,19 @@ export const Hero = ({
                 <div className="szh-input-row">
                   <fieldset className="szh-platforms" disabled={busy}>
                     <legend className="szh-sr-only">Choose your platform</legend>
-                    <button
-                      type="button"
-                      className="szh-platform-trigger"
-                      aria-expanded={isPlatformPickerOpen}
-                      aria-haspopup="listbox"
-                      onClick={() => setIsPlatformPickerOpen((isOpen) => !isOpen)}
-                    >
-                      <span className={`szh-platform-icon szh-platform-icon--${selectedPlatform}`} aria-hidden="true">
-                        <PlatformIcon platform={selectedPlatform} />
-                      </span>
-                      <span className="szh-platform-trigger-copy">
-                        <strong>{PLATFORMS.find((item) => item.id === selectedPlatform)?.label}</strong>
-                      </span>
-                      <ChevronDown size={16} aria-hidden="true" />
-                    </button>
-                    {isPlatformPickerOpen && (
-                      <div className="szh-platform-menu" role="listbox" aria-label="Social platform">
-                        {PLATFORMS.map(({ id, label }) => (
-                          <button
-                            key={id}
-                            type="button"
-                            className="szh-platform"
-                            role="option"
-                            aria-selected={selectedPlatform === id}
-                            onClick={() => {
-                              setSelectedPlatform(id);
-                              setIsPlatformPickerOpen(false);
-                            }}
-                          >
-                            <span className={`szh-platform-icon szh-platform-icon--${id}`} aria-hidden="true"><PlatformIcon platform={id} /></span>
-                            <span>{label}</span>
-                          </button>
-                        ))}
-                      </div>
-                    )}
+                    {PLATFORMS.map(({ id, label }) => (
+                      <button
+                        key={id}
+                        type="button"
+                        className={`szh-platform-choice szh-platform-choice--${id}`}
+                        aria-label={label}
+                        aria-pressed={selectedPlatform === id}
+                        title={label}
+                        onClick={() => setSelectedPlatform(id)}
+                      >
+                        <span className="szh-platform-icon" aria-hidden="true"><PlatformIcon platform={id} /></span>
+                      </button>
+                    ))}
                   </fieldset>
                   <label htmlFor="creator-username-input" className="szh-sr-only">
                     Your {PLATFORMS.find((item) => item.id === selectedPlatform)?.label} handle
