@@ -1,5 +1,94 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Beltard Signature';
+  src: url('../beltard-signature-font/Beltard-Demo-BF6aadfebe4fe8e.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Local Sharp Sans family supplied with the project. */
+@font-face {
+  font-family: 'Sharp Sans';
+  src: url('../sharp-sans-font-family/SharpSans-Book-BF6465806ebd20e.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sharp Sans';
+  src: url('../sharp-sans-font-family/SharpSans-BookItalic-BF6465806e76ede.otf') format('opentype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sharp Sans';
+  src: url('../sharp-sans-font-family/SharpSans-Medium-BF6465806e7d4f6.otf') format('opentype');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sharp Sans';
+  src: url('../sharp-sans-font-family/SharpSans-MediumItalic-BF6465806ea2e86.otf') format('opentype');
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sharp Sans';
+  src: url('../sharp-sans-font-family/SharpSans-Semibold-BF6465806e69ce7.otf') format('opentype');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sharp Sans';
+  src: url('../sharp-sans-font-family/SharpSans-SemiboldItalic-BF6465806e1d3c0.otf') format('opentype');
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sharp Sans';
+  src: url('../sharp-sans-font-family/SharpSans-Bold-BF6465806eb1a52.otf') format('opentype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sharp Sans';
+  src: url('../sharp-sans-font-family/SharpSans-BoldItalic-BF6465806ec1280.otf') format('opentype');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sharp Sans';
+  src: url('../sharp-sans-font-family/SharpSans-Extrabold-BF6465806ea09d8.otf') format('opentype');
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sharp Sans';
+  src: url('../sharp-sans-font-family/SharpSans-ExtraboldItalic-BF6465806e95e36.otf') format('opentype');
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+}
+
 @theme {
   --color-brand-gold: #C4911B;
   --color-brand-gold-hover: #B38216;
@@ -13,10 +102,10 @@
   --color-brand-charcoal: #1C2A33;
   --color-brand-cream: #FFFFFF;
   --color-brand-cream-warm: #F4EFE6;
-  --font-serif: 'URW Geometric', 'Century Gothic', Futura, sans-serif;
-  --font-script: 'URW Geometric', 'Century Gothic', Futura, sans-serif;
-  --font-sans: 'URW Geometric', 'Century Gothic', Futura, system-ui, sans-serif;
-  --font-display: 'URW Geometric', 'Century Gothic', Futura, sans-serif;
+  --font-serif: 'Sharp Sans', system-ui, sans-serif;
+  --font-script: 'Sharp Sans', system-ui, sans-serif;
+  --font-sans: 'Sharp Sans', system-ui, sans-serif;
+  --font-display: 'Sharp Sans', system-ui, sans-serif;
 }
 
 body {
@@ -37,7 +126,7 @@ body {
 }
 
 #root :where(*) {
-  font-family: inherit;
+  font-family: var(--font-sans) !important;
 }
 
 /* Custom scrollbar */

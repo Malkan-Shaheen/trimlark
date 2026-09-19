@@ -1,4 +1,4 @@
-.szl-final-cta { position: relative; height: 155vh; background: #1b2a33; color: #1c2a33; }
+.szl-final-cta { position: relative; height: 155vh; margin-top: -2px; background: #1b2a33; color: #1c2a33; }
 .szl-final-cta-panel { position: sticky; top: 0; display: grid; place-items: center; height: 100svh; margin-inline: auto; overflow: hidden; background: #fbf7f1; will-change: width, transform, border-radius; }
 .szl-final-cta-inner { position: relative; width: min(100% - 48px, 710px); margin-inline: auto; text-align: center; }
 .szl-final-cta h2 { max-width: 680px; margin: 0 auto; font-family: var(--szl-serif); font-size: clamp(42px, 5.2vw, 68px); font-weight: 700; letter-spacing: -.06em; line-height: 1.02; }

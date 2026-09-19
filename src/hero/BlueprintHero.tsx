@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Hero } from './Hero';
 import type { Platform } from '../types';
@@ -18,26 +19,135 @@ const socialLogos = [
 ] as const;
 
 export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
+  const heroRef = useRef<HTMLElement>(null);
+  const handAnchorRef = useRef<HTMLDivElement>(null);
+  const fixedHandRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    const handAnchor = handAnchorRef.current;
+    const fixedHand = fixedHandRef.current;
+
+    if (!hero || !handAnchor || !fixedHand) return;
+
+    let animationFrame = 0;
+    let restingHandTop = 0;
+
+    const updateHandPosition = () => {
+      animationFrame = 0;
+      const howItWorks = document.getElementById('how-it-works');
+
+      if (!howItWorks) {
+        fixedHand.style.position = 'fixed';
+        fixedHand.style.opacity = '0.93';
+        fixedHand.style.transform = 'translate3d(0, 0, 0)';
+        return;
+      }
+
+      const sectionRect = howItWorks.getBoundingClientRect();
+
+      if (sectionRect.bottom <= 0) {
+        fixedHand.style.opacity = '0';
+        return;
+      }
+
+      const viewportHeight = window.innerHeight;
+      const handHeight = fixedHand.offsetHeight;
+      const settledScale = Math.min(1, (sectionRect.height - 32) / handHeight);
+      const settledHandHeight = handHeight * settledScale;
+      const sectionSettledTop = sectionRect.height - settledHandHeight;
+
+      if (sectionRect.top <= 0) {
+        const sectionDocumentTop = sectionRect.top + window.scrollY;
+
+        fixedHand.style.position = 'absolute';
+        fixedHand.style.top = `${sectionDocumentTop + sectionSettledTop}px`;
+        fixedHand.style.opacity = '1';
+        fixedHand.style.transform = `translate3d(0, 0, 0) scale(${settledScale})`;
+        return;
+      }
+
+      const progress = Math.min(
+        Math.max((viewportHeight - sectionRect.top) / viewportHeight, 0),
+        1,
+      );
+      const easedProgress = 1 - ((1 - progress) ** 3);
+      const currentTop = restingHandTop + ((sectionSettledTop - restingHandTop) * easedProgress);
+      const currentScale = 1 + ((settledScale - 1) * easedProgress);
+
+      fixedHand.style.position = 'fixed';
+      fixedHand.style.top = `${restingHandTop}px`;
+      fixedHand.style.opacity = (0.93 + (0.07 * easedProgress)).toFixed(3);
+      fixedHand.style.transform = `translate3d(0, ${currentTop - restingHandTop}px, 0) scale(${currentScale})`;
+    };
+
+    const schedulePositionUpdate = () => {
+      if (!animationFrame) animationFrame = window.requestAnimationFrame(updateHandPosition);
+    };
+
+    const measure = () => {
+      const scrollY = window.scrollY;
+      const heroRect = hero.getBoundingClientRect();
+      const anchorRect = handAnchor.getBoundingClientRect();
+      const heroDocumentTop = heroRect.top + scrollY;
+      const anchorDocumentTop = anchorRect.top + scrollY;
+
+      restingHandTop = anchorDocumentTop - heroDocumentTop;
+      fixedHand.style.top = `${restingHandTop}px`;
+      fixedHand.style.left = `${anchorRect.left}px`;
+      fixedHand.style.width = `${anchorRect.width}px`;
+
+      schedulePositionUpdate();
+    };
+
+    const scheduleMeasurement = () => {
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      animationFrame = window.requestAnimationFrame(() => {
+        animationFrame = 0;
+        measure();
+      });
+    };
+
+    const resizeObserver = new ResizeObserver(scheduleMeasurement);
+    resizeObserver.observe(hero);
+    resizeObserver.observe(handAnchor);
+
+    window.addEventListener('scroll', schedulePositionUpdate, { passive: true });
+    window.addEventListener('resize', scheduleMeasurement);
+    hero.addEventListener('animationend', scheduleMeasurement);
+    measure();
+
+    return () => {
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      resizeObserver.disconnect();
+      window.removeEventListener('scroll', schedulePositionUpdate);
+      window.removeEventListener('resize', scheduleMeasurement);
+      hero.removeEventListener('animationend', scheduleMeasurement);
+    };
+  }, []);
+
   return (
     <>
-      <section className="szb-hero" id="hero-section" aria-labelledby="szb-title">
+      <section ref={heroRef} className="szb-hero" id="hero-section" aria-labelledby="szb-title">
       <header className="szb-header">
         <a className="szb-logo" href="#hero-section" aria-label="SANZIQ home"><img src="/images/logo.png" alt="SANZIQ" /></a>
         <div className="szb-actions">
-          <button className="szb-login" type="button" onClick={onOpenLogin}>Log in <ArrowRight size={18} aria-hidden="true" /></button>
+          <button className="szb-login" type="button" onClick={onOpenLogin}>Get started <ArrowRight size={18} aria-hidden="true" /></button>
         </div>
       </header>
 
       <div className="szb-layout">
         <div className="szb-copy">
-          <h1 id="szb-title">Turn your<br />audience into<br /><em>digital</em><br />products.</h1>
-          <Hero onAnalyze={onAnalyze} initialFormMode embedded />
-        </div>
-
-        <div className="szb-video-stage" aria-hidden="true">
-          <video className="szb-hero-video" autoPlay loop muted playsInline preload="metadata">
-            <source src="/images/hero-gold.mp4" type="video/mp4" />
-          </video>
+          <div>
+            <h1 id="szb-title">Turn your audience into<br /><em>digital</em> product</h1>
+            <Hero onAnalyze={onAnalyze} initialFormMode embedded />
+          </div>
+          <div className="szb-video-composition">
+            <video className="szb-below-video" style={{ transform: 'translate(0, 91px)' }} autoPlay loop muted playsInline preload="metadata" aria-hidden="true">
+              <source src="/images/hero-bg5.webm" type="video/webm" />
+            </video>
+            <div ref={handAnchorRef} className="szb-hand-anchor" aria-hidden="true" />
+          </div>
         </div>
       </div>
       </section>
@@ -54,6 +164,15 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
           ))}
         </div>
       </section>
+      <div ref={fixedHandRef} className="szb-fixed-hand" aria-hidden="true">
+        <div className="szb-fixed-hand-content">
+          <img src="/images/hand1.png" alt="" />
+          <video className="szb-hand-screen-video" autoPlay loop muted playsInline preload="metadata">
+            <source src="/images/hand-sanziq.mov" type="video/mp4" />
+            <source src="/images/hand-sanziq.mov" type="video/quicktime" />
+          </video>
+        </div>
+      </div>
     </>
   );
 }

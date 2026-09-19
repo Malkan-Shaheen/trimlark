@@ -1,12 +1,8 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef, useState } from "react";
 import ui from "./Sanziq.module.css";
 import styles from "./HowItWorks.module.css";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export type StepNumber = 1 | 2 | 3 | 4;
 export interface HowItWorksProps {
@@ -27,7 +23,6 @@ const steps = [
 
 export function HowItWorks({ id = "how-it-works", className = "", onStepAction }: HowItWorksProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const titleId = useId();
   const [activeStep, setActiveStep] = useState<StepNumber>(1);
   const [hoveredStep, setHoveredStep] = useState<StepNumber | null>(null);
 
@@ -41,65 +36,11 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
     return () => window.clearInterval(cycle);
   }, [hoveredStep]);
 
-  useLayoutEffect(() => {
-    const section = sectionRef.current;
-    if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const context = gsap.context(() => {
-      const entrance = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top 85%",
-          end: "top top",
-          scrub: 1,
-        },
-      });
-
-      entrance
-        .fromTo("[data-hiw-intro]", { autoAlpha: 0, x: -110 }, { autoAlpha: 1, x: 0, duration: 1, ease: "none" })
-        .fromTo("[data-hiw-phone]", { yPercent: 95, rotate: -4 }, { yPercent: 0, rotate: 0, duration: 1, ease: "none" }, "<");
-
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "+=1800",
-          scrub: 1,
-          pin: true,
-          anticipatePin: 1,
-        },
-      });
-
-      timeline
-        .to({}, { duration: 0.24 })
-        .to("[data-hiw-screen-one]", { autoAlpha: 0, scale: 1.03, duration: 0.5, ease: "none" })
-        .fromTo("[data-hiw-screen-two]", { autoAlpha: 0, scale: 1.03 }, { autoAlpha: 1, scale: 1, duration: 0.58, ease: "none" }, "<0.1")
-        .to(section, { "--hiw-background": "#ffffff", duration: 0.72, ease: "none" }, "<")
-        .to("[data-hiw-phone]", { x: 10, rotate: 1.5, duration: 0.46, ease: "none" }, "<")
-        .to("[data-hiw-intro]", { autoAlpha: 0, y: -26, duration: 0.55, ease: "none" }, "<");
-
-      if (window.matchMedia("(max-width: 820px)").matches) {
-        timeline
-          .set("[data-hiw-intro]", { autoAlpha: 0 })
-          .fromTo("[data-hiw-step]", { autoAlpha: 0, y: 28, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, stagger: 0.12, duration: 0.6, ease: "none" }, "<")
-          .to({}, { duration: 0.45 });
-      } else {
-        timeline
-          .set("[data-hiw-intro]", { autoAlpha: 0 })
-          .fromTo("[data-hiw-step], [data-hiw-step-lines]", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.32, ease: "none" }, "<")
-          .to("[data-hiw-steps], [data-hiw-step-lines]", { yPercent: -20, duration: 1.2, ease: "none" })
-          .to({}, { duration: 0.05 });
-      }
-    }, section);
-
-    return () => context.revert();
-  }, []);
-
   return (
     <section
       ref={sectionRef}
       id={id}
-      aria-labelledby={titleId}
+      aria-label="How it works"
       className={`${ui.section} ${styles.section} ${className}`}
       onPointerMove={(event) => {
         const bounds = sectionRef.current?.getBoundingClientRect();
@@ -113,24 +54,10 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
       }}
     >
       <div className={styles.canvas}>
-        <header className={styles.intro} data-hiw-intro>
-          <p className={ui.eyebrow}></p>
-          <h2 id={titleId} className={ui.heading}>Your audience already knows<br />what they want.</h2>
-          <p>SANZIQ turns the signals in your content into a digital product made for the people already following you.</p>
-        </header>
-
-        <div className={styles.phone} data-hiw-phone aria-hidden="true">
-          <div className={styles.phoneScreen} data-hiw-screen>
-            <img className={styles.phoneScreenImage} data-hiw-screen-one src="/images/hand-in1.png" alt="" />
-            <img className={styles.phoneScreenImage} data-hiw-screen-two src="/images/hand-in2.png" alt="" />
-          </div>
-          <img src="/images/hand1.png" alt="" />
-        </div>
-
-        <svg className={styles.stepLines} data-hiw-step-lines aria-hidden="true" viewBox="0 0 1000 1500" preserveAspectRatio="none">
-          <path d="M 145 265 C 235 198, 302 345, 395 288 S 548 388, 632 342 S 708 430, 765 465" />
-          <path d="M 765 465 C 696 525, 648 489, 588 565 S 438 618, 374 686 S 265 709, 205 745" />
-          <path d="M 205 745 C 302 806, 365 744, 455 815 S 612 844, 690 928 S 805 966, 870 1010" />
+        <svg className={styles.stepLines} data-hiw-step-lines aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+          <path d="M 214 107 C 365 75, 635 310, 786 237" />
+          <path d="M 786 275 C 640 365, 360 535, 174 589" />
+          <path d="M 174 627 C 365 540, 710 790, 976 730" />
         </svg>
 
         <ol className={styles.steps} data-hiw-steps aria-label="The four SANZIQ steps">

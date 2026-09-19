@@ -6,7 +6,6 @@ import {
   Check,
   Instagram,
   LoaderCircle,
-  PartyPopper,
   Youtube,
 } from 'lucide-react';
 import type { Platform } from '../types';
@@ -98,6 +97,7 @@ export const Hero = ({
   const [phone, setPhone] = useState('');
   const [countryCode, setCountryCode] = useState('+92');
   const [isCountryPickerOpen, setIsCountryPickerOpen] = useState(false);
+  const [isPlatformPickerOpen, setIsPlatformPickerOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [contactError, setContactError] = useState('');
   const [isSendingResults, setIsSendingResults] = useState(false);
@@ -252,6 +252,7 @@ export const Hero = ({
   }, [animateOnEnter]);
 
   const selectedCountry = COUNTRY_CODES.find((country) => country.code === countryCode) ?? COUNTRY_CODES[0];
+  const hasContactDetails = Boolean(phone.trim() && email.trim());
 
   return (
     <section ref={heroRef} id="creator-form-section" className={`szh-hero${embedded ? ' szh-hero--embedded' : ''}${isDiscoveryMode ? ' szh-hero--form-mode' : ''}${animateOnEnter ? ' szh-hero--scroll-reveal' : ''}${hasEnteredView ? ' szh-hero--revealed' : ''}`} aria-labelledby={embedded ? undefined : 'szh-title'} aria-label={embedded ? 'Creator profile analysis form' : undefined}>
@@ -281,25 +282,45 @@ export const Hero = ({
             {isDiscoveryMode && step === 'profile' && (
               <div ref={analyzerRef} id="hero-analyzer-box" className="szh-analyzer">
                 <form onSubmit={handleSubmit} noValidate>
-                <fieldset className="szh-platforms" disabled={busy}>
-                  <legend className="szh-sr-only">Choose your platform</legend>
-                  {PLATFORMS.map(({ id, label }) => (
-                    <button
-                      key={id}
-                      type="button"
-                      className="szh-platform"
-                      aria-pressed={selectedPlatform === id}
-                      onClick={() => setSelectedPlatform(id)}
-                    >
-                      <span className={`szh-platform-icon szh-platform-icon--${id}`} aria-hidden="true">
-                        <PlatformIcon platform={id} />
-                      </span>
-                      <span>{label}</span>
-                    </button>
-                  ))}
-                </fieldset>
-
                 <div className="szh-input-row">
+                  <fieldset className="szh-platforms" disabled={busy}>
+                    <legend className="szh-sr-only">Choose your platform</legend>
+                    <button
+                      type="button"
+                      className="szh-platform-trigger"
+                      aria-expanded={isPlatformPickerOpen}
+                      aria-haspopup="listbox"
+                      onClick={() => setIsPlatformPickerOpen((isOpen) => !isOpen)}
+                    >
+                      <span className={`szh-platform-icon szh-platform-icon--${selectedPlatform}`} aria-hidden="true">
+                        <PlatformIcon platform={selectedPlatform} />
+                      </span>
+                      <span className="szh-platform-trigger-copy">
+                        <strong>{PLATFORMS.find((item) => item.id === selectedPlatform)?.label}</strong>
+                      </span>
+                      <ChevronDown size={16} aria-hidden="true" />
+                    </button>
+                    {isPlatformPickerOpen && (
+                      <div className="szh-platform-menu" role="listbox" aria-label="Social platform">
+                        {PLATFORMS.map(({ id, label }) => (
+                          <button
+                            key={id}
+                            type="button"
+                            className="szh-platform"
+                            role="option"
+                            aria-selected={selectedPlatform === id}
+                            onClick={() => {
+                              setSelectedPlatform(id);
+                              setIsPlatformPickerOpen(false);
+                            }}
+                          >
+                            <span className={`szh-platform-icon szh-platform-icon--${id}`} aria-hidden="true"><PlatformIcon platform={id} /></span>
+                            <span>{label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </fieldset>
                   <label htmlFor="creator-username-input" className="szh-sr-only">
                     Your {PLATFORMS.find((item) => item.id === selectedPlatform)?.label} handle
                   </label>
@@ -325,7 +346,7 @@ export const Hero = ({
                       aria-describedby={inputError ? 'szh-error' : undefined}
                     />
                   </div>
-                  <button type="submit" className="szh-submit" disabled={busy} aria-busy={busy}>
+                  <button type="submit" className="szh-submit" disabled={busy || !username.trim()} aria-busy={busy}>
                     <span>{busy ? 'Analyzing profile...' : 'Analyze My Profile'}</span>
                     {busy ? (
                       <LoaderCircle size={18} className="szh-spinner" aria-hidden="true" />
@@ -336,65 +357,63 @@ export const Hero = ({
                 </div>
 
                 {inputError && <p id="szh-error" className="szh-error" role="alert">{inputError}</p>}
-                <div className="szh-status" role="status" aria-live="polite" aria-atomic="true">
-                  {busy && <span className="szh-analysis-loader"><LoaderCircle size={18} aria-hidden="true" /><span>Analyzing your profile</span></span>}
-                </div>
                 </form>
               </div>
             )}
 
             {isDiscoveryMode && step === 'contact' && (
               <div id="hero-analyzer-box" className="szh-contact-panel">
-                <p className="szh-contact-kicker">Your profile analysis is underway.</p>
-                <h2 className="szh-contact-title">Send results to:</h2>
                 <form onSubmit={handleContactSubmit} className="szh-contact-form" noValidate>
-                  <label className="szh-field">
-                    <span>Phone number</span>
-                    <div className="szh-phone-input">
-                      <div className="szh-country-picker" ref={countryPickerRef}>
-                        <button type="button" className="szh-country-trigger" aria-haspopup="listbox" aria-expanded={isCountryPickerOpen} onClick={() => setIsCountryPickerOpen((isOpen) => !isOpen)}>
-                          <span className="szh-country-flag">{selectedCountry.short}</span><span>{selectedCountry.code}</span><ChevronDown size={15} aria-hidden="true" />
-                        </button>
-                        {isCountryPickerOpen && <div className="szh-country-menu" role="listbox" aria-label="Country calling code">
-                          {COUNTRY_CODES.map((country) => <button type="button" role="option" aria-selected={country.code === countryCode} className={country.code === countryCode ? 'szh-country-option szh-country-option--selected' : 'szh-country-option'} key={country.code} onClick={() => { setCountryCode(country.code); setIsCountryPickerOpen(false); if (contactError) setContactError(''); }}>
-                            <span className="szh-country-flag">{country.short}</span><span>{country.label}</span><strong>{country.code}</strong>
-                          </button>)}
-                        </div>}
+                  <div className="szh-contact-row">
+                    <label className="szh-field">
+                      <span>Phone number</span>
+                      <div className="szh-phone-input">
+                        <div className="szh-country-picker" ref={countryPickerRef}>
+                          <button type="button" className="szh-country-trigger" aria-haspopup="listbox" aria-expanded={isCountryPickerOpen} onClick={() => setIsCountryPickerOpen((isOpen) => !isOpen)}>
+                            <span className="szh-country-flag">{selectedCountry.short}</span><span>{selectedCountry.code}</span><ChevronDown size={15} aria-hidden="true" />
+                          </button>
+                          {isCountryPickerOpen && <div className="szh-country-menu" role="listbox" aria-label="Country calling code">
+                            {COUNTRY_CODES.map((country) => <button type="button" role="option" aria-selected={country.code === countryCode} className={country.code === countryCode ? 'szh-country-option szh-country-option--selected' : 'szh-country-option'} key={country.code} onClick={() => { setCountryCode(country.code); setIsCountryPickerOpen(false); if (contactError) setContactError(''); }}>
+                              <span className="szh-country-flag">{country.short}</span><span>{country.label}</span><strong>{country.code}</strong>
+                            </button>)}
+                          </div>}
+                        </div>
+                        <input
+                          type="tel"
+                          value={phone}
+                          onChange={(event) => {
+                            setPhone(event.target.value);
+                            if (contactError) setContactError('');
+                          }}
+                          placeholder="300 123 4567"
+                          autoComplete="tel-national"
+                          inputMode="tel"
+                          required
+                        />
                       </div>
+                      <small>Choose your country code, then enter your number.</small>
+                    </label>
+                    <label className="szh-field">
+                      <span>Email</span>
                       <input
-                        type="tel"
-                        value={phone}
+                        type="email"
+                        value={email}
                         onChange={(event) => {
-                          setPhone(event.target.value);
+                          setEmail(event.target.value);
                           if (contactError) setContactError('');
                         }}
-                        placeholder="300 123 4567"
-                        autoComplete="tel-national"
-                        inputMode="tel"
+                        placeholder="you@example.com"
+                        autoComplete="email"
                         required
                       />
-                    </div>
-                    <small>Choose your country code, then enter your number.</small>
-                  </label>
-                  <label className="szh-field">
-                    <span>Email</span>
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(event) => {
-                        setEmail(event.target.value);
-                        if (contactError) setContactError('');
-                      }}
-                      placeholder="you@example.com"
-                      autoComplete="email"
-                      required
-                    />
-                  </label>
+                    </label>
+                    <button type="submit" className="szh-submit" disabled={isSendingResults || !hasContactDetails} aria-busy={isSendingResults}>
+                      <span>{isSendingResults ? 'Sending results...' : 'Send My Results'}</span>
+                      {isSendingResults ? <LoaderCircle size={18} className="szh-spinner" aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
+                    </button>
+                  </div>
+                  <p className="szh-contact-note">Enter your phone and email, and we’ll send your tailored product ideas directly to you.</p>
                   {contactError && <p className="szh-error" role="alert">{contactError}</p>}
-                  <button type="submit" className="szh-submit" disabled={isSendingResults} aria-busy={isSendingResults}>
-                    <span>{isSendingResults ? 'Sending results...' : 'Send My Results'}</span>
-                    {isSendingResults ? <LoaderCircle size={18} className="szh-spinner" aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
-                  </button>
                 </form>
               </div>
             )}
@@ -436,28 +455,10 @@ export const Hero = ({
       {isSuccessModalOpen && createPortal(
         <div className="szh-success-backdrop" onMouseDown={closeSuccessModal}>
           <div className="szh-success-modal" role="dialog" aria-modal="true" aria-labelledby="szh-success-title" onMouseDown={(event) => event.stopPropagation()}>
-            <span className="szh-party-piece szh-party-piece--one" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--two" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--three" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--four" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--five" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--six" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--seven" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--eight" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--nine" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--ten" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--eleven" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--twelve" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--thirteen" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--fourteen" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--fifteen" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--sixteen" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--seventeen" aria-hidden="true" />
-            <span className="szh-party-piece szh-party-piece--eighteen" aria-hidden="true" />
             <div className="szh-success-icon-wrap" aria-hidden="true">
-              <div className="szh-success-seal"><Check size={48} strokeWidth={3} /></div>
+              <div className="szh-success-seal"><Check size={38} strokeWidth={2.6} /></div>
             </div>
-            <PartyPopper className="szh-success-party-icon" size={24} aria-hidden="true" />
+            <span className="szh-success-eyebrow">Request received</span>
             <h2 id="szh-success-title">Thank you! We’re reviewing your profile.</h2>
             <p>Our team will study your content, expertise, audience and market to develop a selection of digital products tailored specifically to you. We’ll contact you directly and present the customized concepts once they’re ready.</p>
             <button type="button" className="szh-success-done" onClick={closeSuccessModal}>Awesome, got it</button>

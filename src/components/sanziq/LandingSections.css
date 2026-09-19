@@ -23,6 +23,13 @@
 }
 .szl-page *, .szl-page *::before, .szl-page *::after { box-sizing: border-box; }
 .szl-page :where(h2, h3, p, figure, blockquote) { margin: 0; }
+.szl-page section h2:not(.szl-sr-only) {
+  font-family: 'URW Geometric', 'Century Gothic', Futura, Inter, sans-serif !important;
+  font-size: 3rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -.96px !important;
+  line-height: 1.16 !important;
+}
 .szl-page :where(button, input) { font: inherit; }
 .szl-page button { cursor: pointer; }
 .szl-page button:disabled { cursor: wait; }

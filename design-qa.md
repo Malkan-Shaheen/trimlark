@@ -1,10 +1,10 @@
 **Findings**
 
 - [P1] Browser-rendered comparison is unavailable.
-  Location: How It Works and visual hero sections.
-  Evidence: the source visual is the user-provided Metapic and Lando Norris reference screenshots in this conversation; no cloud or in-app browser is available in this workspace to capture the rebuilt scroll-pinned implementation or the new animated visual hero.
-  Impact: the desktop composition and responsive breakpoints cannot be compared visually at matching viewport dimensions.
-  Fix: capture the section in a browser, compare it beside the supplied references, then refine any spacing, crop, or visual-density differences.
+  Location: Blueprint hero profile control.
+  Evidence: the source visual is the user-provided Instagram / username / Analyze My Profile control reference in this conversation; no cloud or in-app browser is available to capture the rebuilt hero at a matching viewport.
+  Impact: the final control proportions, spacing, and responsive breakpoints cannot be compared visually at matching viewport dimensions.
+  Fix: capture the hero in a browser beside the supplied reference, then refine any remaining spacing, size, or visual-density differences.
 
 **Open Questions**
 
@@ -22,10 +22,10 @@
 
 ## Comparison record
 
-- Source visual truth: user-provided Metapic-style centered-phone and Lando Norris-style portrait hero reference screenshots in the current conversation.
+- Source visual truth: user-provided Instagram / username / Analyze My Profile reference screenshot in the current conversation.
 - Implementation screenshot: unavailable; browser capture is blocked in this environment.
 - Target viewport: desktop landscape; exact source dimensions unavailable.
-- State: initial section view.
+- State: initial Blueprint hero profile form, with Instagram selected.
 - Full-view comparison: blocked because no browser-rendered implementation screenshot could be captured.
 - Focused-region comparison: blocked for the same reason.
 - Primary interactions tested: TypeScript static check only (`npm run lint` passed); browser interactions, including the GSAP ScrollTrigger sequence, could not be tested.
