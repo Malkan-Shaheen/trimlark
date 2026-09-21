@@ -5,6 +5,7 @@ import React, { useEffect, useState } from 'react';
 import { BlueprintHero } from './hero/BlueprintHero';
 import { LandingSections } from './components/sanziq';
 import { LoginModal } from './components/LoginModal';
+import { WhatsAppCta } from './components/WhatsAppCta';
 import { Platform } from './types';
 import { AdminPanel } from './admin/AdminPanel';
 
@@ -53,6 +54,8 @@ export default function App() {
         <BlueprintHero onOpenLogin={() => setIsLoginOpen(true)} onAnalyze={handleAnalyze} />
         <LandingSections />
       </main>
+
+      <WhatsAppCta />
 
       {/* Creator Portal Login Modal */}
       <LoginModal

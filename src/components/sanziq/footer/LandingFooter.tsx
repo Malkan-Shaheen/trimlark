@@ -1,3 +1,4 @@
+import { Instagram } from 'lucide-react';
 import './LandingFooter.css';
 
 const FOOTER_LINKS = [
@@ -23,8 +24,14 @@ export function LandingFooter() {
         </nav>
         <p className="szl-footer-copyright">© 2026 SANZIQ</p>
         <nav className="szl-footer-socials" aria-label="Social media">
-          <a href="https://instagram.com/sanziq" target="_blank" rel="noreferrer">Instagram</a>
-          <a href="https://linkedin.com/company/sanziq" target="_blank" rel="noreferrer">TikTok</a>
+          <a href="https://instagram.com/sanziq" target="_blank" rel="noreferrer" aria-label="SANZIQ on Instagram" title="Instagram">
+            <Instagram size={19} strokeWidth={1.9} aria-hidden="true" />
+          </a>
+          <a href="https://tiktok.com/@sanziq" target="_blank" rel="noreferrer" aria-label="SANZIQ on TikTok" title="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16.6 2h-3.4v13.6a2.9 2.9 0 1 1-2.5-2.9V9.2a6.3 6.3 0 1 0 5.9 6.3V8.7a8.2 8.2 0 0 0 4.8 1.5V6.8A4.8 4.8 0 0 1 16.6 2Z" />
+            </svg>
+          </a>
         </nav>
       </div>
     </footer>
