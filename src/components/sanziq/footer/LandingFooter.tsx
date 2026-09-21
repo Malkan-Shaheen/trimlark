@@ -24,7 +24,7 @@ export function LandingFooter() {
         <p className="szl-footer-copyright">© 2026 SANZIQ</p>
         <nav className="szl-footer-socials" aria-label="Social media">
           <a href="https://instagram.com/sanziq" target="_blank" rel="noreferrer">Instagram</a>
-          <a href="https://linkedin.com/company/sanziq" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://linkedin.com/company/sanziq" target="_blank" rel="noreferrer">TikTok</a>
         </nav>
       </div>
     </footer>

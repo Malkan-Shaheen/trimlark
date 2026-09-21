@@ -224,7 +224,7 @@
   line-height: 1.15;
 }
 .szh-contact-form { margin-top: 0; }
-.szh-contact-row { display: grid; grid-template-columns: minmax(190px, .9fr) minmax(250px, 1.35fr) auto; align-items: stretch; min-height: 66px; overflow: visible; border: 1px solid #d9dedf; border-radius: 34px; background: #fffefa; box-shadow: 0 9px 22px rgba(38, 57, 65, .10); }
+.szh-contact-row { display: grid; grid-template-columns: minmax(190px, .9fr) minmax(235px, 1.2fr) auto; align-items: stretch; min-height: 66px; overflow: visible; border: 1px solid #d9dedf; border-radius: 34px; background: #fffefa; box-shadow: 0 9px 22px rgba(38, 57, 65, .10); }
 .szh-field { display: flex; min-width: 0; color: var(--szh-ink); font-size: 13px; font-weight: 600; }
 .szh-contact-row .szh-field > span, .szh-contact-row .szh-field > small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .szh-field input {
@@ -259,7 +259,7 @@
 .szh-phone-input input:focus { border-color: transparent; box-shadow: none; }
 .szh-field small { color: var(--szh-muted); font-size: 11px; font-weight: 400; line-height: 1.45; }
 @keyframes szh-country-menu-in { from { opacity: 0; transform: translateY(-5px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-.szh-contact-form .szh-submit { align-self: stretch; min-height: 64px; margin: 0; border-radius: 0 33px 33px 0; }
+.szh-contact-form .szh-submit { align-self: stretch; min-width: 110px; min-height: 64px; margin: 0; border-radius: 0 33px 33px 0; }
 .szh-contact-note { margin-top: 11px !important; color: #65777f; font-size: 12px; line-height: 1.45; white-space: nowrap; }
 .szh-confirmation { border-color: #ead8b3; background: #fffaf0; }
 .szh-confirmation p { margin-top: 18px; color: var(--szh-muted); font-size: 15px; line-height: 1.75; }
