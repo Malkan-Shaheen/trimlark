@@ -5,10 +5,10 @@
   "description": "SANZIQ creator-product discovery experience, built with React, TypeScript, Vite, and Tailwind CSS.",
   "type": "module",
   "scripts": {
-    "dev": "tsx server.ts",
+    "dev": "tsx local-server.ts",
     "build": "vite build",
     "preview": "vite preview",
-    "start": "tsx server.ts --production",
+    "start": "tsx local-server.ts --production",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },

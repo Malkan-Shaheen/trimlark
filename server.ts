@@ -3,16 +3,13 @@ import express from 'express';
 import { createHmac, randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { Resend } from 'resend';
 import { creatorLeadEmail } from './emails/creatorLead';
 import { creatorThankYouEmail } from './emails/creatorThankYou';
 
 const app = express();
-const port = Number(process.env.PORT ?? 3000);
-const projectRoot = path.dirname(fileURLToPath(import.meta.url));
-const isVercel = process.env.VERCEL === '1';
-const isProduction = process.env.NODE_ENV === 'production' || process.argv.includes('--production');
+const projectRoot = process.cwd();
+const useSecureCookies = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1';
 const allowedPlatforms = new Set(['instagram', 'tiktok', 'youtube', 'snapchat']);
 const requestHistory = new Map<string, number[]>();
 const loginHistory = new Map<string, number[]>();
@@ -222,7 +219,7 @@ app.post('/api/admin/login', async (request, response) => {
   const token = signSession(authenticatedUsername);
   if (!token) return response.status(503).json({ error: 'Admin access is not configured yet.' });
   loginHistory.delete(ip);
-  response.setHeader('Set-Cookie', `sanziq_admin=${encodeURIComponent(token)}; HttpOnly; Path=/; Max-Age=28800; SameSite=Lax${isProduction ? '; Secure' : ''}`);
+  response.setHeader('Set-Cookie', `sanziq_admin=${encodeURIComponent(token)}; HttpOnly; Path=/; Max-Age=28800; SameSite=Lax${useSecureCookies ? '; Secure' : ''}`);
   return response.status(200).json({ ok: true, username: authenticatedUsername });
 });
 
@@ -359,18 +356,5 @@ app.post('/api/creator-lead', async (request, response) => {
     return response.status(500).json({ error: 'We could not send your details. Please try again.' });
   }
 });
-
-if (!isVercel) {
-  if (isProduction) {
-    app.use(express.static(path.join(projectRoot, 'dist')));
-    app.get('*', (_request, response) => response.sendFile(path.join(projectRoot, 'dist', 'index.html')));
-  } else {
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({ root: projectRoot, server: { middlewareMode: true, hmr: false }, appType: 'spa' });
-    app.use(vite.middlewares);
-  }
-
-  app.listen(port, '0.0.0.0', () => console.log(`SANZIQ is running on port ${port}`));
-}
 
 export default app;
