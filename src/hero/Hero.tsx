@@ -6,6 +6,7 @@ import {
   Check,
   Instagram,
   LoaderCircle,
+  X,
   Youtube,
 } from 'lucide-react';
 import type { Platform } from '../types';
@@ -217,11 +218,16 @@ export const Hero = ({
   useEffect(() => {
     if (!isSuccessModalOpen) return;
 
+    const previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') closeSuccessModal();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isSuccessModalOpen]);
 
   useEffect(() => {
@@ -346,8 +352,16 @@ export const Hero = ({
                       <span>Phone number</span>
                       <div className="szh-phone-input">
                         <div className="szh-country-picker" ref={countryPickerRef}>
-                          <button type="button" className="szh-country-trigger" aria-haspopup="listbox" aria-expanded={isCountryPickerOpen} onClick={() => setIsCountryPickerOpen((isOpen) => !isOpen)}>
-                            <span className="szh-country-flag">{selectedCountry.short}</span><span>{selectedCountry.code}</span><ChevronDown size={15} aria-hidden="true" />
+                          <button
+                            type="button"
+                            className="szh-country-trigger"
+                            aria-label={`${selectedCountry.label}, ${selectedCountry.code}. Change country calling code`}
+                            aria-haspopup="listbox"
+                            aria-expanded={isCountryPickerOpen}
+                            onClick={() => setIsCountryPickerOpen((isOpen) => !isOpen)}
+                          >
+                            <span className="szh-country-flag">{selectedCountry.short}</span>
+                            <ChevronDown size={15} aria-hidden="true" />
                           </button>
                           {isCountryPickerOpen && <div className="szh-country-menu" role="listbox" aria-label="Country calling code">
                             {COUNTRY_CODES.map((country) => <button type="button" role="option" aria-selected={country.code === countryCode} className={country.code === countryCode ? 'szh-country-option szh-country-option--selected' : 'szh-country-option'} key={country.code} onClick={() => { setCountryCode(country.code); setIsCountryPickerOpen(false); if (contactError) setContactError(''); }}>
@@ -431,14 +445,20 @@ export const Hero = ({
 
       {isSuccessModalOpen && createPortal(
         <div className="szh-success-backdrop" onMouseDown={closeSuccessModal}>
-          <div className="szh-success-modal" role="dialog" aria-modal="true" aria-labelledby="szh-success-title" onMouseDown={(event) => event.stopPropagation()}>
+          <div className="szh-success-modal" role="dialog" aria-modal="true" aria-labelledby="szh-success-title" aria-describedby="szh-success-description" onMouseDown={(event) => event.stopPropagation()}>
+            <button type="button" className="szh-success-close" aria-label="Close confirmation" onClick={closeSuccessModal}>
+              <X size={18} strokeWidth={2.2} aria-hidden="true" />
+            </button>
             <div className="szh-success-icon-wrap" aria-hidden="true">
-              <div className="szh-success-seal"><Check size={38} strokeWidth={2.6} /></div>
+              <div className="szh-success-seal"><Check size={32} strokeWidth={2.6} /></div>
             </div>
             <span className="szh-success-eyebrow">Request received</span>
             <h2 id="szh-success-title">Thank you! We’re reviewing your profile.</h2>
-            <p>Our team will study your content, expertise, audience and market to develop a selection of digital products tailored specifically to you. We’ll contact you directly and present the customized concepts once they’re ready.</p>
-            <button type="button" className="szh-success-done" onClick={closeSuccessModal}>Awesome, got it</button>
+            <p id="szh-success-description">Our team will review your content, audience and market opportunities. We’ll contact you with tailored digital product concepts as soon as they’re ready.</p>
+            <button type="button" className="szh-success-done" onClick={closeSuccessModal} autoFocus>
+              <span>Awesome, got it</span>
+              <ArrowRight size={17} aria-hidden="true" />
+            </button>
           </div>
         </div>
       , document.body)}
