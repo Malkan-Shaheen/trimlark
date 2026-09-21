@@ -371,6 +371,7 @@
 .sza-user-editor form > button:hover { background: #1c323e; }
 .sza-user-editor form > button:disabled { opacity: .62; cursor: wait; }
 .sza-user-error { margin: 18px 0 0; padding: 11px 13px; border: 1px solid rgba(185, 85, 85, .16); border-radius: 12px; color: #983f47; background: rgba(255, 233, 245, .68); font-size: 12px; line-height: 1.5; }
+.sza-user-note { margin: 18px 0 0; padding: 11px 13px; border: 1px solid rgba(88, 112, 127, .15); border-radius: 12px; color: #526b77; background: rgba(220, 234, 243, .62); font-size: 12px; line-height: 1.5; }
 .sza-data-error { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 28px; padding: 15px 17px; border: 1px solid rgba(185, 85, 85, .16); border-radius: 15px; color: #983f47; background: rgba(255, 233, 245, .68); }
 .sza-data-error div { display: grid; gap: 4px; }
 .sza-data-error strong { font-size: 12px; font-weight: 700; }

@@ -60,6 +60,7 @@ export function AdminPanel() {
   const [password, setPassword] = useState('');
   const [activeTab, setActiveTab] = useState<AdminTab>('requests');
   const [adminUsers, setAdminUsers] = useState<AdminUser[]>([]);
+  const [canManageUsers, setCanManageUsers] = useState(false);
   const [isLoadingUsers, setIsLoadingUsers] = useState(false);
   const [isUserFormOpen, setIsUserFormOpen] = useState(false);
   const [isSavingUser, setIsSavingUser] = useState(false);
@@ -83,7 +84,11 @@ export function AdminPanel() {
   const loadUsers = async () => {
     setIsLoadingUsers(true);
     setUserError('');
-    try { setAdminUsers((await request<{ users: AdminUser[] }>('/api/admin/users')).users); }
+    try {
+      const result = await request<{ users: AdminUser[]; canManage?: boolean }>('/api/admin/users');
+      setAdminUsers(result.users);
+      setCanManageUsers(result.canManage !== false);
+    }
     catch (error) { setUserError(error instanceof Error ? error.message : 'We could not load workspace users.'); }
     finally { setIsLoadingUsers(false); }
   };
@@ -143,6 +148,7 @@ export function AdminPanel() {
     window.history.replaceState({}, '', '/admin/login');
     setLeads([]);
     setAdminUsers([]);
+    setCanManageUsers(false);
     setActiveTab('requests');
     setSession({ authenticated: false, username: null });
   };
@@ -199,7 +205,7 @@ export function AdminPanel() {
             <div><p className="sza-kicker">Access control</p><h1>User management.</h1><p>Add or remove administrators who can access this workspace.</p></div>
             <div className="sza-header-actions">
               <button type="button" className="sza-refresh" onClick={() => void loadUsers()} disabled={isLoadingUsers}><RefreshCw size={16} className={isLoadingUsers ? 'sza-spin' : ''} />Refresh</button>
-              <button type="button" className="sza-add-user" onClick={() => { setUserError(''); setIsUserFormOpen(true); }}><UserPlus size={17} />Add user</button>
+              {canManageUsers && <button type="button" className="sza-add-user" onClick={() => { setUserError(''); setIsUserFormOpen(true); }}><UserPlus size={17} />Add user</button>}
             </div>
           </header>
 
@@ -214,6 +220,7 @@ export function AdminPanel() {
           </section>}
 
           {userError && <p className="sza-user-error" role="alert">{userError}</p>}
+          {!isLoadingUsers && !canManageUsers && !userError && <p className="sza-user-note">User management is read-only for now. The protected environment owner remains available for sign-in.</p>}
           <section className="sza-leads-card sza-users-card" aria-labelledby="users-heading">
             <div className="sza-leads-title"><div><p className="sza-kicker">Workspace access</p><h2 id="users-heading">Administrators</h2></div><span>{adminUsers.length} total</span></div>
             {isLoadingUsers ? <p className="sza-empty">Loading users…</p> : <div className="sza-table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>Added</th><th><span className="sza-sr-only">Actions</span></th></tr></thead><tbody>{adminUsers.map((user) => <tr key={user.id}><td><div className="sza-user-cell"><span className="sza-user-avatar" aria-hidden="true">{user.name.charAt(0).toUpperCase()}</span><div><strong>{user.name}</strong><small>@{user.username}{user.isCurrent ? ' · You' : ''}</small></div></div></td><td><span className="sza-user-role"><ShieldCheck size={13} />{user.role}</span></td><td>{user.createdAt ? formatDate(user.createdAt) : 'Environment account'}</td><td className="sza-user-action">{user.canDelete ? <button type="button" onClick={() => void removeAdminUser(user)} aria-label={`Remove ${user.name}`}><Trash2 size={15} />Remove</button> : <span>{user.isCurrent ? 'Current account' : 'Protected'}</span>}</td></tr>)}</tbody></table></div>}

@@ -5,6 +5,7 @@ import { Resend } from 'resend';
 import { creatorLeadEmail } from './emails/creatorLead.js';
 import { creatorThankYouEmail } from './emails/creatorThankYou.js';
 import {
+  canManageAdminUsers,
   readAdminUsers,
   readCreatorLeads,
   saveCreatorLead,
@@ -193,7 +194,7 @@ app.get('/api/admin/leads', async (request, response) => {
 app.get('/api/admin/users', async (request, response) => {
   const session = await requireAdmin(request, response);
   if (!session) return;
-  try { response.json({ users: summarizeAdminUsers(await readAdminUsers(), session.username) }); }
+  try { response.json({ users: summarizeAdminUsers(await readAdminUsers(), session.username), canManage: canManageAdminUsers() }); }
   catch (error) {
     response.status(error instanceof StorageConfigurationError ? 503 : 500).json({
       error: error instanceof StorageConfigurationError ? error.message : 'We could not load workspace users.',

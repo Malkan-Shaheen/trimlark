@@ -1,7 +1,6 @@
 import type { Request, Response } from 'express';
 import { randomUUID } from 'node:crypto';
 import { Resend } from 'resend';
-import { saveCreatorLead, StorageConfigurationError } from '../storage.js';
 
 const allowedPlatforms = new Set(['instagram', 'tiktok', 'youtube', 'snapchat']);
 
@@ -65,8 +64,6 @@ export default async function handler(request: Request, response: Response) {
   }
 
   try {
-    await saveCreatorLead({ id: requestId, username, platform, email, phone, createdAt: new Date().toISOString() });
-    console.info('[creator-lead] Creator request stored', { requestId });
     console.info('[creator-lead] Sending Resend batch', { requestId, platform });
     const resend = new Resend(apiKey);
     const { error } = await resend.batch.send([
@@ -108,8 +105,6 @@ export default async function handler(request: Request, response: Response) {
       name: error instanceof Error ? error.name : 'UnknownError',
       message: error instanceof Error ? error.message : undefined,
     });
-    return response.status(error instanceof StorageConfigurationError ? 503 : 500).json({
-      error: error instanceof StorageConfigurationError ? error.message : 'We could not send your details. Please try again.',
-    });
+    return response.status(500).json({ error: 'We could not send your details. Please try again.' });
   }
 }
