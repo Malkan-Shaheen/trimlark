@@ -143,6 +143,7 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
             <Hero onAnalyze={onAnalyze} initialFormMode embedded />
           </div>
           <div className="szb-video-composition">
+            {/* Background video temporarily disabled in favor of the shutter animation.
             <video
               className="szb-below-video"
               autoPlay
@@ -154,6 +155,16 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
             >
               <source src="/images/hero-bgz.webm" type="video/webm" />
             </video>
+            */}
+            <div className="szb-below-video szb-shutter-container" aria-hidden="true">
+              <svg viewBox="0 0 200 200" focusable="false">
+                {[0, 60, 120, 180, 240, 300].map((rotation) => (
+                  <g className="szb-shutter-blade" transform={`rotate(${rotation} 100 100)`} key={rotation}>
+                    <path d="M 118,22 C 150,26 182,50 192,80 L 148,92 C 140,70 126,45 118,22 Z" />
+                  </g>
+                ))}
+              </svg>
+            </div>
             <div ref={handAnchorRef} className="szb-hand-anchor" aria-hidden="true" />
           </div>
         </div>
