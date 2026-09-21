@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
-import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +17,7 @@ const allowedPlatforms = new Set(['instagram', 'tiktok', 'youtube', 'snapchat'])
 const requestHistory = new Map<string, number[]>();
 const loginHistory = new Map<string, number[]>();
 const leadsFile = path.join(projectRoot, 'data', 'creator-leads.json');
+const adminUsersFile = path.join(projectRoot, 'data', 'admin-users.json');
 
 interface CreatorLead {
   id: string;
@@ -25,6 +26,26 @@ interface CreatorLead {
   email: string;
   phone: string;
   createdAt: string;
+}
+
+interface AdminUserRecord {
+  id: string;
+  name: string;
+  username: string;
+  passwordHash: string;
+  passwordSalt: string;
+  createdAt: string;
+}
+
+interface AdminUserSummary {
+  id: string;
+  name: string;
+  username: string;
+  role: 'Owner' | 'Administrator';
+  source: 'environment' | 'managed';
+  createdAt: string | null;
+  isCurrent: boolean;
+  canDelete: boolean;
 }
 
 const parseCookies = (request: express.Request) => Object.fromEntries((request.headers.cookie ?? '').split(';').filter(Boolean).map((item) => {
@@ -60,10 +81,22 @@ const getAdminSession = (request: express.Request) => {
   } catch { return null; }
 };
 
-const requireAdmin = (request: express.Request, response: express.Response) => {
+const isActiveAdminUsername = async (username: string) => {
+  if (process.env.ADMIN_USERNAME === username) return true;
+  return (await readAdminUsers()).some((user) => user.username === username);
+};
+
+const requireAdmin = async (request: express.Request, response: express.Response) => {
   const session = getAdminSession(request);
   if (!session) { response.status(401).json({ error: 'Please sign in to continue.' }); return null; }
-  return session;
+  try {
+    if (await isActiveAdminUsername(session.username)) return session;
+  } catch {
+    response.status(500).json({ error: 'We could not verify your workspace access.' });
+    return null;
+  }
+  response.status(401).json({ error: 'Your workspace access is no longer active.' });
+  return null;
 };
 
 async function readLeads(): Promise<CreatorLead[]> {
@@ -86,14 +119,77 @@ async function saveLead(lead: CreatorLead) {
   await rename(temporaryFile, leadsFile);
 }
 
-app.use(express.json({ limit: '8kb' }));
+async function readAdminUsers(): Promise<AdminUserRecord[]> {
+  try {
+    const contents = await readFile(adminUsersFile, 'utf8');
+    const users = JSON.parse(contents);
+    return Array.isArray(users) ? users : [];
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
+    throw error;
+  }
+}
 
-app.get('/api/admin/session', (request, response) => {
-  const session = getAdminSession(request);
-  response.json({ authenticated: Boolean(session), username: session?.username ?? null });
+async function writeAdminUsers(users: AdminUserRecord[]) {
+  await mkdir(path.dirname(adminUsersFile), { recursive: true });
+  const temporaryFile = `${adminUsersFile}.${randomUUID()}.tmp`;
+  await writeFile(temporaryFile, JSON.stringify(users, null, 2), { encoding: 'utf8', mode: 0o600 });
+  await rename(temporaryFile, adminUsersFile);
+}
+
+const derivePasswordKey = (password: string, salt: string) => new Promise<Buffer>((resolve, reject) => {
+  scrypt(password, salt, 64, (error, derivedKey) => {
+    if (error) reject(error);
+    else resolve(derivedKey);
+  });
 });
 
-app.post('/api/admin/login', (request, response) => {
+const verifyAdminPassword = async (password: string, user: AdminUserRecord) => {
+  const candidate = await derivePasswordKey(password, user.passwordSalt);
+  const expected = Buffer.from(user.passwordHash, 'hex');
+  return candidate.length === expected.length && timingSafeEqual(candidate, expected);
+};
+
+const summarizeAdminUsers = (users: AdminUserRecord[], currentUsername: string): AdminUserSummary[] => {
+  const ownerUsername = process.env.ADMIN_USERNAME ?? 'Workspace owner';
+  return [
+    {
+      id: 'environment-owner',
+      name: 'Workspace owner',
+      username: ownerUsername,
+      role: 'Owner',
+      source: 'environment',
+      createdAt: null,
+      isCurrent: ownerUsername === currentUsername,
+      canDelete: false,
+    },
+    ...users.map((user) => ({
+      id: user.id,
+      name: user.name,
+      username: user.username,
+      role: 'Administrator' as const,
+      source: 'managed' as const,
+      createdAt: user.createdAt,
+      isCurrent: user.username === currentUsername,
+      canDelete: user.username !== currentUsername,
+    })),
+  ];
+};
+
+app.use(express.json({ limit: '8kb' }));
+
+app.get('/api/admin/session', async (request, response) => {
+  const session = getAdminSession(request);
+  if (!session) return response.json({ authenticated: false, username: null });
+  try {
+    const authenticated = await isActiveAdminUsername(session.username);
+    return response.json({ authenticated, username: authenticated ? session.username : null });
+  } catch {
+    return response.status(500).json({ error: 'We could not verify your workspace access.' });
+  }
+});
+
+app.post('/api/admin/login', async (request, response) => {
   const ip = request.ip ?? 'unknown';
   const now = Date.now();
   const attempts = (loginHistory.get(ip) ?? []).filter((time) => now - time < 15 * 60_000);
@@ -105,14 +201,29 @@ app.post('/api/admin/login', (request, response) => {
   const configuredUsername = process.env.ADMIN_USERNAME;
   const configuredPassword = process.env.ADMIN_PASSWORD;
   if (!configuredUsername || !configuredPassword || !process.env.ADMIN_SESSION_SECRET) return response.status(503).json({ error: 'Admin access is not configured yet.' });
-  if (typeof username !== 'string' || typeof password !== 'string' || !hasMatchingValue(username, configuredUsername) || !hasMatchingValue(password, configuredPassword)) {
+  if (typeof username !== 'string' || typeof password !== 'string') {
     return response.status(401).json({ error: 'Incorrect username or password.' });
   }
-  const token = signSession(configuredUsername);
+
+  let authenticatedUsername: string | null = null;
+  if (hasMatchingValue(username, configuredUsername) && hasMatchingValue(password, configuredPassword)) {
+    authenticatedUsername = configuredUsername;
+  } else {
+    try {
+      const managedUser = (await readAdminUsers()).find((user) => user.username.toLowerCase() === username.toLowerCase());
+      if (managedUser && await verifyAdminPassword(password, managedUser)) authenticatedUsername = managedUser.username;
+    } catch (error) {
+      console.error('Managed admin authentication failed:', error instanceof Error ? error.name : 'UnknownError');
+      return response.status(500).json({ error: 'We could not sign you in. Please try again.' });
+    }
+  }
+
+  if (!authenticatedUsername) return response.status(401).json({ error: 'Incorrect username or password.' });
+  const token = signSession(authenticatedUsername);
   if (!token) return response.status(503).json({ error: 'Admin access is not configured yet.' });
   loginHistory.delete(ip);
   response.setHeader('Set-Cookie', `sanziq_admin=${encodeURIComponent(token)}; HttpOnly; Path=/; Max-Age=28800; SameSite=Lax${isProduction ? '; Secure' : ''}`);
-  return response.status(200).json({ ok: true, username: configuredUsername });
+  return response.status(200).json({ ok: true, username: authenticatedUsername });
 });
 
 app.post('/api/admin/logout', (_request, response) => {
@@ -121,9 +232,70 @@ app.post('/api/admin/logout', (_request, response) => {
 });
 
 app.get('/api/admin/leads', async (request, response) => {
-  if (!requireAdmin(request, response)) return;
+  if (!await requireAdmin(request, response)) return;
   try { response.json({ leads: await readLeads() }); }
   catch { response.status(500).json({ error: 'We could not load creator requests.' }); }
+});
+
+app.get('/api/admin/users', async (request, response) => {
+  const session = await requireAdmin(request, response);
+  if (!session) return;
+  try { response.json({ users: summarizeAdminUsers(await readAdminUsers(), session.username) }); }
+  catch { response.status(500).json({ error: 'We could not load workspace users.' }); }
+});
+
+app.post('/api/admin/users', async (request, response) => {
+  const session = await requireAdmin(request, response);
+  if (!session) return;
+
+  const name = typeof request.body?.name === 'string' ? request.body.name.trim() : '';
+  const username = typeof request.body?.username === 'string' ? request.body.username.trim() : '';
+  const password = typeof request.body?.password === 'string' ? request.body.password : '';
+  if (name.length < 2 || name.length > 60 || !/^[a-zA-Z0-9._-]{3,32}$/.test(username) || password.length < 10 || password.length > 128) {
+    return response.status(400).json({ error: 'Enter a name, a valid username, and a password of at least 10 characters.' });
+  }
+
+  try {
+    const users = await readAdminUsers();
+    const usernameTaken = process.env.ADMIN_USERNAME?.toLowerCase() === username.toLowerCase()
+      || users.some((user) => user.username.toLowerCase() === username.toLowerCase());
+    if (usernameTaken) return response.status(409).json({ error: 'That username is already in use.' });
+
+    const passwordSalt = randomBytes(16).toString('hex');
+    const passwordHash = (await derivePasswordKey(password, passwordSalt)).toString('hex');
+    const nextUser: AdminUserRecord = {
+      id: randomUUID(),
+      name,
+      username,
+      passwordHash,
+      passwordSalt,
+      createdAt: new Date().toISOString(),
+    };
+    users.push(nextUser);
+    await writeAdminUsers(users);
+    return response.status(201).json({ users: summarizeAdminUsers(users, session.username) });
+  } catch (error) {
+    console.error('Admin user could not be created:', error instanceof Error ? error.name : 'UnknownError');
+    return response.status(500).json({ error: 'We could not add this user. Please try again.' });
+  }
+});
+
+app.delete('/api/admin/users/:id', async (request, response) => {
+  const session = await requireAdmin(request, response);
+  if (!session) return;
+
+  try {
+    const users = await readAdminUsers();
+    const user = users.find((candidate) => candidate.id === request.params.id);
+    if (!user) return response.status(404).json({ error: 'User not found.' });
+    if (user.username === session.username) return response.status(400).json({ error: 'You cannot remove your own account.' });
+    const remainingUsers = users.filter((candidate) => candidate.id !== user.id);
+    await writeAdminUsers(remainingUsers);
+    return response.json({ users: summarizeAdminUsers(remainingUsers, session.username) });
+  } catch (error) {
+    console.error('Admin user could not be removed:', error instanceof Error ? error.name : 'UnknownError');
+    return response.status(500).json({ error: 'We could not remove this user. Please try again.' });
+  }
 });
 
 app.post('/api/creator-lead', async (request, response) => {
