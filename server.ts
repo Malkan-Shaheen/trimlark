@@ -4,8 +4,8 @@ import { createHmac, randomBytes, randomUUID, scrypt, timingSafeEqual } from 'no
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { Resend } from 'resend';
-import { creatorLeadEmail } from './emails/creatorLead';
-import { creatorThankYouEmail } from './emails/creatorThankYou';
+import { creatorLeadEmail } from './emails/creatorLead.js';
+import { creatorThankYouEmail } from './emails/creatorThankYou.js';
 
 const app = express();
 const projectRoot = process.cwd();

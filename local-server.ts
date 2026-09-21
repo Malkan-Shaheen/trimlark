@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
-import app from './server';
+import app from './server.js';
 
 const localApp = express();
 const port = Number(process.env.PORT ?? 3000);
