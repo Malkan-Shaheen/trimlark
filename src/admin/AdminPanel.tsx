@@ -26,13 +26,23 @@ type AdminTab = 'requests' | 'users';
 
 interface Session { authenticated: boolean; username: string | null; }
 
+class AdminRequestError extends Error {
+  status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = 'AdminRequestError';
+    this.status = status;
+  }
+}
+
 const request = async <T,>(url: string, options?: RequestInit): Promise<T> => {
   const response = await fetch(url, { credentials: 'same-origin', ...options });
   const contentType = response.headers.get('content-type') ?? '';
   const body = contentType.includes('application/json')
     ? await response.json().catch(() => null) as { error?: string } | T | null
     : null;
-  if (!response.ok) throw new Error((body as { error?: string } | null)?.error ?? 'Something went wrong. Please try again.');
+  if (!response.ok) throw new AdminRequestError((body as { error?: string } | null)?.error ?? 'Something went wrong. Please try again.', response.status);
   if (body === null) throw new Error('The admin API is unavailable. Restart the SANZIQ server and try again.');
   return body as T;
 };
@@ -43,6 +53,7 @@ export function AdminPanel() {
   const [session, setSession] = useState<Session | null>(null);
   const [leads, setLeads] = useState<Lead[]>([]);
   const [isLoadingLeads, setIsLoadingLeads] = useState(false);
+  const [leadsError, setLeadsError] = useState('');
   const [loginError, setLoginError] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [username, setUsername] = useState('');
@@ -57,8 +68,15 @@ export function AdminPanel() {
 
   const loadLeads = async () => {
     setIsLoadingLeads(true);
+    setLeadsError('');
     try { setLeads((await request<{ leads: Lead[] }>('/api/admin/leads')).leads); }
-    catch { setSession({ authenticated: false, username: null }); }
+    catch (error) {
+      if (error instanceof AdminRequestError && error.status === 401) {
+        setSession({ authenticated: false, username: null });
+        return;
+      }
+      setLeadsError(error instanceof Error ? error.message : 'We could not load creator requests.');
+    }
     finally { setIsLoadingLeads(false); }
   };
 
@@ -171,6 +189,7 @@ export function AdminPanel() {
       <section className="sza-content" id={activeTab === 'requests' ? 'creator-requests' : 'user-management'}>
         {activeTab === 'requests' ? <>
         <header className="sza-header"><div><p className="sza-kicker">Creator intelligence</p><h1>Creator requests.</h1><p>Every completed profile request, ready for your team.</p></div><button type="button" className="sza-refresh" onClick={() => void loadLeads()} disabled={isLoadingLeads}><RefreshCw size={16} className={isLoadingLeads ? 'sza-spin' : ''} />Refresh</button></header>
+        {leadsError && <div className="sza-data-error" role="alert"><div><strong>Creator requests are temporarily unavailable.</strong><span>{leadsError}</span></div><button type="button" onClick={() => void loadLeads()} disabled={isLoadingLeads}><RefreshCw size={15} className={isLoadingLeads ? 'sza-spin' : ''} />Retry</button></div>}
         <div className="sza-stat-grid"><article><span>Total requests</span><strong>{leads.length}</strong><small>Since your workspace started</small></article><article><span>Newest request</span><strong>{leads[0] ? `@${leads[0].username}` : '—'}</strong><small>{leads[0] ? formatDate(leads[0].createdAt) : 'Waiting for your first request'}</small></article></div>
         <section className="sza-leads-card" aria-labelledby="requests-heading"><div className="sza-leads-title"><div><p className="sza-kicker">Inbox</p><h2 id="requests-heading">Profile analysis requests</h2></div><span>{leads.length} total</span></div>
           {isLoadingLeads ? <p className="sza-empty">Refreshing requests…</p> : leads.length === 0 ? <div className="sza-empty"><Users size={25} /><h3>No creator requests yet</h3><p>When someone completes the hero form, their details will appear here.</p></div> : <div className="sza-table-wrap"><table><thead><tr><th>Creator</th><th>Platform</th><th>Contact</th><th>Submitted</th></tr></thead><tbody>{leads.map((lead) => <tr key={lead.id}><td><strong>@{lead.username}</strong><a href={lead.platform === 'instagram' ? `https://instagram.com/${lead.username}` : '#'} target={lead.platform === 'instagram' ? '_blank' : undefined} rel="noreferrer">View profile <ChevronRight size={13} /></a></td><td><span className="sza-platform">{lead.platform}</span></td><td><a href={`mailto:${lead.email}`}><Mail size={14} />{lead.email}</a><a href={`tel:${lead.phone}`}><Phone size={14} />{lead.phone}</a></td><td>{formatDate(lead.createdAt)}</td></tr>)}</tbody></table></div>}
