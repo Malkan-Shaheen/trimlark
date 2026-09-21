@@ -5,13 +5,13 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resend } from 'resend';
-import { createServer as createViteServer } from 'vite';
 import { creatorLeadEmail } from './emails/creatorLead';
 import { creatorThankYouEmail } from './emails/creatorThankYou';
 
 const app = express();
 const port = Number(process.env.PORT ?? 3000);
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+const isVercel = process.env.VERCEL === '1';
 const isProduction = process.env.NODE_ENV === 'production' || process.argv.includes('--production');
 const allowedPlatforms = new Set(['instagram', 'tiktok', 'youtube', 'snapchat']);
 const requestHistory = new Map<string, number[]>();
@@ -280,13 +280,14 @@ app.post('/api/admin/users', async (request, response) => {
   }
 });
 
-app.delete('/api/admin/users/:id', async (request, response) => {
+const deleteAdminUser = async (request: express.Request, response: express.Response) => {
   const session = await requireAdmin(request, response);
   if (!session) return;
 
   try {
     const users = await readAdminUsers();
-    const user = users.find((candidate) => candidate.id === request.params.id);
+    const requestedId = request.params.id ?? (typeof request.query.id === 'string' ? request.query.id : '');
+    const user = users.find((candidate) => candidate.id === requestedId);
     if (!user) return response.status(404).json({ error: 'User not found.' });
     if (user.username === session.username) return response.status(400).json({ error: 'You cannot remove your own account.' });
     const remainingUsers = users.filter((candidate) => candidate.id !== user.id);
@@ -296,7 +297,10 @@ app.delete('/api/admin/users/:id', async (request, response) => {
     console.error('Admin user could not be removed:', error instanceof Error ? error.name : 'UnknownError');
     return response.status(500).json({ error: 'We could not remove this user. Please try again.' });
   }
-});
+};
+
+app.delete('/api/admin/users', deleteAdminUser);
+app.delete('/api/admin/users/:id', deleteAdminUser);
 
 app.post('/api/creator-lead', async (request, response) => {
   const ip = request.ip ?? 'unknown';
@@ -356,12 +360,17 @@ app.post('/api/creator-lead', async (request, response) => {
   }
 });
 
-if (isProduction) {
-  app.use(express.static(path.join(projectRoot, 'dist')));
-  app.get('*', (_request, response) => response.sendFile(path.join(projectRoot, 'dist', 'index.html')));
-} else {
-  const vite = await createViteServer({ root: projectRoot, server: { middlewareMode: true, hmr: false }, appType: 'spa' });
-  app.use(vite.middlewares);
+if (!isVercel) {
+  if (isProduction) {
+    app.use(express.static(path.join(projectRoot, 'dist')));
+    app.get('*', (_request, response) => response.sendFile(path.join(projectRoot, 'dist', 'index.html')));
+  } else {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({ root: projectRoot, server: { middlewareMode: true, hmr: false }, appType: 'spa' });
+    app.use(vite.middlewares);
+  }
+
+  app.listen(port, '0.0.0.0', () => console.log(`SANZIQ is running on port ${port}`));
 }
 
-app.listen(port, '0.0.0.0', () => console.log(`SANZIQ is running on port ${port}`));
+export default app;

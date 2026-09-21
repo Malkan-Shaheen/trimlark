@@ -95,7 +95,7 @@ export function AdminPanel() {
   const removeAdminUser = async (user: AdminUser) => {
     if (!user.canDelete || !window.confirm(`Remove ${user.name} from this workspace?`)) return;
     setUserError('');
-    try { setAdminUsers((await request<{ users: AdminUser[] }>(`/api/admin/users/${user.id}`, { method: 'DELETE' })).users); }
+    try { setAdminUsers((await request<{ users: AdminUser[] }>(`/api/admin/users?id=${encodeURIComponent(user.id)}`, { method: 'DELETE' })).users); }
     catch (error) { setUserError(error instanceof Error ? error.message : 'We could not remove this user.'); }
   };
 
