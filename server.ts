@@ -1,38 +1,24 @@
 import 'dotenv/config';
 import express from 'express';
 import { createHmac, randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import path from 'node:path';
 import { Resend } from 'resend';
 import { creatorLeadEmail } from './emails/creatorLead.js';
 import { creatorThankYouEmail } from './emails/creatorThankYou.js';
+import {
+  readAdminUsers,
+  readCreatorLeads,
+  saveCreatorLead,
+  StorageConfigurationError,
+  writeAdminUsers,
+  type AdminUserRecord,
+  type CreatorLead,
+} from './storage.js';
 
 const app = express();
-const projectRoot = process.cwd();
 const useSecureCookies = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1';
 const allowedPlatforms = new Set(['instagram', 'tiktok', 'youtube', 'snapchat']);
 const requestHistory = new Map<string, number[]>();
 const loginHistory = new Map<string, number[]>();
-const leadsFile = path.join(projectRoot, 'data', 'creator-leads.json');
-const adminUsersFile = path.join(projectRoot, 'data', 'admin-users.json');
-
-interface CreatorLead {
-  id: string;
-  username: string;
-  platform: string;
-  email: string;
-  phone: string;
-  createdAt: string;
-}
-
-interface AdminUserRecord {
-  id: string;
-  name: string;
-  username: string;
-  passwordHash: string;
-  passwordSalt: string;
-  createdAt: string;
-}
 
 interface AdminUserSummary {
   id: string;
@@ -88,51 +74,15 @@ const requireAdmin = async (request: express.Request, response: express.Response
   if (!session) { response.status(401).json({ error: 'Please sign in to continue.' }); return null; }
   try {
     if (await isActiveAdminUsername(session.username)) return session;
-  } catch {
-    response.status(500).json({ error: 'We could not verify your workspace access.' });
+  } catch (error) {
+    response.status(error instanceof StorageConfigurationError ? 503 : 500).json({
+      error: error instanceof StorageConfigurationError ? error.message : 'We could not verify your workspace access.',
+    });
     return null;
   }
   response.status(401).json({ error: 'Your workspace access is no longer active.' });
   return null;
 };
-
-async function readLeads(): Promise<CreatorLead[]> {
-  try {
-    const contents = await readFile(leadsFile, 'utf8');
-    const leads = JSON.parse(contents);
-    return Array.isArray(leads) ? leads : [];
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
-    throw error;
-  }
-}
-
-async function saveLead(lead: CreatorLead) {
-  await mkdir(path.dirname(leadsFile), { recursive: true });
-  const leads = await readLeads();
-  leads.unshift(lead);
-  const temporaryFile = `${leadsFile}.${randomUUID()}.tmp`;
-  await writeFile(temporaryFile, JSON.stringify(leads, null, 2), 'utf8');
-  await rename(temporaryFile, leadsFile);
-}
-
-async function readAdminUsers(): Promise<AdminUserRecord[]> {
-  try {
-    const contents = await readFile(adminUsersFile, 'utf8');
-    const users = JSON.parse(contents);
-    return Array.isArray(users) ? users : [];
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
-    throw error;
-  }
-}
-
-async function writeAdminUsers(users: AdminUserRecord[]) {
-  await mkdir(path.dirname(adminUsersFile), { recursive: true });
-  const temporaryFile = `${adminUsersFile}.${randomUUID()}.tmp`;
-  await writeFile(temporaryFile, JSON.stringify(users, null, 2), { encoding: 'utf8', mode: 0o600 });
-  await rename(temporaryFile, adminUsersFile);
-}
 
 const derivePasswordKey = (password: string, salt: string) => new Promise<Buffer>((resolve, reject) => {
   scrypt(password, salt, 64, (error, derivedKey) => {
@@ -211,7 +161,9 @@ app.post('/api/admin/login', async (request, response) => {
       if (managedUser && await verifyAdminPassword(password, managedUser)) authenticatedUsername = managedUser.username;
     } catch (error) {
       console.error('Managed admin authentication failed:', error instanceof Error ? error.name : 'UnknownError');
-      return response.status(500).json({ error: 'We could not sign you in. Please try again.' });
+      return response.status(error instanceof StorageConfigurationError ? 503 : 500).json({
+        error: error instanceof StorageConfigurationError ? error.message : 'We could not sign you in. Please try again.',
+      });
     }
   }
 
@@ -230,15 +182,23 @@ app.post('/api/admin/logout', (_request, response) => {
 
 app.get('/api/admin/leads', async (request, response) => {
   if (!await requireAdmin(request, response)) return;
-  try { response.json({ leads: await readLeads() }); }
-  catch { response.status(500).json({ error: 'We could not load creator requests.' }); }
+  try { response.json({ leads: await readCreatorLeads() }); }
+  catch (error) {
+    response.status(error instanceof StorageConfigurationError ? 503 : 500).json({
+      error: error instanceof StorageConfigurationError ? error.message : 'We could not load creator requests.',
+    });
+  }
 });
 
 app.get('/api/admin/users', async (request, response) => {
   const session = await requireAdmin(request, response);
   if (!session) return;
   try { response.json({ users: summarizeAdminUsers(await readAdminUsers(), session.username) }); }
-  catch { response.status(500).json({ error: 'We could not load workspace users.' }); }
+  catch (error) {
+    response.status(error instanceof StorageConfigurationError ? 503 : 500).json({
+      error: error instanceof StorageConfigurationError ? error.message : 'We could not load workspace users.',
+    });
+  }
 });
 
 app.post('/api/admin/users', async (request, response) => {
@@ -273,7 +233,9 @@ app.post('/api/admin/users', async (request, response) => {
     return response.status(201).json({ users: summarizeAdminUsers(users, session.username) });
   } catch (error) {
     console.error('Admin user could not be created:', error instanceof Error ? error.name : 'UnknownError');
-    return response.status(500).json({ error: 'We could not add this user. Please try again.' });
+    return response.status(error instanceof StorageConfigurationError ? 503 : 500).json({
+      error: error instanceof StorageConfigurationError ? error.message : 'We could not add this user. Please try again.',
+    });
   }
 });
 
@@ -292,7 +254,9 @@ const deleteAdminUser = async (request: express.Request, response: express.Respo
     return response.json({ users: summarizeAdminUsers(remainingUsers, session.username) });
   } catch (error) {
     console.error('Admin user could not be removed:', error instanceof Error ? error.name : 'UnknownError');
-    return response.status(500).json({ error: 'We could not remove this user. Please try again.' });
+    return response.status(error instanceof StorageConfigurationError ? 503 : 500).json({
+      error: error instanceof StorageConfigurationError ? error.message : 'We could not remove this user. Please try again.',
+    });
   }
 };
 
@@ -326,6 +290,7 @@ app.post('/api/creator-lead', async (request, response) => {
   try {
     const resend = new Resend(apiKey);
     const lead: CreatorLead = { id: randomUUID(), username, platform, email, phone, createdAt: new Date().toISOString() };
+    await saveCreatorLead(lead);
     const { error } = await resend.batch.send([
       {
         from,
@@ -348,12 +313,12 @@ app.post('/api/creator-lead', async (request, response) => {
       console.error('Resend rejected creator lead:', error.name, error.message);
       return response.status(502).json({ error: 'We could not send your details. Please try again.' });
     }
-    try { await saveLead(lead); }
-    catch (storageError) { console.error('Creator lead could not be saved for admin:', storageError instanceof Error ? storageError.name : 'UnknownError'); }
     return response.status(201).json({ ok: true });
   } catch (error) {
     console.error('Creator lead delivery failed:', error instanceof Error ? error.name : 'UnknownError');
-    return response.status(500).json({ error: 'We could not send your details. Please try again.' });
+    return response.status(error instanceof StorageConfigurationError ? 503 : 500).json({
+      error: error instanceof StorageConfigurationError ? error.message : 'We could not send your details. Please try again.',
+    });
   }
 });
 
