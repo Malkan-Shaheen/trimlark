@@ -260,7 +260,7 @@ export const Hero = ({
   const hasContactDetails = Boolean(phone.trim() && email.trim());
 
   return (
-    <section ref={heroRef} id="creator-form-section" className={`szh-hero${embedded ? ' szh-hero--embedded' : ''}${isDiscoveryMode ? ' szh-hero--form-mode' : ''}${animateOnEnter ? ' szh-hero--scroll-reveal' : ''}${hasEnteredView ? ' szh-hero--revealed' : ''}`} aria-labelledby={embedded ? undefined : 'szh-title'} aria-label={embedded ? 'Creator profile analysis form' : undefined}>
+    <section ref={heroRef} id="creator-form-section" className={`szh-hero${embedded ? ' szh-hero--embedded' : ''}${isDiscoveryMode ? ' szh-hero--form-mode' : ''}${step === 'contact' ? ' szh-hero--contact-step' : ''}${animateOnEnter ? ' szh-hero--scroll-reveal' : ''}${hasEnteredView ? ' szh-hero--revealed' : ''}`} aria-labelledby={embedded ? undefined : 'szh-title'} aria-label={embedded ? 'Creator profile analysis form' : undefined}>
       <div className="szh-inner">
         <div className="szh-layout">
           <div className="szh-content">
@@ -399,7 +399,7 @@ export const Hero = ({
                       />
                     </label>
                     <button type="submit" className="szh-submit" disabled={isSendingResults || !hasContactDetails} aria-busy={isSendingResults}>
-                      <span>{isSendingResults ? 'Sending results...' : 'Send My Results'}</span>
+                      <span>{isSendingResults ? 'Sending...' : 'Send'}</span>
                       {isSendingResults ? <LoaderCircle size={18} className="szh-spinner" aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
                     </button>
                   </div>

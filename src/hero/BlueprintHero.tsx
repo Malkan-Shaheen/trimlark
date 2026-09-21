@@ -143,8 +143,16 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
             <Hero onAnalyze={onAnalyze} initialFormMode embedded />
           </div>
           <div className="szb-video-composition">
-            <video className="szb-below-video" autoPlay loop muted playsInline preload="metadata" aria-hidden="true">
-              <source src="/images/hero.webm" type="video/webm" />
+            <video
+              className="szb-below-video"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+            >
+              <source src="/images/hero-bgz.webm" type="video/webm" />
             </video>
             <div ref={handAnchorRef} className="szb-hand-anchor" aria-hidden="true" />
           </div>
