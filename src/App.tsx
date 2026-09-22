@@ -6,8 +6,16 @@ import { BlueprintHero } from './hero/BlueprintHero';
 import { LandingSections } from './components/sanziq';
 import { LoginModal } from './components/LoginModal';
 import { WhatsAppCta } from './components/WhatsAppCta';
+import { LegalPage, type LegalPageKind } from './components/legal/LegalPage';
+import { ContactPage } from './components/contact/ContactPage';
 import { Platform } from './types';
 import { AdminPanel } from './admin/AdminPanel';
+
+const LEGAL_PATHS: Record<string, LegalPageKind> = {
+  '/privacy': 'privacy',
+  '/terms': 'terms',
+  '/refund-policy': 'refund-policy',
+};
 
 export default function App() {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
@@ -20,6 +28,10 @@ export default function App() {
   }, []);
 
   if (path.startsWith('/admin')) return <AdminPanel />;
+
+  const legalPage = LEGAL_PATHS[path.replace(/\/$/, '') || '/'];
+  if (legalPage) return <LegalPage kind={legalPage} />;
+  if (path.replace(/\/$/, '') === '/contact') return <ContactPage />;
 
   const handleAnalyze = (_username: string, _platform: Platform) => new Promise<void>((resolve) => {
     window.setTimeout(resolve, 1200);

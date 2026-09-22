@@ -5,7 +5,7 @@ const FOOTER_LINKS = [
   { label: 'Privacy', href: '/privacy' },
   { label: 'Terms', href: '/terms' },
   { label: 'Refund Policy', href: '/refund-policy' },
-  { label: 'Support', href: 'mailto:support@sanziq.com' },
+  { label: 'Support', href: '/contact' },
   { label: 'Log In', href: '/admin/login' },
 ] as const;
 
@@ -14,7 +14,7 @@ export function LandingFooter() {
   return (
     <footer className="szl-footer" aria-label="SANZIQ footer">
       <div className="szl-footer-inner">
-        <a className="szl-footer-logo" href="#hero-section" aria-label="SANZIQ home">
+        <a className="szl-footer-logo" href="/" aria-label="SANZIQ home">
           <img src="/images/logo.png" alt="SANZIQ" />
         </a>
         <nav className="szl-footer-links" aria-label="Footer navigation">

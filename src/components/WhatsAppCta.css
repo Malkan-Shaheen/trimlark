@@ -7,7 +7,6 @@
   width: 60px;
   height: 60px;
   place-items: center;
-  align-items: center;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, .34);
   border-radius: 50%;
@@ -31,17 +30,21 @@
 .sz-whatsapp-cta:focus-visible { outline: 3px solid #f3deeb; outline-offset: 4px; }
 
 .sz-whatsapp-cta__icon {
-  display: grid;
-  width: 30px;
-  height: 34px;
-  place-items: center;
+  display: block;
+  width: 31px;
+  height: 31px;
 }
 
-.sz-whatsapp-cta__icon svg { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
+.sz-whatsapp-cta__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
 
 @media (max-width: 599px) {
   .sz-whatsapp-cta { width: 56px; height: 56px; }
-  .sz-whatsapp-cta__icon { width: 28px; height: 32px; }
+  .sz-whatsapp-cta__icon { width: 29px; height: 29px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
