@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowUpRight, ChevronRight, CircleUserRound, LogOut, Mail, Phone, RefreshCw, ShieldCheck, Trash2, UserPlus, Users, X } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, CircleUserRound, LogOut, Mail, PanelLeftClose, PanelLeftOpen, Phone, RefreshCw, ShieldCheck, Trash2, UserPlus, Users, X } from 'lucide-react';
 import './AdminPanel.css';
 
 interface Lead {
@@ -59,6 +59,7 @@ export function AdminPanel() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [activeTab, setActiveTab] = useState<AdminTab>('requests');
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [adminUsers, setAdminUsers] = useState<AdminUser[]>([]);
   const [canManageUsers, setCanManageUsers] = useState(false);
   const [isLoadingUsers, setIsLoadingUsers] = useState(false);
@@ -178,16 +179,32 @@ export function AdminPanel() {
   );
 
   return (
-    <main className="sza-shell sza-dashboard-shell">
+    <main className={`sza-shell sza-dashboard-shell${isSidebarCollapsed ? ' sza-sidebar-collapsed' : ''}`}>
       <aside className="sza-sidebar">
-        <a className="sza-wordmark" href="/" aria-label="Return to SANZIQ home"><img src="/images/logo.png" alt="SANZIQ" /></a>
+        <div className="sza-sidebar-head">
+          <a className="sza-wordmark" href="/" aria-label="Return to SANZIQ home">
+            <img src="/images/logo.png" alt="SANZIQ" />
+            <span className="sza-wordmark-compact" aria-hidden="true">S</span>
+          </a>
+          <button
+            type="button"
+            className="sza-sidebar-toggle"
+            onClick={() => setIsSidebarCollapsed((isCollapsed) => !isCollapsed)}
+            aria-label={isSidebarCollapsed ? 'Open sidebar' : 'Close sidebar'}
+            aria-expanded={!isSidebarCollapsed}
+            title={isSidebarCollapsed ? 'Open sidebar' : 'Close sidebar'}
+          >
+            {isSidebarCollapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}
+          </button>
+        </div>
+        <div className="sza-sidebar-divider" aria-hidden="true" />
         <div className="sza-sidebar-label">Workspace</div>
         <nav aria-label="Admin navigation">
-          <button type="button" className={`sza-nav-link${activeTab === 'requests' ? ' sza-nav-link--active' : ''}`} onClick={() => setActiveTab('requests')}>
-            <Users size={17} />Creator requests<span>{leads.length}</span>
+          <button type="button" className={`sza-nav-link${activeTab === 'requests' ? ' sza-nav-link--active' : ''}`} onClick={() => setActiveTab('requests')} aria-label="Creator requests" title="Creator requests">
+            <Users size={17} /><span className="sza-nav-label">Creator requests</span><span className="sza-nav-count">{leads.length}</span>
           </button>
-          <button type="button" className={`sza-nav-link${activeTab === 'users' ? ' sza-nav-link--active' : ''}`} onClick={showUsers}>
-            <ShieldCheck size={17} />User management<span>{adminUsers.length || '—'}</span>
+          <button type="button" className={`sza-nav-link${activeTab === 'users' ? ' sza-nav-link--active' : ''}`} onClick={showUsers} aria-label="User management" title="User management">
+            <ShieldCheck size={17} /><span className="sza-nav-label">User management</span><span className="sza-nav-count">{adminUsers.length || '—'}</span>
           </button>
         </nav>
         <div className="sza-admin-profile"><span><CircleUserRound size={17} /></span><div><strong>{session.username}</strong><small>Administrator</small></div><button type="button" onClick={() => void logout()} aria-label="Sign out"><LogOut size={17} /></button></div>
