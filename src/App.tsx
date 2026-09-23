@@ -29,9 +29,24 @@ export default function App() {
 
   if (path.startsWith('/admin')) return <AdminPanel />;
 
+  const openLogin = () => setIsLoginOpen(true);
   const legalPage = LEGAL_PATHS[path.replace(/\/$/, '') || '/'];
-  if (legalPage) return <LegalPage kind={legalPage} />;
-  if (path.replace(/\/$/, '') === '/contact') return <ContactPage />;
+  if (legalPage) {
+    return (
+      <>
+        <LegalPage kind={legalPage} onOpenLogin={openLogin} />
+        <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
+      </>
+    );
+  }
+  if (path.replace(/\/$/, '') === '/contact') {
+    return (
+      <>
+        <ContactPage onOpenLogin={openLogin} />
+        <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
+      </>
+    );
+  }
 
   const handleAnalyze = (_username: string, _platform: Platform) => new Promise<void>((resolve) => {
     window.setTimeout(resolve, 1200);
@@ -63,8 +78,8 @@ export default function App() {
         <Hero onAnalyze={handleAnalyze} /> */}
         {/* Previous hero section retained but intentionally disabled.
         <VisualHero onOpenLogin={() => setIsLoginOpen(true)} /> */}
-        <BlueprintHero onOpenLogin={() => setIsLoginOpen(true)} onAnalyze={handleAnalyze} />
-        <LandingSections />
+        <BlueprintHero onOpenLogin={openLogin} onAnalyze={handleAnalyze} />
+        <LandingSections onOpenLogin={openLogin} />
       </main>
 
       <WhatsAppCta />

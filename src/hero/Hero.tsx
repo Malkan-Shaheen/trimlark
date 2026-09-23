@@ -98,6 +98,8 @@ export const Hero = ({
   const [phone, setPhone] = useState('');
   const [countryCode, setCountryCode] = useState('+92');
   const [isCountryPickerOpen, setIsCountryPickerOpen] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(() => window.matchMedia('(max-width: 599px)').matches);
+  const [countryMenuPosition, setCountryMenuPosition] = useState<{ top: number; left: number; width: number; maxHeight: number } | null>(null);
   const [email, setEmail] = useState('');
   const [contactError, setContactError] = useState('');
   const [isSendingResults, setIsSendingResults] = useState(false);
@@ -108,6 +110,8 @@ export const Hero = ({
   const submitLock = useRef(false);
   const [hasEnteredView, setHasEnteredView] = useState(!animateOnEnter);
   const countryPickerRef = useRef<HTMLDivElement>(null);
+  const countryTriggerRef = useRef<HTMLButtonElement>(null);
+  const countryMenuRef = useRef<HTMLDivElement>(null);
   const busy = isLoading || isSubmitting;
 
   const showError = (message: string) => {
@@ -233,13 +237,48 @@ export const Hero = ({
   useEffect(() => {
     if (!isCountryPickerOpen) return;
     const closeOnOutsidePress = (event: MouseEvent) => {
-      if (!countryPickerRef.current?.contains(event.target as Node)) setIsCountryPickerOpen(false);
+      const target = event.target as Node;
+      if (!countryPickerRef.current?.contains(target) && !countryMenuRef.current?.contains(target)) {
+        setIsCountryPickerOpen(false);
+      }
     };
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setIsCountryPickerOpen(false); };
     window.addEventListener('mousedown', closeOnOutsidePress);
     window.addEventListener('keydown', closeOnEscape);
     return () => { window.removeEventListener('mousedown', closeOnOutsidePress); window.removeEventListener('keydown', closeOnEscape); };
   }, [isCountryPickerOpen]);
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 599px)');
+    const updateViewport = () => setIsMobileViewport(media.matches);
+    updateViewport();
+    media.addEventListener('change', updateViewport);
+    return () => media.removeEventListener('change', updateViewport);
+  }, []);
+
+  useEffect(() => {
+    if (!isCountryPickerOpen || !isMobileViewport) return;
+
+    const updateMenuPosition = () => {
+      const trigger = countryTriggerRef.current;
+      if (!trigger) return;
+      const rect = trigger.getBoundingClientRect();
+      const edgeGap = 12;
+      const width = Math.min(310, window.innerWidth - (edgeGap * 2));
+      const left = Math.min(Math.max(edgeGap, rect.left), window.innerWidth - width - edgeGap);
+      const top = rect.bottom + 8;
+      const maxHeight = Math.max(140, window.innerHeight - top - edgeGap);
+      setCountryMenuPosition({ top, left, width, maxHeight });
+    };
+
+    updateMenuPosition();
+    window.addEventListener('resize', updateMenuPosition);
+    window.addEventListener('scroll', updateMenuPosition, true);
+    return () => {
+      window.removeEventListener('resize', updateMenuPosition);
+      window.removeEventListener('scroll', updateMenuPosition, true);
+    };
+  }, [isCountryPickerOpen, isMobileViewport]);
 
   useEffect(() => {
     if (!animateOnEnter || !heroRef.current) return;
@@ -258,6 +297,34 @@ export const Hero = ({
 
   const selectedCountry = COUNTRY_CODES.find((country) => country.code === countryCode) ?? COUNTRY_CODES[0];
   const hasContactDetails = Boolean(phone.trim() && email.trim());
+  const countryMenu = (
+    <div
+      ref={countryMenuRef}
+      className={isMobileViewport ? 'szh-country-menu szh-country-menu--portal' : 'szh-country-menu'}
+      role="listbox"
+      aria-label="Country calling code"
+      style={isMobileViewport && countryMenuPosition ? countryMenuPosition : undefined}
+    >
+      {COUNTRY_CODES.map((country) => (
+        <button
+          type="button"
+          role="option"
+          aria-selected={country.code === countryCode}
+          className={country.code === countryCode ? 'szh-country-option szh-country-option--selected' : 'szh-country-option'}
+          key={country.code}
+          onClick={() => {
+            setCountryCode(country.code);
+            setIsCountryPickerOpen(false);
+            if (contactError) setContactError('');
+          }}
+        >
+          <span className="szh-country-flag">{country.short}</span>
+          <span>{country.label}</span>
+          <strong>{country.code}</strong>
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <section ref={heroRef} id="creator-form-section" className={`szh-hero${embedded ? ' szh-hero--embedded' : ''}${isDiscoveryMode ? ' szh-hero--form-mode' : ''}${step === 'contact' ? ' szh-hero--contact-step' : ''}${animateOnEnter ? ' szh-hero--scroll-reveal' : ''}${hasEnteredView ? ' szh-hero--revealed' : ''}`} aria-labelledby={embedded ? undefined : 'szh-title'} aria-label={embedded ? 'Creator profile analysis form' : undefined}>
@@ -353,6 +420,7 @@ export const Hero = ({
                       <div className="szh-phone-input">
                         <div className="szh-country-picker" ref={countryPickerRef}>
                           <button
+                            ref={countryTriggerRef}
                             type="button"
                             className="szh-country-trigger"
                             aria-label={`${selectedCountry.label}, ${selectedCountry.code}. Change country calling code`}
@@ -363,11 +431,11 @@ export const Hero = ({
                             <span className="szh-country-flag">{selectedCountry.short}</span>
                             <ChevronDown size={15} aria-hidden="true" />
                           </button>
-                          {isCountryPickerOpen && <div className="szh-country-menu" role="listbox" aria-label="Country calling code">
-                            {COUNTRY_CODES.map((country) => <button type="button" role="option" aria-selected={country.code === countryCode} className={country.code === countryCode ? 'szh-country-option szh-country-option--selected' : 'szh-country-option'} key={country.code} onClick={() => { setCountryCode(country.code); setIsCountryPickerOpen(false); if (contactError) setContactError(''); }}>
-                              <span className="szh-country-flag">{country.short}</span><span>{country.label}</span><strong>{country.code}</strong>
-                            </button>)}
-                          </div>}
+                          {isCountryPickerOpen && (
+                            isMobileViewport
+                              ? countryMenuPosition && createPortal(countryMenu, document.body)
+                              : countryMenu
+                          )}
                         </div>
                         <input
                           type="tel"

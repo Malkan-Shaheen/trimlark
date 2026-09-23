@@ -36,17 +36,22 @@
   gap: 10px 0;
 }
 
-.szl-footer-links a {
+.szl-footer-links a,
+.szl-footer-links button {
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: rgba(247, 248, 248, .88);
   font-family: var(--szl-sans, sans-serif);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: -.01em;
   text-decoration: none;
+  cursor: pointer;
   transition: color .2s ease;
 }
 
-.szl-footer-links a:not(:last-child)::after {
+.szl-footer-links :is(a, button):not(:last-child)::after {
   margin: 0 10px;
   color: rgba(247, 248, 248, .42);
   content: '•';
@@ -54,10 +59,13 @@
 
 .szl-footer-links a:hover,
 .szl-footer-links a:focus-visible,
+.szl-footer-links button:hover,
+.szl-footer-links button:focus-visible,
 .szl-footer-socials a:hover,
 .szl-footer-socials a:focus-visible { color: #fff; }
 
 .szl-footer-links a:focus-visible,
+.szl-footer-links button:focus-visible,
 .szl-footer-socials a:focus-visible,
 .szl-footer-logo:focus-visible {
   outline: 2px solid #dceaf3;
@@ -110,4 +118,74 @@
   .szl-footer-socials { grid-column: 2; grid-row: 1; justify-self: end; }
   .szl-footer-links { grid-column: 1 / -1; grid-row: 2; }
   .szl-footer-copyright { grid-column: 1 / -1; grid-row: 3; }
+}
+
+@media (max-width: 599px) {
+  .szl-footer {
+    padding: 0 20px 34px;
+  }
+
+  .szl-footer-inner {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 38px 0 8px;
+    border-top: 0;
+    text-align: center;
+  }
+
+  .szl-footer-logo {
+    width: 128px;
+    margin-bottom: 32px;
+  }
+
+  .szl-footer-links {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: 15px 34px;
+    width: min(100%, 330px);
+  }
+
+  .szl-footer-links a,
+  .szl-footer-links button {
+    position: relative;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .szl-footer-links :is(a, button):not(:last-child)::after { content: none; }
+
+  .szl-footer-links :is(a, button):nth-child(odd):not(:last-child)::after {
+    position: absolute;
+    top: 50%;
+    right: -20px;
+    margin: 0;
+    color: rgba(247, 248, 248, .42);
+    content: '•';
+    transform: translateY(-50%);
+  }
+
+  .szl-footer-links button:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .szl-footer-copyright {
+    margin-top: 32px;
+    font-size: 12px;
+  }
+
+  .szl-footer-socials {
+    align-self: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .szl-footer-socials a { width: 38px; height: 38px; }
 }

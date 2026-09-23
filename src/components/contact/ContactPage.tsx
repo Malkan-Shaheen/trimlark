@@ -6,7 +6,11 @@ import './ContactPage.css';
 const SUPPORT_EMAIL = 'support@sanziq.com';
 const WHATSAPP_NUMBER = '46708636563';
 
-export function ContactPage() {
+interface ContactPageProps {
+  onOpenLogin?: () => void;
+}
+
+export function ContactPage({ onOpenLogin }: ContactPageProps) {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -98,7 +102,7 @@ export function ContactPage() {
         </div>
       </main>
 
-      <LandingFooter />
+      <LandingFooter onOpenLogin={onOpenLogin} />
     </div>
   );
 }

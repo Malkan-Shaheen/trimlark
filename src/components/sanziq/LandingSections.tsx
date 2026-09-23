@@ -27,6 +27,7 @@ export function LandingSections({
   inputId = 'creator-username-input',
   onStartAnalysis,
   onChoosePlan,
+  onOpenLogin,
   showFooter = true,
 }: LandingSectionsProps = {}) {
   const landingRef = useLandingMotion();
@@ -63,7 +64,7 @@ export function LandingSections({
       {/* <PricingSection plans={plans} action={action} onChoosePlan={onChoosePlan} /> */}
       {/* <ProductStrategist action={action} /> */}
       {/* <CreatorStories stories={creatorStories} /> */}
-      {showFooter && <LandingFooter />}
+      {showFooter && <LandingFooter onOpenLogin={onOpenLogin} />}
     </div>
   );
 }

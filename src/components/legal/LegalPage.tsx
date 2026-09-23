@@ -121,9 +121,10 @@ const LEGAL_CONTENT: Record<LegalPageKind, LegalPageContent> = {
 
 interface LegalPageProps {
   kind: LegalPageKind;
+  onOpenLogin?: () => void;
 }
 
-export function LegalPage({ kind }: LegalPageProps) {
+export function LegalPage({ kind, onOpenLogin }: LegalPageProps) {
   const content = LEGAL_CONTENT[kind];
   const sections = content.sections.map((section, index) => ({
     ...section,
@@ -180,7 +181,7 @@ export function LegalPage({ kind }: LegalPageProps) {
         </div>
       </main>
 
-      <LandingFooter />
+      <LandingFooter onOpenLogin={onOpenLogin} />
     </div>
   );
 }

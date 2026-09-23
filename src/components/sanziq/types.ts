@@ -68,6 +68,7 @@ export interface LandingSectionsProps extends AnalysisActionOptions {
   onSubscribe?: (email: string) => Promise<void>;
   footerGroups?: readonly FooterGroup[];
   socialLinks?: readonly SocialLink[];
+  onOpenLogin?: () => void;
   showFooter?: boolean;
   copyrightYear?: number;
 }

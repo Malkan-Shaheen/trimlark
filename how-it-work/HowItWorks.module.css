@@ -92,12 +92,58 @@
   .miniCards { display: none; }
 }
 @media (max-width: 600px) {
-  .section { min-height: 760px; }
-  .canvas { width: calc(100% - 32px); }
-  .phone { width: min(300px, 78vw); bottom: 0; }
-  .steps { padding-bottom: 14px; }
-  .step { min-height: 0; }
-  .stepContent { padding: 11px; }.step h3 { font-size: 17px; }.step p { display: none; }
+  .section { height: auto; min-height: 0; overflow: hidden; padding: 44px 0 56px; }
+  .canvas { width: calc(100% - 32px); height: auto; }
+  .phone { width: min(280px, 72vw); bottom: 0; }
+  .steps { position: relative; display: grid; grid-template-columns: 1fr; height: auto; gap: 12px; padding: 0; }
+  .step { width: 100%; min-height: 104px; aspect-ratio: auto; }
+  .stepSurface {
+    position: relative;
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    min-height: 104px;
+    overflow: hidden;
+    border-radius: 15px;
+    translate: none;
+    animation: none;
+  }
+  .stepImage {
+    position: relative;
+    inset: auto;
+    width: 96px;
+    height: 100%;
+    min-height: 104px;
+    grid-column: 1;
+    grid-row: 1;
+    clip-path: none;
+    border-radius: 14px 0 0 14px;
+  }
+  .stepNumber { top: 8px; left: 8px; }
+  .stepContent,
+  .step1 .stepContent,
+  .step2 .stepContent,
+  .step3 .stepContent,
+  .step4 .stepContent {
+    position: relative;
+    inset: auto;
+    display: flex;
+    width: auto;
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: center;
+    padding: 14px 15px;
+    border: 0;
+    border-radius: 0;
+    background: #fffdf8;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+  }
+  .stepContent::after { content: none; }
+  .step:hover .stepImage,
+  .step:focus-within .stepImage { filter: none; transform: none; }
+  .step h3 { font-size: 16px; font-weight: 600; line-height: 1.15; }
+  .step p { display: block; margin-top: 7px; font-size: 10px; line-height: 1.45; }
 }
 @media (prefers-reduced-motion: reduce) {
   .miniCards, .stepSurface { animation: none !important; }

@@ -14,8 +14,8 @@
   justify-content: space-between;
   min-height: 86px;
   padding: 0 clamp(24px, 5vw, 80px);
-  border-bottom: 1px solid rgba(255, 255, 255, .12);
-  background: #050505;
+  border-bottom: 1px solid #e8ecee;
+  background: #fff;
 }
 
 .sz-contact-logo {
@@ -27,22 +27,21 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: brightness(0) invert(1);
 }
 
 .sz-contact-back {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: rgba(255, 255, 255, .82);
+  color: #526771;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   transition: color .2s ease, transform .2s ease;
 }
 
-.sz-contact-back:hover { color: #f3deeb; transform: translateX(-3px); }
-.sz-contact-back:focus-visible { outline: 2px solid #f3deeb; outline-offset: 5px; }
+.sz-contact-back:hover { color: #17262d; transform: translateX(-3px); }
+.sz-contact-back:focus-visible { outline: 2px solid #2a414e; outline-offset: 5px; }
 
 .sz-contact-main {
   width: min(100% - 48px, 1120px);

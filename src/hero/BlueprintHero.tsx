@@ -32,9 +32,18 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
 
     let animationFrame = 0;
     let restingHandTop = 0;
+    const mobileViewport = window.matchMedia('(max-width: 599px)');
 
     const updateHandPosition = () => {
       animationFrame = 0;
+
+      if (mobileViewport.matches) {
+        fixedHand.style.position = 'absolute';
+        fixedHand.style.opacity = hero.getBoundingClientRect().bottom <= 0 ? '0' : '0.93';
+        fixedHand.style.transform = 'translate3d(0, 0, 0)';
+        return;
+      }
+
       const howItWorks = document.getElementById('how-it-works');
 
       if (!howItWorks) {
@@ -96,6 +105,13 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
       fixedHand.style.top = `${restingHandTop}px`;
       fixedHand.style.left = `${anchorRect.left}px`;
       fixedHand.style.width = `${anchorRect.width}px`;
+
+      if (mobileViewport.matches) {
+        const overflowBelowHero = Math.max(0, restingHandTop + fixedHand.offsetHeight - hero.offsetHeight);
+        fixedHand.style.clipPath = `inset(0 0 ${overflowBelowHero}px 0)`;
+      } else {
+        fixedHand.style.clipPath = 'none';
+      }
 
       schedulePositionUpdate();
     };

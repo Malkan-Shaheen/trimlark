@@ -6,11 +6,14 @@ const FOOTER_LINKS = [
   { label: 'Terms', href: '/terms' },
   { label: 'Refund Policy', href: '/refund-policy' },
   { label: 'Support', href: '/contact' },
-  { label: 'Log In', href: '/admin/login' },
 ] as const;
 
+interface LandingFooterProps {
+  onOpenLogin?: () => void;
+}
+
 /** A deliberately minimal footer for the SANZIQ landing page. */
-export function LandingFooter() {
+export function LandingFooter({ onOpenLogin }: LandingFooterProps) {
   return (
     <footer className="szl-footer" aria-label="SANZIQ footer">
       <div className="szl-footer-inner">
@@ -21,6 +24,7 @@ export function LandingFooter() {
           {FOOTER_LINKS.map((link) => (
             <a key={link.label} href={link.href}>{link.label}</a>
           ))}
+          <button type="button" onClick={onOpenLogin}>Log In</button>
         </nav>
         <p className="szl-footer-copyright">© 2026 SANZIQ</p>
         <nav className="szl-footer-socials" aria-label="Social media">
