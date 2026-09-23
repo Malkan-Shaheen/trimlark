@@ -99,6 +99,7 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
       const heroRect = hero.getBoundingClientRect();
       const anchorRect = handAnchor.getBoundingClientRect();
       const heroDocumentTop = heroRect.top + scrollY;
+      const heroDocumentLeft = heroRect.left + window.scrollX;
       const anchorDocumentTop = anchorRect.top + scrollY;
 
       restingHandTop = anchorDocumentTop - heroDocumentTop;
@@ -107,8 +108,34 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
       fixedHand.style.width = `${anchorRect.width}px`;
 
       if (mobileViewport.matches) {
-        const overflowBelowHero = Math.max(0, restingHandTop + fixedHand.offsetHeight - hero.offsetHeight);
-        fixedHand.style.clipPath = `inset(0 0 ${overflowBelowHero}px 0)`;
+        const isExtraSmallPhone = window.innerWidth <= 360 && window.innerHeight <= 650;
+
+        if (isExtraSmallPhone) {
+          const activeForm = hero.querySelector<HTMLElement>('.szh-contact-panel, .szh-analyzer');
+          const formBottom = activeForm
+            ? activeForm.getBoundingClientRect().bottom - heroRect.top
+            : 0;
+          const handAspectRatio = fixedHand.offsetHeight / fixedHand.offsetWidth;
+          const phoneTopRatio = 0.1;
+          const formGap = 12;
+          const bottomGap = 6;
+          const availableHandHeight = Math.max(
+            0,
+            (hero.offsetHeight - bottomGap - formBottom - formGap) / (1 - phoneTopRatio),
+          );
+          const handHeight = Math.min(fixedHand.offsetHeight, availableHandHeight);
+          const handWidth = handHeight / handAspectRatio;
+
+          fixedHand.style.width = `${handWidth}px`;
+          fixedHand.style.left = `${heroDocumentLeft + ((hero.offsetWidth - handWidth) / 2)}px`;
+
+          restingHandTop = Math.max(0, formBottom + formGap - (handHeight * phoneTopRatio));
+          fixedHand.style.top = `${heroDocumentTop + restingHandTop}px`;
+          fixedHand.style.clipPath = 'none';
+        } else {
+          const overflowBelowHero = Math.max(0, restingHandTop + fixedHand.offsetHeight - hero.offsetHeight);
+          fixedHand.style.clipPath = `inset(0 0 ${overflowBelowHero}px 0)`;
+        }
       } else {
         fixedHand.style.clipPath = 'none';
       }

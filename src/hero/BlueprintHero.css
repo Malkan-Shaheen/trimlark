@@ -153,9 +153,11 @@
   .szb-social-marquee-item img { width: 58px; height: 22px; }
 }
 @media (max-width: 360px) and (max-height: 650px) {
-  .szb-layout { padding-top: 76px; }
+  .szb-layout { padding-top: 68px; }
   .szb-copy h1 { font-size: clamp(28px, 9.2vw, 33px); }
-  .szb-video-composition { width: min(160vw, 570px); margin-top: 4px; }
-  .szb-hand-anchor { width: 43%; transform: translate(-50%, -50%) translate(0, 40px); }
+  .szb-copy .szh-hero--embedded .szh-analyzer,
+  .szb-copy .szh-hero--embedded .szh-contact-panel { margin-top: 11px; }
+  .szb-video-composition { width: min(160vw, 570px); margin-top: -6px; }
+  .szb-hand-anchor { width: 37%; transform: translate(-50%, -50%) translate(0, 10px); }
 }
 @media (prefers-reduced-motion: reduce) { .szb-hero::before, .szb-hero::after, .szb-copy, .szb-header .szb-logo, .szb-header .szb-actions, .szb-copy h1, .szb-copy .szh-hero--embedded, .szb-copy .szh-platform-choice, .szb-video-composition, .szb-fixed-hand-content, .szb-portrait-stage, .szb-social-marquee, .szb-social-marquee-track, .szb-shutter-blade path { animation: none; }.szb-fixed-hand { transition: none; } }
