@@ -2,6 +2,8 @@ import 'dotenv/config';
 import express from 'express';
 import { createHmac, randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { Resend } from 'resend';
+import { contactAdminEmail } from './emails/contactAdmin.js';
+import { contactThankYouEmail } from './emails/contactThankYou.js';
 import { creatorLeadEmail } from './emails/creatorLead.js';
 import { creatorThankYouEmail } from './emails/creatorThankYou.js';
 import {
@@ -19,6 +21,7 @@ const app = express();
 const useSecureCookies = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1';
 const allowedPlatforms = new Set(['instagram', 'tiktok', 'youtube', 'snapchat']);
 const requestHistory = new Map<string, number[]>();
+const contactRequestHistory = new Map<string, number[]>();
 const loginHistory = new Map<string, number[]>();
 
 interface AdminUserSummary {
@@ -320,6 +323,66 @@ app.post('/api/creator-lead', async (request, response) => {
     return response.status(error instanceof StorageConfigurationError ? 503 : 500).json({
       error: error instanceof StorageConfigurationError ? error.message : 'We could not send your details. Please try again.',
     });
+  }
+});
+
+app.post('/api/contact', async (request, response) => {
+  const name = typeof request.body?.name === 'string' ? request.body.name.trim() : '';
+  const email = typeof request.body?.email === 'string' ? request.body.email.trim() : '';
+  const subject = typeof request.body?.subject === 'string' ? request.body.subject.trim() : '';
+  const message = typeof request.body?.message === 'string' ? request.body.message.trim() : '';
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  if (name.length < 2 || name.length > 80 || !validEmail || email.length > 254
+    || subject.length < 3 || subject.length > 120 || message.length < 10 || message.length > 4000) {
+    return response.status(400).json({ error: 'Please check your name, email, subject, and message.' });
+  }
+
+  const ip = request.ip ?? 'unknown';
+  const now = Date.now();
+  const recentRequests = (contactRequestHistory.get(ip) ?? []).filter((time) => now - time < 15 * 60_000);
+  if (recentRequests.length >= 5) return response.status(429).json({ error: 'Please wait a few minutes before sending another message.' });
+  recentRequests.push(now);
+  contactRequestHistory.set(ip, recentRequests);
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.RESEND_FROM_EMAIL;
+  const adminEmail = process.env.ADMIN_EMAIL;
+  if (!apiKey || !from || !adminEmail) {
+    console.error('Contact email delivery is not configured. Set RESEND_API_KEY, RESEND_FROM_EMAIL, and ADMIN_EMAIL.');
+    return response.status(503).json({ error: 'Support messaging is temporarily unavailable. Please try again later.' });
+  }
+
+  try {
+    const resend = new Resend(apiKey);
+    const { error } = await resend.batch.send([
+      {
+        from,
+        to: [adminEmail],
+        replyTo: email,
+        subject: 'New SANZIQ contact form entry',
+        html: contactAdminEmail({ name, email, subject, message }),
+        text: ['A new contact form entry was submitted.', '', `Name: ${name}`, `Email: ${email}`, `Subject: ${subject}`, '', 'Message:', message].join('\n'),
+      },
+      {
+        from,
+        to: [email],
+        replyTo: adminEmail,
+        subject: 'We received your SANZIQ support message',
+        html: contactThankYouEmail({ name, subject }),
+        text: `Thank you, ${name}. We received your message about "${subject}". A member of the SANZIQ team will review it and reply as soon as possible.`,
+      },
+    ]);
+
+    if (error) {
+      console.error('Resend rejected contact request:', error.name, error.message);
+      return response.status(502).json({ error: 'We could not send your message. Please try again.' });
+    }
+
+    return response.status(201).json({ ok: true });
+  } catch (error) {
+    console.error('Contact request delivery failed:', error instanceof Error ? error.name : 'UnknownError');
+    return response.status(500).json({ error: 'We could not send your message. Please try again.' });
   }
 });
 

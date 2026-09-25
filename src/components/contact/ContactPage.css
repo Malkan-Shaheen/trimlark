@@ -201,6 +201,43 @@
 
 .sz-contact-form button:focus-visible { outline: 3px solid #f3deeb; outline-offset: 3px; }
 
+.sz-contact-form button:disabled {
+  cursor: wait;
+  opacity: .72;
+  transform: none;
+}
+
+.sz-contact-form__spinner {
+  animation: sz-contact-spin .8s linear infinite;
+}
+
+.sz-contact-form__feedback:empty { display: none; }
+
+.sz-contact-form__status {
+  margin: -4px 0 0;
+  padding: 12px 15px;
+  border: 1px solid #eadde5;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.sz-contact-form__status--success {
+  background: #f8f1f6;
+  color: #102325;
+}
+
+.sz-contact-form__status--error {
+  border-color: #efc7ca;
+  background: #fff3f4;
+  color: #a23a43;
+}
+
+@keyframes sz-contact-spin {
+  to { transform: rotate(360deg); }
+}
+
 @media (max-width: 800px) {
   .sz-contact-layout { grid-template-columns: 1fr; }
   .sz-contact-options { grid-template-columns: 1fr 1fr; }

@@ -1,5 +1,5 @@
-import type { FormEvent } from 'react';
-import { ArrowLeft, Mail, MessageCircle, Send } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import { ArrowLeft, LoaderCircle, Mail, MessageCircle, Send } from 'lucide-react';
 import { LandingFooter } from '../sanziq/footer/LandingFooter';
 import './ContactPage.css';
 
@@ -11,16 +11,42 @@ interface ContactPageProps {
 }
 
 export function ContactPage({ onOpenLogin }: ContactPageProps) {
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const name = String(form.get('name') ?? '').trim();
-    const email = String(form.get('email') ?? '').trim();
-    const subject = String(form.get('subject') ?? '').trim();
-    const message = String(form.get('message') ?? '').trim();
-    const body = [`Name: ${name}`, `Email: ${email}`, '', message].join('\n');
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [feedback, setFeedback] = useState('');
 
-    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submitStatus === 'submitting') return;
+
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
+    const details = {
+      name: String(form.get('name') ?? '').trim(),
+      email: String(form.get('email') ?? '').trim(),
+      subject: String(form.get('subject') ?? '').trim(),
+      message: String(form.get('message') ?? '').trim(),
+    };
+
+    setSubmitStatus('submitting');
+    setFeedback('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(details),
+      });
+      const result = await response.json().catch(() => null) as { error?: string } | null;
+
+      if (!response.ok) throw new Error(result?.error ?? 'We could not send your message. Please try again.');
+
+      formElement.reset();
+      setSubmitStatus('success');
+      setFeedback('Thank you - your message has been sent. Please check your inbox for confirmation.');
+    } catch (error) {
+      setSubmitStatus('error');
+      setFeedback(error instanceof Error ? error.message : 'We could not send your message. Please try again.');
+    }
   };
 
   return (
@@ -70,34 +96,40 @@ export function ContactPage({ onOpenLogin }: ContactPageProps) {
           <form className="sz-contact-form" onSubmit={handleSubmit}>
             <div className="sz-contact-form__heading">
               <p>Send a message</p>
-              <span>Your email app will open with the details ready to send.</span>
+              <span>Share the details below and our support team will reply by email.</span>
             </div>
 
             <div className="sz-contact-form__row">
               <label>
                 <span>Name</span>
-                <input name="name" type="text" autoComplete="name" placeholder="Your name" required />
+                <input name="name" type="text" autoComplete="name" placeholder="Your name" minLength={2} maxLength={80} required />
               </label>
               <label>
                 <span>Email</span>
-                <input name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+                <input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required />
               </label>
             </div>
 
             <label>
               <span>Subject</span>
-              <input name="subject" type="text" placeholder="What can we help with?" required />
+              <input name="subject" type="text" placeholder="What can we help with?" minLength={3} maxLength={120} required />
             </label>
 
             <label>
               <span>Message</span>
-              <textarea name="message" rows={6} placeholder="Share a few details about your request…" required />
+              <textarea name="message" rows={6} placeholder="Share a few details about your request…" minLength={10} maxLength={4000} required />
             </label>
 
-            <button type="submit">
-              Send message
-              <Send size={17} aria-hidden="true" />
+            <button type="submit" disabled={submitStatus === 'submitting'} aria-busy={submitStatus === 'submitting'}>
+              {submitStatus === 'submitting' ? 'Sending…' : 'Send message'}
+              {submitStatus === 'submitting'
+                ? <LoaderCircle className="sz-contact-form__spinner" size={17} aria-hidden="true" />
+                : <Send size={17} aria-hidden="true" />}
             </button>
+
+            <div className="sz-contact-form__feedback" aria-live="polite" aria-atomic="true">
+              {feedback && <p className={`sz-contact-form__status sz-contact-form__status--${submitStatus}`}>{feedback}</p>}
+            </div>
           </form>
         </div>
       </main>
