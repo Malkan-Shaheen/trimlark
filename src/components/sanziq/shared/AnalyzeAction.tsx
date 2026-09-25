@@ -6,7 +6,6 @@ import type { AnalysisActionOptions } from '../types';
 
 interface Props extends AnalysisActionOptions {
   children?: ReactNode;
-  secondary?: boolean;
   className?: string;
 }
 
@@ -15,7 +14,6 @@ export function AnalyzeAction({
   inputId = 'creator-username-input',
   onStartAnalysis,
   children = 'Analyze My Profile',
-  secondary = false,
   className = '',
 }: Props) {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -45,12 +43,12 @@ export function AnalyzeAction({
 
   return (
     <a
-      className={`szl-button${secondary ? ' szl-button--secondary' : ''} ${className}`.trim()}
+      className={`szl-button ${className}`.trim()}
       href={`#${analyzerId}`}
       onClick={handleClick}
     >
       <span>{children}</span>
-      {!secondary && <ArrowRight size={17} aria-hidden="true" />}
+      <ArrowRight size={17} aria-hidden="true" />
     </a>
   );
 }

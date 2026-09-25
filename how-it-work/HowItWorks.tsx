@@ -8,9 +8,6 @@ export type StepNumber = 1 | 2 | 3 | 4;
 export interface HowItWorksProps {
   id?: string;
   className?: string;
-  creatorImage?: string;
-  stepOneImage?: string;
-  stepTwoImage?: string;
   onStepAction?: (step: StepNumber) => void;
 }
 

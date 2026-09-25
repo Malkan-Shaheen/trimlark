@@ -1,9 +1,6 @@
-import React, { useEffect, useState } from 'react';
-// import { Navbar } from './components/Navbar';
-// Previous fragmented visual hero retained here for future use.
-// import { VisualHero } from './hero/VisualHero';
+import { useEffect, useState } from 'react';
 import { BlueprintHero } from './hero/BlueprintHero';
-import { LandingSections } from './components/sanziq';
+import { LandingSections } from './components/sanziq/LandingSections';
 import { LoginModal } from './components/LoginModal';
 import { WhatsAppCta } from './components/WhatsAppCta';
 import { LegalPage, type LegalPageKind } from './components/legal/LegalPage';
@@ -52,39 +49,15 @@ export default function App() {
     window.setTimeout(resolve, 1200);
   });
 
-  const handleFocusAnalyzer = () => {
-    const input = document.getElementById('creator-username-input');
-    const heroSection = document.getElementById('hero-section');
-    if (heroSection) {
-      heroSection.scrollIntoView({ behavior: 'smooth' });
-    }
-    if (input) {
-      setTimeout(() => {
-        input.focus();
-      }, 400);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-white text-[#192428] antialiased selection:bg-[#2a414e] selection:text-white">
-      {/* Existing header / navigation — temporarily hidden while the visual hero is developed.
-      <Navbar
-        onOpenLogin={() => setIsLoginOpen(true)}
-        onFocusAnalyzer={handleFocusAnalyzer}
-      /> */}
-
       <main>
-        {/* Existing functional hero — retained for the upcoming content pass.
-        <Hero onAnalyze={handleAnalyze} /> */}
-        {/* Previous hero section retained but intentionally disabled.
-        <VisualHero onOpenLogin={() => setIsLoginOpen(true)} /> */}
         <BlueprintHero onOpenLogin={openLogin} onAnalyze={handleAnalyze} />
         <LandingSections onOpenLogin={openLogin} />
       </main>
 
       <WhatsAppCta />
 
-      {/* Creator Portal Login Modal */}
       <LoginModal
         isOpen={isLoginOpen}
         onClose={() => setIsLoginOpen(false)}

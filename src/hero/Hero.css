@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap');
 
 /* Scoped to this hero. The existing site header is not changed. */
 .szh-hero {
@@ -47,42 +46,6 @@
   gap: clamp(40px, 4.6vw, 72px);
 }
 .szh-content { position: relative; z-index: 2; min-width: 0; }
-.szh-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 28px;
-  padding: 8px 13px;
-  border: 1px solid #ead8b3;
-  border-radius: 999px;
-  background: #faf2e3;
-  color: var(--szh-gold-ink);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .09em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-.szh-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(52px, 5.35vw, 84px);
-  font-weight: 800;
-  letter-spacing: -.055em;
-  line-height: 1.09;
-}
-.szh-title > span { display: block; }
-.szh-title > span:first-child {
-  font-size: clamp(38px, 3.9vw, 58px);
-  line-height: 1.12;
-  white-space: nowrap;
-}
-.szh-title .szh-title-accent {
-  margin-top: 5px;
-  color: #2a414e;
-  font-weight: 600;
-  font-style: italic;
-  letter-spacing: -.06em;
-}
 .szh-description {
   max-width: 550px;
   margin-top: 27px;
@@ -295,63 +258,6 @@
 @keyframes szh-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes szh-modal-in { from { opacity: 0; transform: translateY(20px) scale(.93); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-/* Only the right-side illustration is an image; the headline and form are real UI. */
-.szh-visual {
-  position: relative;
-  width: calc(100% + 32px);
-  max-width: 620px;
-  justify-self: center;
-}
-.szh-artwork { height: auto; aspect-ratio: 776 / 800; object-fit: contain; }
-.szh-social-banner {
-  width: 100%;
-  margin-top: clamp(48px, 6vw, 82px);
-  overflow: hidden;
-  border-top: 1px solid #e5dfd5;
-  border-bottom: 1px solid #e5dfd5;
-  background: rgba(255, 253, 249, .55);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-.szh-social-track {
-  display: flex;
-  width: max-content;
-  animation: szh-social-marquee 20s linear infinite;
-  will-change: transform;
-}
-.szh-social-group {
-  display: flex;
-  flex: 0 0 max(100vw, 920px);
-  align-items: center;
-  justify-content: space-evenly;
-  gap: 16px;
-}
-.szh-social-item {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-width: 0;
-  min-height: 72px;
-  padding: 14px 8px;
-  color: #263238;
-  font-size: 13px;
-  font-weight: 650;
-  letter-spacing: -.01em;
-}
-.szh-social-icon { display: inline-flex; align-items: center; justify-content: center; width: 29px; height: 29px; }
-.szh-social-icon svg, .szh-social-icon img { display: block; width: 28px; height: 28px; object-fit: contain; }
-.szh-social-icon svg { fill: none; stroke: currentColor; stroke-width: 2; }
-.szh-social-item--tiktok .szh-social-icon svg,
-.szh-social-item--facebook .szh-social-icon svg,
-.szh-social-item--x .szh-social-icon svg { fill: currentColor; stroke: none; }
-.szh-social-item .szh-social-icon { color: #263238; filter: grayscale(1) contrast(1.6); }
-.szh-social-item .szh-social-icon img { filter: grayscale(1) contrast(3); opacity: .9; }
-.szh-social-name { opacity: .86; }
-/* Two identical full-width groups make the -50% reset invisible. */
-@keyframes szh-social-marquee { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .szh-social-track { animation-play-state: paused; }
-}
 .szh-sr-only {
   position: absolute;
   width: 1px;
@@ -365,24 +271,18 @@
 
 @media (max-width: 1199px) and (min-width: 1100px) {
   .szh-layout { gap: 32px; }
-  .szh-title { font-size: 58px; }
   .szh-submit { padding-inline: 17px; gap: 8px; }
 }
 @media (max-width: 1099px) {
   .szh-hero { --szh-top-space: 120px; padding-bottom: 0; }
   .szh-layout { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .szh-content { width: 100%; max-width: 680px; margin-inline: auto; }
-  .szh-title { font-size: clamp(48px, 8.2vw, 78px); }
   .szh-description { max-width: 570px; }
-  .szh-visual { width: 100%; max-width: 600px; }
 }
 @media (max-width: 599px) {
   .szh-hero { --szh-top-space: 104px; padding-bottom: 0; }
   .szh-inner { padding-inline: 24px; }
   .szh-layout { gap: 44px; }
-  .szh-eyebrow { margin-bottom: 22px; font-size: 10px; padding: 8px 11px; }
-  .szh-title { font-size: clamp(38px, 8.7vw, 51px); letter-spacing: -.055em; }
-  .szh-title > span:first-child { font-size: clamp(36px, 8vw, 48px); white-space: normal; }
   .szh-description { margin-top: 22px; font-size: 15px; line-height: 1.75; }
   .szh-analyzer, .szh-contact-panel, .szh-confirmation { margin-top: 30px; }
   .szh-input-row { flex-direction: column; gap: 10px; }
@@ -400,12 +300,6 @@
   .szh-contact-note { white-space: normal; }
   .szh-country-picker { flex-basis: 64px; }
   .szh-country-trigger { padding-inline: 8px; font-size: 12px; }
-  .szh-visual { width: 100%; max-width: 440px; }
-  .szh-social-banner { margin-top: 42px; }
-  .szh-social-group { flex-basis: max(100vw, 760px); gap: 18px; }
-  .szh-social-item { min-width: 130px; min-height: 64px; gap: 8px; padding: 13px 6px; font-size: 12px; }
-  .szh-social-icon { width: 25px; height: 25px; }
-  .szh-social-icon svg, .szh-social-icon img { width: 24px; height: 24px; }
   .szh-hero--form-mode .szh-layout { min-height: 0; }
   .szh-hero--form-mode .szh-analyzer,
   .szh-hero--form-mode .szh-contact-panel { margin-top: 28px; }
@@ -555,6 +449,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .szh-hero *, .szh-hero *::before, .szh-hero *::after { animation: none !important; transition: none !important; }
-  .szh-social-track { width: 100%; justify-content: center; overflow: hidden; }
-  .szh-social-group[aria-hidden='true'] { display: none; }
 }

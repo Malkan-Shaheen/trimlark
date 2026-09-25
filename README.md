@@ -1,15 +1,18 @@
 # SANZIQ
 
-SANZIQ is a React single-page experience that helps creators explore digital-product opportunities for their audience.
+SANZIQ is a React and TypeScript website for creator-focused digital product discovery.
 
-## Stack
+## Public pages
 
-- React 19 and TypeScript
-- Vite
-- Tailwind CSS
-- Lucide icons and Motion
+- `/` — landing page and profile-analysis form
+- `/contact` — support form
+- `/privacy` — privacy policy
+- `/terms` — terms
+- `/refund-policy` — refund policy
 
-## Run locally
+The private workspace is available at `/admin` and is excluded from the sitemap.
+
+## Development
 
 Requires Node.js 20 or later.
 
@@ -18,8 +21,6 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally `http://localhost:3000`).
-
 ## Validation
 
 ```bash
@@ -27,4 +28,4 @@ npm run lint
 npm run build
 ```
 
-The profile audit shown in the UI is currently powered by local mock data in `src/data/mockAnalysis.ts`; no API key is required to run it.
+Production email delivery uses Resend. Copy `.env.example` to `.env` and configure the listed server-side values.

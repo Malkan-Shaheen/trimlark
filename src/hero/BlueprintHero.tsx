@@ -183,22 +183,9 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
         <div className="szb-copy">
           <div>
             <h1 id="szb-title">Turn your audience into<br /><em>digital</em> product</h1>
-            <Hero onAnalyze={onAnalyze} initialFormMode embedded />
+            <Hero onAnalyze={onAnalyze} />
           </div>
           <div className="szb-video-composition">
-            {/* Background video temporarily disabled in favor of the shutter animation.
-            <video
-              className="szb-below-video"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              aria-hidden="true"
-            >
-              <source src="/images/hero-bgz.webm" type="video/webm" />
-            </video>
-            */}
             <div className="szb-below-video szb-shutter-container" aria-hidden="true">
               <svg viewBox="0 0 200 200" focusable="false">
                 {[0, 60, 120, 180, 240, 300].map((rotation) => (
