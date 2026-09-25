@@ -10,14 +10,70 @@ const escapeHtml = (value: string) => value.replace(/[&<>'"]/g, (character) => (
 
 const displayPlatform = (platform: string) => platform.charAt(0).toUpperCase() + platform.slice(1);
 
-// Kept inside this function because Vercel does not package our local /emails
-// TypeScript modules into standalone API functions for this Vite deployment.
-const adminEmailTemplate = ({ username, platform, email, phone }: { username: string; platform: string; email: string; phone: string }) => {
-  const profileUrl = platform === 'instagram' ? `https://instagram.com/${encodeURIComponent(username)}` : null;
-  return `<!doctype html><html lang="en"><body style="margin:0;padding:0;background:#f5f0e8;color:#1c2a33;font-family:Arial,Helvetica,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:36px 16px;background:#f5f0e8;"><tr><td align="center"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background:#fffdf9;border:1px solid #e6dccb;border-radius:20px;overflow:hidden;"><tr><td style="padding:28px 38px;background:#1d2b2a;color:#fffdf7;"><p style="margin:0;color:#e8bd61;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">New creator request</p><h1 style="margin:13px 0 0;font-family:Georgia,serif;font-size:36px;">SANZIQ<span style="color:#e8bd61;">.</span></h1></td></tr><tr><td style="padding:35px 38px 18px;"><p style="margin:0 0 8px;color:#9b701f;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;">Profile analysis underway</p><h2 style="margin:0;color:#1c2a33;font-family:Georgia,serif;font-size:31px;line-height:1.15;">A creator is ready<br />for their next offer.</h2><p style="margin:19px 0 0;color:#5a696d;font-size:15px;line-height:1.7;">Their contact details and profile information are below. Reply directly to begin the conversation.</p></td></tr><tr><td style="padding:14px 38px 31px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #e8dece;border-radius:12px;background:#fcfaf6;"><tr><td colspan="2" style="padding:14px 18px;border-bottom:1px solid #e8dece;color:#967020;font-size:10px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase;">Creator details</td></tr><tr><td style="padding:15px 18px 7px;color:#7c8582;font-size:11px;font-weight:bold;text-transform:uppercase;">Profile</td><td style="padding:15px 18px 7px;color:#1c2a33;font-size:15px;font-weight:bold;text-align:right;">@${escapeHtml(username)}</td></tr><tr><td style="padding:7px 18px;color:#7c8582;font-size:11px;font-weight:bold;text-transform:uppercase;">Platform</td><td style="padding:7px 18px;color:#1c2a33;font-size:14px;text-align:right;">${escapeHtml(displayPlatform(platform))}</td></tr><tr><td style="padding:7px 18px;color:#7c8582;font-size:11px;font-weight:bold;text-transform:uppercase;">Email</td><td style="padding:7px 18px;color:#1c2a33;font-size:14px;text-align:right;"><a href="mailto:${escapeHtml(email)}" style="color:#9b701f;text-decoration:none;">${escapeHtml(email)}</a></td></tr><tr><td style="padding:7px 18px 16px;color:#7c8582;font-size:11px;font-weight:bold;text-transform:uppercase;">Phone</td><td style="padding:7px 18px 16px;color:#1c2a33;font-size:14px;text-align:right;"><a href="tel:${escapeHtml(phone)}" style="color:#9b701f;text-decoration:none;">${escapeHtml(phone)}</a></td></tr></table></td></tr><tr><td style="padding:0 38px 35px;">${profileUrl ? `<a href="${profileUrl}" style="display:inline-block;padding:13px 20px;border-radius:999px;background:#ad771d;color:#fffdf8;font-size:13px;font-weight:bold;text-decoration:none;">View Instagram profile &rarr;</a>` : '<span style="color:#73807b;font-size:12px;">Profile link is available from the creator handle above.</span>'}</td></tr><tr><td style="padding:19px 38px;background:#f6f0e5;border-top:1px solid #e8dece;color:#7b827d;font-size:11px;">Built for creators, by people who get it.</td></tr></table></td></tr></table></body></html>`;
+// These templates stay inside the API entry so Vercel packages them with this
+// standalone Vite serverless function. The local Express server uses /emails.
+
+const profileUrlFor = (platform: string, username: string) => {
+  const handle = encodeURIComponent(username);
+  const urls: Record<string, string> = {
+    instagram: `https://instagram.com/${handle}`,
+    tiktok: `https://www.tiktok.com/@${handle}`,
+    youtube: `https://www.youtube.com/@${handle}`,
+    snapchat: `https://www.snapchat.com/add/${handle}`,
+  };
+  return urls[platform] ?? null;
 };
 
-const creatorEmailTemplate = ({ username, platform }: { username: string; platform: string }) => `<!doctype html><html lang="en"><body style="margin:0;padding:0;background:#f5f0e8;color:#1c2a33;font-family:Arial,Helvetica,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:36px 16px;background:#f5f0e8;"><tr><td align="center"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;overflow:hidden;border:1px solid #e6dccb;border-radius:20px;background:#fffdf9;"><tr><td style="padding:26px 38px;background:#1d2b2a;color:#fffdf7;"><p style="margin:0;font-family:Georgia,serif;font-size:30px;font-weight:bold;">SANZIQ<span style="color:#e8bd61;">.</span></p></td></tr><tr><td align="center" style="padding:42px 38px 36px;"><div style="display:inline-block;width:68px;height:68px;border:5px solid #fff7e4;border-radius:50%;background:#c58b1d;color:#fffdf7;font-size:40px;font-weight:bold;line-height:68px;">&#10003;</div><p style="margin:26px 0 9px;color:#9b701f;font-size:10px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;">Request received</p><h1 style="margin:0;color:#1c2a33;font-family:Georgia,serif;font-size:36px;line-height:1.1;">We&rsquo;re on it, @${escapeHtml(username)}.</h1><p style="max-width:470px;margin:21px auto 0;color:#52636a;font-size:15px;line-height:1.75;">Thank you for sharing your ${escapeHtml(displayPlatform(platform))} profile. Our team is now reviewing your content, expertise, audience, and market.</p><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:28px;border:1px solid #e8ddcd;border-radius:12px;background:#faf6ee;"><tr><td style="padding:18px 21px;text-align:left;"><p style="margin:0;color:#9b701f;font-size:10px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase;">What happens next</p><p style="margin:9px 0 0;color:#42545a;font-size:13px;line-height:1.65;">We&rsquo;ll develop tailored product concepts and contact you directly when they&rsquo;re ready to share.</p></td></tr></table></td></tr><tr><td style="padding:18px 38px;background:#f6f0e5;border-top:1px solid #e8dece;color:#78817c;font-size:11px;text-align:center;">Your expertise. Your audience. Your next offer.</td></tr></table></td></tr></table></body></html>`;
+const brandedAdminEmailTemplate = ({ username, platform, email, phone }: { username: string; platform: string; email: string; phone: string }) => {
+  const profileUrl = profileUrlFor(platform, username);
+  const safeUsername = escapeHtml(username);
+  const safePlatform = escapeHtml(displayPlatform(platform));
+  const safeEmail = escapeHtml(email);
+  const safePhone = escapeHtml(phone);
+
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="color-scheme" content="light" />
+<style>@media screen and (max-width:640px){.email-shell{padding:16px 10px!important}.email-card{border-radius:18px!important}.email-pad{padding-left:22px!important;padding-right:22px!important}.email-title{font-size:30px!important;letter-spacing:-.6px!important}.detail-value{font-size:13px!important}}</style></head>
+<body style="margin:0;padding:0;background:#f8f1f6;color:#102325;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">A new SANZIQ creator profile request is ready for review.</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#f8f1f6"><tr><td class="email-shell" align="center" style="padding:36px 16px;">
+<table class="email-card" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" style="max-width:620px;overflow:hidden;border:1px solid #eadde5;border-radius:24px;background:#ffffff;box-shadow:0 20px 55px rgba(16,35,37,.12);">
+<tr><td class="email-pad" bgcolor="#102325" style="padding:31px 38px 35px;background:#102325;color:#ffffff;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td width="45%" style="color:#ffffff;font-size:26px;font-weight:700;letter-spacing:-.8px;line-height:1;white-space:nowrap;">SANZIQ</td><td width="55%" align="right"><span style="display:inline-block;padding:7px 11px;border:1px solid #f3deeb;border-radius:999px;background:#f3deeb;color:#102325;font-size:9px;font-weight:700;letter-spacing:1.1px;line-height:1;text-transform:uppercase;white-space:nowrap;">New request</span></td></tr></table>
+<h1 class="email-title" style="max-width:500px;margin:35px 0 0;color:#ffffff;font-size:38px;font-weight:600;letter-spacing:-.96px;line-height:1.16;">A creator is ready<br />for <span style="color:#f3deeb;">profile analysis.</span></h1></td></tr>
+<tr><td class="email-pad" style="padding:34px 38px 18px;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;"><p style="margin:0;color:#102325;font-size:11px;font-weight:700;letter-spacing:1.4px;line-height:1.3;text-transform:uppercase;">Creator intelligence</p><p style="margin:13px 0 0;color:#52616a;font-size:15px;font-weight:400;line-height:1.7;">A creator completed the landing-page form. Their profile and contact details are ready for your team below.</p></td></tr>
+<tr><td class="email-pad" style="padding:14px 38px 30px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#fcf8fb" style="overflow:hidden;border:1px solid #eadde5;border-radius:16px;background:#fcf8fb;">
+<tr><td colspan="2" style="padding:14px 18px;border-bottom:1px solid #eadde5;background:#f3deeb;color:#102325;font-size:10px;font-weight:700;letter-spacing:1.2px;line-height:1.3;text-transform:uppercase;">Request details</td></tr>
+<tr><td style="padding:16px 18px 8px;color:#6b7b82;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;">Profile</td><td class="detail-value" align="right" style="padding:16px 18px 8px;color:#102325;font-size:15px;font-weight:600;">@${safeUsername}</td></tr>
+<tr><td style="padding:8px 18px;color:#6b7b82;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;">Platform</td><td class="detail-value" align="right" style="padding:8px 18px;color:#102325;font-size:14px;font-weight:500;">${safePlatform}</td></tr>
+<tr><td style="padding:8px 18px;color:#6b7b82;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;">Email</td><td class="detail-value" align="right" style="padding:8px 18px;font-size:14px;font-weight:500;"><a href="mailto:${safeEmail}" style="color:#102325;text-decoration:none;">${safeEmail}</a></td></tr>
+<tr><td style="padding:8px 18px 17px;color:#6b7b82;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;">Phone</td><td class="detail-value" align="right" style="padding:8px 18px 17px;font-size:14px;font-weight:500;"><a href="tel:${safePhone}" style="color:#102325;text-decoration:none;">${safePhone}</a></td></tr></table></td></tr>
+<tr><td class="email-pad" style="padding:0 38px 38px;">${profileUrl ? `<a href="${profileUrl}" style="display:inline-block;padding:13px 20px;border:1px solid #102325;border-radius:999px;background:#102325;color:#ffffff;font-size:12px;font-weight:600;line-height:1.3;text-decoration:none;">View ${safePlatform} profile &nbsp;&rarr;</a>` : '<span style="color:#6b7b82;font-size:12px;line-height:1.5;">Use the creator handle above to view their profile.</span>'}</td></tr>
+<tr><td class="email-pad" bgcolor="#fcf8fb" style="padding:19px 38px;border-top:1px solid #eadde5;background:#fcf8fb;color:#697a7d;font-size:11px;font-weight:400;line-height:1.5;">SANZIQ &nbsp;&middot;&nbsp; Turn your audience into digital products.</td></tr>
+</table></td></tr></table></body></html>`;
+};
+
+const brandedCreatorEmailTemplate = ({ username, platform }: { username: string; platform: string }) => {
+  const safeUsername = escapeHtml(username);
+  const safePlatform = escapeHtml(displayPlatform(platform));
+
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="color-scheme" content="light" />
+<style>@media screen and (max-width:640px){.email-shell{padding:16px 10px!important}.email-card{border-radius:18px!important}.email-pad{padding-left:22px!important;padding-right:22px!important}.email-title{font-size:30px!important;letter-spacing:-.6px!important}}</style></head>
+<body style="margin:0;padding:0;background:#f8f1f6;color:#102325;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">We received your SANZIQ profile request and our team is reviewing it.</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#f8f1f6"><tr><td class="email-shell" align="center" style="padding:36px 16px;">
+<table class="email-card" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" style="max-width:620px;overflow:hidden;border:1px solid #eadde5;border-radius:24px;background:#ffffff;box-shadow:0 20px 55px rgba(16,35,37,.12);">
+<tr><td class="email-pad" bgcolor="#102325" style="padding:30px 38px;background:#102325;color:#ffffff;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td width="45%" style="color:#ffffff;font-size:26px;font-weight:700;letter-spacing:-.8px;line-height:1;white-space:nowrap;">SANZIQ</td><td width="55%" align="right" style="color:#f3deeb;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;">Creator intelligence</td></tr></table></td></tr>
+<tr><td class="email-pad" align="center" style="padding:42px 38px 24px;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
+<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td align="center" valign="middle" bgcolor="#102325" style="width:72px;height:72px;border:8px solid #f3deeb;border-radius:24px;background:#102325;color:#ffffff;font-size:36px;font-weight:600;line-height:72px;">&#10003;</td></tr></table>
+<p style="margin:26px 0 10px;color:#102325;font-size:10px;font-weight:700;letter-spacing:1.4px;line-height:1.3;text-transform:uppercase;">Request received</p>
+<h1 class="email-title" style="max-width:520px;margin:0;color:#102325;font-size:38px;font-weight:600;letter-spacing:-.96px;line-height:1.16;">Thank you! We&rsquo;re<br />reviewing your profile.</h1>
+<p style="max-width:490px;margin:21px auto 0;color:#52616a;font-size:15px;font-weight:400;line-height:1.75;">Thanks, @${safeUsername}. Our team will study your ${safePlatform} content, expertise, audience, and market to develop digital product ideas tailored specifically to you.</p></td></tr>
+<tr><td class="email-pad" style="padding:8px 38px 35px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#fcf8fb" style="border:1px solid #eadde5;border-radius:16px;background:#fcf8fb;"><tr><td style="padding:19px 21px;text-align:left;"><p style="margin:0;color:#102325;font-size:10px;font-weight:700;letter-spacing:1.2px;line-height:1.3;text-transform:uppercase;">What happens next</p><p style="margin:9px 0 0;color:#42545a;font-size:13px;font-weight:400;line-height:1.7;">We&rsquo;ll contact you directly and present your customized concepts once they&rsquo;re ready. No action is needed from you right now.</p></td></tr></table></td></tr>
+<tr><td class="email-pad" align="center" bgcolor="#102325" style="padding:20px 38px;background:#102325;color:#d7e0df;font-size:11px;font-weight:400;line-height:1.5;">Your expertise. Your audience. <span style="color:#f3deeb;">Your next offer.</span></td></tr>
+</table></td></tr></table></body></html>`;
+};
 
 console.info('[creator-lead] Vercel function module loaded');
 
@@ -72,7 +128,7 @@ export default async function handler(request: Request, response: Response) {
         to: [adminEmail],
         replyTo: email,
         subject: `New SANZIQ profile request — @${username}`,
-        html: adminEmailTemplate({ username, platform, email, phone }),
+        html: brandedAdminEmailTemplate({ username, platform, email, phone }),
         text: [
           'A creator requested a SANZIQ profile analysis.',
           '',
@@ -87,7 +143,7 @@ export default async function handler(request: Request, response: Response) {
         to: [email],
         replyTo: adminEmail,
         subject: 'We received your SANZIQ profile request',
-        html: creatorEmailTemplate({ username, platform }),
+        html: brandedCreatorEmailTemplate({ username, platform }),
         text: `Thanks, @${username}. We received your ${platform} profile analysis request and will contact you directly when your tailored product concepts are ready.`,
       },
     ]);
