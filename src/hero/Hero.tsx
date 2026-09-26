@@ -35,6 +35,31 @@ const COUNTRY_CODES = [
   { code: '+61', short: 'AU', label: 'Australia' },
 ] as const;
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function getPhoneFormatError(phone: string, countryCode: string) {
+  const trimmedPhone = phone.trim();
+  if (!trimmedPhone) return '';
+  if (!/^[\d\s()-]+$/.test(trimmedPhone)) {
+    return 'Phone number can only contain digits, spaces, parentheses, or hyphens.';
+  }
+
+  const localDigits = trimmedPhone.replace(/\D/g, '');
+  const totalDigits = countryCode.replace(/\D/g, '').length + localDigits.length;
+  if (localDigits.length < 6) return 'Phone number is too short.';
+  if (localDigits.length > 14 || totalDigits > 15) return 'Phone number is too long.';
+  return '';
+}
+
+function getEmailFormatError(email: string) {
+  const trimmedEmail = email.trim();
+  if (!trimmedEmail) return '';
+  if (trimmedEmail.length > 254 || !EMAIL_PATTERN.test(trimmedEmail)) {
+    return 'Enter a valid email address, such as name@example.com.';
+  }
+  return '';
+}
+
 function PlatformIcon({ platform }: { platform: Platform }) {
   switch (platform) {
     case 'instagram':
@@ -67,6 +92,8 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
   const [isMobileViewport, setIsMobileViewport] = useState(() => window.matchMedia('(max-width: 599px)').matches);
   const [countryMenuPosition, setCountryMenuPosition] = useState<{ top: number; left: number; width: number; maxHeight: number } | null>(null);
   const [email, setEmail] = useState('');
+  const [hasEditedPhone, setHasEditedPhone] = useState(false);
+  const [hasEditedEmail, setHasEditedEmail] = useState(false);
   const [contactError, setContactError] = useState('');
   const [isSendingResults, setIsSendingResults] = useState(false);
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
@@ -77,6 +104,14 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
   const countryTriggerRef = useRef<HTMLButtonElement>(null);
   const countryMenuRef = useRef<HTMLDivElement>(null);
   const busy = isSubmitting;
+  const phoneFormatError = hasEditedPhone ? getPhoneFormatError(phone, countryCode) : '';
+  const emailFormatError = hasEditedEmail ? getEmailFormatError(email) : '';
+  const hasValidContactDetails = Boolean(
+    phone.trim()
+    && email.trim()
+    && !getPhoneFormatError(phone, countryCode)
+    && !getEmailFormatError(email),
+  );
 
   const showError = (message: string) => {
     setInputError(message);
@@ -129,13 +164,14 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
   const handleContactSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const phoneDigits = phone.replace(/\D/g, '');
-    const fullPhoneLength = countryCode.replace(/\D/g, '').length + phoneDigits.length;
+    setHasEditedPhone(true);
+    setHasEditedEmail(true);
     if (!phone.trim() || !email.trim()) {
       setContactError('Enter both your phone number and email address.');
       return;
     }
-    if (!/^[\d\s()-]+$/.test(phone) || phoneDigits.length < 6 || phoneDigits.length > 14 || fullPhoneLength > 15) {
-      setContactError('Enter a valid phone number with 6–15 digits, including the country code.');
+    if (getPhoneFormatError(phone, countryCode) || getEmailFormatError(email)) {
+      setContactError('Correct the highlighted contact details before sending.');
       return;
     }
     setContactError('');
@@ -181,6 +217,9 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
     setUsername('');
     setPhone('');
     setEmail('');
+    setHasEditedPhone(false);
+    setHasEditedEmail(false);
+    setContactError('');
   };
 
   useEffect(() => {
@@ -245,7 +284,6 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
   }, [isCountryPickerOpen, isMobileViewport]);
 
   const selectedCountry = COUNTRY_CODES.find((country) => country.code === countryCode) ?? COUNTRY_CODES[0];
-  const hasContactDetails = Boolean(phone.trim() && email.trim());
   const countryMenu = (
     <div
       ref={countryMenuRef}
@@ -353,7 +391,7 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
               <div id="hero-analyzer-box" className="szh-contact-panel">
                 <form onSubmit={handleContactSubmit} className="szh-contact-form" noValidate>
                   <div className="szh-contact-row">
-                    <label className="szh-field">
+                    <label className={`szh-field${phoneFormatError ? ' szh-field--invalid' : ''}`}>
                       <span>Phone number</span>
                       <div className="szh-phone-input">
                         <div className="szh-country-picker" ref={countryPickerRef}>
@@ -380,36 +418,50 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
                           value={phone}
                           onChange={(event) => {
                             setPhone(event.target.value);
+                            setHasEditedPhone(true);
                             if (contactError) setContactError('');
                           }}
                           placeholder="300 123 4567"
                           autoComplete="tel-national"
                           inputMode="tel"
+                          maxLength={24}
                           required
+                          aria-invalid={Boolean(phoneFormatError)}
+                          aria-describedby={phoneFormatError ? 'szh-phone-format-error' : undefined}
                         />
                       </div>
                       <small>Choose your country code, then enter your number.</small>
                     </label>
-                    <label className="szh-field">
+                    <label className={`szh-field${emailFormatError ? ' szh-field--invalid' : ''}`}>
                       <span>Email</span>
                       <input
                         type="email"
-                        value={email}
-                        onChange={(event) => {
-                          setEmail(event.target.value);
-                          if (contactError) setContactError('');
-                        }}
-                        placeholder="you@example.com"
-                        autoComplete="email"
-                        required
-                      />
+                          value={email}
+                          onChange={(event) => {
+                            setEmail(event.target.value);
+                            setHasEditedEmail(true);
+                            if (contactError) setContactError('');
+                          }}
+                          placeholder="you@example.com"
+                          autoComplete="email"
+                          maxLength={254}
+                          required
+                          aria-invalid={Boolean(emailFormatError)}
+                          aria-describedby={emailFormatError ? 'szh-email-format-error' : undefined}
+                        />
                     </label>
-                    <button type="submit" className="szh-submit" disabled={isSendingResults || !hasContactDetails} aria-busy={isSendingResults}>
+                    <button type="submit" className="szh-submit" disabled={isSendingResults || !hasValidContactDetails} aria-busy={isSendingResults}>
                       <span>{isSendingResults ? 'Sending...' : 'Send'}</span>
                       {isSendingResults ? <LoaderCircle size={18} className="szh-spinner" aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
                     </button>
                   </div>
                   <p className="szh-contact-note">Enter your phone and email, and we’ll send your tailored product ideas directly to you.</p>
+                  {(phoneFormatError || emailFormatError) && (
+                    <div className="szh-contact-format-errors" aria-live="polite">
+                      {phoneFormatError && <p id="szh-phone-format-error">{phoneFormatError}</p>}
+                      {emailFormatError && <p id="szh-email-format-error">{emailFormatError}</p>}
+                    </div>
+                  )}
                   {contactError && <p className="szh-error" role="alert">{contactError}</p>}
                 </form>
               </div>

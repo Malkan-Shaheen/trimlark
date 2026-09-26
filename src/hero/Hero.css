@@ -30,7 +30,8 @@
 .szh-hero :where(h1, h2, p, figure, fieldset) { margin: 0; }
 .szh-hero :where(button, input) { font: inherit; }
 .szh-hero button { cursor: pointer; }
-.szh-hero button:disabled { cursor: wait; opacity: .65; }
+.szh-hero button:disabled { cursor: not-allowed; opacity: .65; }
+.szh-hero button[aria-busy='true']:disabled { cursor: wait; }
 .szh-hero img { display: block; width: 100%; }
 .szh-hero svg { flex-shrink: 0; }
 
@@ -205,7 +206,9 @@
 }
 .szh-field input:focus { border-color: var(--szh-gold); box-shadow: 0 0 0 3px #c4911b1c; }
 .szh-field input::placeholder { color: #89979d; }
+.szh-contact-row > .szh-field:first-child { border-radius: 33px 0 0 33px; }
 .szh-contact-row > .szh-field + .szh-field { border-right: 1px solid #cbd8de; border-left: 1px solid #cbd8de; }
+.szh-contact-row > .szh-field--invalid { position: relative; z-index: 1; background: #fff7f8; box-shadow: inset 0 0 0 1px #b84d57; }
 .szh-contact-row > .szh-field > input { min-height: 64px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .szh-phone-input { display: flex; width: 100%; min-width: 0; border: 0; border-radius: 33px 0 0 33px; background: transparent; transition: border-color .18s, box-shadow .18s; }
 .szh-phone-input:focus-within { border-color: var(--szh-gold); box-shadow: 0 0 0 3px #c4911b1c; }
@@ -232,6 +235,8 @@
 @keyframes szh-country-menu-in { from { opacity: 0; transform: translateY(-5px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .szh-contact-form .szh-submit { align-self: stretch; min-width: 110px; min-height: 64px; margin: 0; border-radius: 0 33px 33px 0; }
 .szh-contact-note { margin-top: 11px !important; color: #65777f; font-size: 12px; line-height: 1.45; white-space: nowrap; }
+.szh-contact-format-errors { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; color: #a63636; font-size: 11px; line-height: 1.45; }
+.szh-contact-format-errors p { margin: 0; }
 .szh-confirmation { border-color: #ead8b3; background: #fffaf0; }
 .szh-confirmation p { margin-top: 18px; color: var(--szh-muted); font-size: 15px; line-height: 1.75; }
 
@@ -294,6 +299,7 @@
   .szh-input-wrap input { font-size: 16px; padding-block: 15px; }
   .szh-contact-form .szh-submit { width: 100%; }
   .szh-contact-row { grid-template-columns: 1fr; gap: 10px; padding: 4px; border-radius: 20px; }
+  .szh-contact-row > .szh-field:first-child { border-radius: 16px; }
   .szh-contact-row > .szh-field + .szh-field { border-top: 1px solid #e2dfd7; border-right: 0; border-left: 0; }
   .szh-phone-input, .szh-country-trigger, .szh-contact-row > .szh-field > input, .szh-contact-form .szh-submit { border-radius: 16px; }
   .szh-contact-form .szh-submit { margin-top: 0; }
@@ -410,6 +416,7 @@
   .szh-hero--embedded .szh-contact-row > .szh-field:first-child {
     grid-column: 1 / -1;
     border-bottom: 1px solid #e3e7e9;
+    border-radius: 15px 15px 10px 10px;
   }
 
   .szh-hero--embedded .szh-contact-row > .szh-field:nth-child(2) {
