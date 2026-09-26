@@ -29,9 +29,9 @@ export function contactThankYouEmail({ name, subject }: ContactThankYouEmailProp
       }
     </style>
   </head>
-  <body style="margin:0;padding:0;background:#ffffff;color:#102325;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
+  <body style="margin:0;padding:0;background:rgba(16,35,37,.2);color:#102325;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
     <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">We received your SANZIQ support message.</div>
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#cfd3d3" style="background:rgba(16,35,37,.2);">
       <tr><td class="email-shell" align="center" style="padding:36px 16px;">
         <table class="email-card" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" style="max-width:620px;overflow:hidden;border:1px solid #d7e1df;border-radius:24px;background:#ffffff;box-shadow:0 20px 55px rgba(16,35,37,.12);">
           <tr><td class="email-pad" bgcolor="#102325" style="padding:30px 38px 35px;background:#102325;color:#ffffff;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
