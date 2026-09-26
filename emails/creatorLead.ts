@@ -46,9 +46,9 @@ export function creatorLeadEmail({ username, platform, email, phone }: CreatorLe
       }
     </style>
   </head>
-  <body style="margin:0;padding:0;background:#edf9fa;color:#102325;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
+  <body style="margin:0;padding:0;background:#f7fcfc;color:#102325;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
     <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">A new SANZIQ creator profile request is ready for review.</div>
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#edf9fa" style="background:#edf9fa;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#f7fcfc" style="background:#f7fcfc;">
       <tr><td class="email-shell" align="center" style="padding:36px 16px;">
         <table class="email-card" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" style="max-width:620px;overflow:hidden;border:1px solid #d7e1df;border-radius:24px;background:#ffffff;box-shadow:0 20px 55px rgba(16,35,37,.12);">
           <tr><td class="email-pad" bgcolor="#102325" style="padding:31px 38px 35px;background:#102325;color:#ffffff;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
