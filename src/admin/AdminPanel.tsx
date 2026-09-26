@@ -160,7 +160,7 @@ export function AdminPanel() {
     <main className="sza-shell sza-login-shell">
       <section className="sza-login-card" aria-labelledby="admin-login-title">
         <a className="sza-login-logo" href="/" aria-label="Return to SANZIQ home">
-          <img src="/images/logo.png" alt="SANZIQ" />
+          <img src="/images/logo.png" width="445" height="160" alt="SANZIQ" />
         </a>
         <div className="sza-login-heading">
           <p className="sza-kicker">Private workspace</p>
@@ -183,7 +183,7 @@ export function AdminPanel() {
       <aside className="sza-sidebar">
         <div className="sza-sidebar-head">
           <a className="sza-wordmark" href="/" aria-label="Return to SANZIQ home">
-            <img src="/images/logo.png" alt="SANZIQ" />
+            <img src="/images/logo.png" width="445" height="160" alt="SANZIQ" />
             <span className="sza-wordmark-compact" aria-hidden="true">S</span>
           </a>
           <button

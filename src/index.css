@@ -19,24 +19,8 @@
 
 @font-face {
   font-family: 'Sharp Sans';
-  src: url('../sharp-sans-font-family/SharpSans-BookItalic-BF6465806e76ede.otf') format('opentype');
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sharp Sans';
   src: url('../sharp-sans-font-family/SharpSans-Medium-BF6465806e7d4f6.otf') format('opentype');
   font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sharp Sans';
-  src: url('../sharp-sans-font-family/SharpSans-MediumItalic-BF6465806ea2e86.otf') format('opentype');
-  font-style: italic;
   font-weight: 500;
   font-display: swap;
 }
@@ -51,14 +35,6 @@
 
 @font-face {
   font-family: 'Sharp Sans';
-  src: url('../sharp-sans-font-family/SharpSans-SemiboldItalic-BF6465806e1d3c0.otf') format('opentype');
-  font-style: italic;
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sharp Sans';
   src: url('../sharp-sans-font-family/SharpSans-Bold-BF6465806eb1a52.otf') format('opentype');
   font-style: normal;
   font-weight: 700;
@@ -67,24 +43,8 @@
 
 @font-face {
   font-family: 'Sharp Sans';
-  src: url('../sharp-sans-font-family/SharpSans-BoldItalic-BF6465806ec1280.otf') format('opentype');
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sharp Sans';
   src: url('../sharp-sans-font-family/SharpSans-Extrabold-BF6465806ea09d8.otf') format('opentype');
   font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sharp Sans';
-  src: url('../sharp-sans-font-family/SharpSans-ExtraboldItalic-BF6465806e95e36.otf') format('opentype');
-  font-style: italic;
   font-weight: 800;
   font-display: swap;
 }

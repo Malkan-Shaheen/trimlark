@@ -55,7 +55,7 @@ export function WhoWeHelp() {
             onFocus={startVideo}
             onBlur={stopVideo}
           >
-            <video className="szl-creator-reel-video" muted loop playsInline preload="metadata">
+            <video className="szl-creator-reel-video" muted loop playsInline preload="none">
               <source src={creator.video} type="video/mp4" />
             </video>
             <div className="szl-creator-reel-label">{creator.label}</div>

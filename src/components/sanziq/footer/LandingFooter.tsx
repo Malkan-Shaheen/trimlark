@@ -18,7 +18,7 @@ export function LandingFooter({ onOpenLogin }: LandingFooterProps) {
     <footer className="szl-footer" aria-label="SANZIQ footer">
       <div className="szl-footer-inner">
         <a className="szl-footer-logo" href="/" aria-label="SANZIQ home">
-          <img src="/images/logo.png" alt="SANZIQ" />
+          <img src="/images/logo.png" width="445" height="160" alt="SANZIQ" loading="lazy" decoding="async" />
         </a>
         <nav className="szl-footer-links" aria-label="Footer navigation">
           {FOOTER_LINKS.map((link) => (

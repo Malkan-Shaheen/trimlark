@@ -53,7 +53,7 @@ export function ContactPage({ onOpenLogin }: ContactPageProps) {
     <div className="sz-contact-page">
       <header className="sz-contact-header">
         <a className="sz-contact-logo" href="/" aria-label="SANZIQ home">
-          <img src="/images/logo.png" alt="SANZIQ" />
+          <img src="/images/logo.png" width="445" height="160" alt="SANZIQ" />
         </a>
         <a className="sz-contact-back" href="/">
           <ArrowLeft size={17} aria-hidden="true" />

@@ -1,19 +1,29 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { BlueprintHero } from './hero/BlueprintHero';
 import { LandingSections } from './components/sanziq/LandingSections';
 import { LoginModal } from './components/LoginModal';
 import { WhatsAppCta } from './components/WhatsAppCta';
-import { LegalPage, type LegalPageKind } from './components/legal/LegalPage';
-import { ContactPage } from './components/contact/ContactPage';
-import { NotFoundPage } from './components/not-found/NotFoundPage';
+import type { LegalPageKind } from './components/legal/LegalPage';
 import type { Platform } from './types';
-import { AdminPanel } from './admin/AdminPanel';
+
+const AdminPanel = lazy(() => import('./admin/AdminPanel').then((module) => ({ default: module.AdminPanel })));
+const ContactPage = lazy(() => import('./components/contact/ContactPage').then((module) => ({ default: module.ContactPage })));
+const LegalPage = lazy(() => import('./components/legal/LegalPage').then((module) => ({ default: module.LegalPage })));
+const NotFoundPage = lazy(() => import('./components/not-found/NotFoundPage').then((module) => ({ default: module.NotFoundPage })));
 
 const LEGAL_PATHS: Record<string, LegalPageKind> = {
   '/privacy': 'privacy',
   '/terms': 'terms',
   '/refund-policy': 'refund-policy',
 };
+
+const simulateProfileAnalysis = (_username: string, _platform: Platform) => new Promise<void>((resolve) => {
+  window.setTimeout(resolve, 1200);
+});
+
+function RouteLoadingFallback() {
+  return <main className="grid min-h-screen place-items-center bg-white text-sm text-[#58707f]" aria-live="polite">Loading...</main>;
+}
 
 export default function App() {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
@@ -26,44 +36,44 @@ export default function App() {
     return () => window.removeEventListener('popstate', updatePath);
   }, []);
 
-  if (normalizedPath === '/admin' || normalizedPath.startsWith('/admin/')) return <AdminPanel />;
+  const openLogin = useCallback(() => setIsLoginOpen(true), []);
+  const closeLogin = useCallback(() => setIsLoginOpen(false), []);
 
-  const openLogin = () => setIsLoginOpen(true);
+  if (normalizedPath === '/admin' || normalizedPath.startsWith('/admin/')) {
+    return <Suspense fallback={<RouteLoadingFallback />}><AdminPanel /></Suspense>;
+  }
+
   const legalPage = LEGAL_PATHS[normalizedPath];
   if (legalPage) {
     return (
-      <>
+      <Suspense fallback={<RouteLoadingFallback />}>
         <LegalPage kind={legalPage} onOpenLogin={openLogin} />
-        <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
-      </>
+        <LoginModal isOpen={isLoginOpen} onClose={closeLogin} />
+      </Suspense>
     );
   }
   if (normalizedPath === '/contact') {
     return (
-      <>
+      <Suspense fallback={<RouteLoadingFallback />}>
         <ContactPage onOpenLogin={openLogin} />
-        <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
-      </>
+        <LoginModal isOpen={isLoginOpen} onClose={closeLogin} />
+      </Suspense>
     );
   }
 
-  const handleAnalyze = (_username: string, _platform: Platform) => new Promise<void>((resolve) => {
-    window.setTimeout(resolve, 1200);
-  });
-
   if (normalizedPath !== '/') {
     return (
-      <>
+      <Suspense fallback={<RouteLoadingFallback />}>
         <NotFoundPage onOpenLogin={openLogin} />
-        <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
-      </>
+        <LoginModal isOpen={isLoginOpen} onClose={closeLogin} />
+      </Suspense>
     );
   }
 
   return (
     <div className="min-h-screen bg-white text-[#192428] antialiased selection:bg-[#2a414e] selection:text-white">
       <main>
-        <BlueprintHero onOpenLogin={openLogin} onAnalyze={handleAnalyze} />
+        <BlueprintHero onOpenLogin={openLogin} onAnalyze={simulateProfileAnalysis} />
         <LandingSections onOpenLogin={openLogin} />
       </main>
 
@@ -71,7 +81,7 @@ export default function App() {
 
       <LoginModal
         isOpen={isLoginOpen}
-        onClose={() => setIsLoginOpen(false)}
+        onClose={closeLogin}
       />
     </div>
   );

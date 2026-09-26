@@ -2,19 +2,19 @@ import './LocalPartners.css';
 
 const partners = [
   {
-    name: 'Ethan', country: 'United States', image: '/images/review2.png',
+    name: 'Ethan', country: 'United States', image: '/images/review2.png', width: 1024, height: 1536,
     description: 'Ethan focuses on digital product strategy and creator-led growth in the US market. He combines creative thinking with market insights to develop products audiences genuinely want to buy.',
   },
   {
-    name: 'Amelia', country: 'United Kingdom', image: '/images/review1.png',
+    name: 'Amelia', country: 'United Kingdom', image: '/images/review1.png', width: 1025, height: 1534,
     description: 'Amelia specializes in creator branding, audience insights and product positioning. She helps ensure every product feels relevant, valuable and perfectly aligned with both the creator and their community.',
   },
   {
-    name: 'Hanna', country: 'Sweden', image: '/images/review4.png',
+    name: 'Hanna', country: 'Sweden', image: '/images/review4.png', width: 1025, height: 1534,
     description: 'Founder of SANZIQ and creator strategist with first-hand experience building an audience of over 1.4 million followers. Hanna helps creators transform their knowledge and ideas into digital products that feel authentic to their brand.',
   },
   {
-    name: 'Zayn', country: 'United Arab Emirates', image: '/images/review3.png',
+    name: 'Zayn', country: 'United Arab Emirates', image: '/images/review3.png', width: 1025, height: 1535,
     description: 'Zayn brings valuable knowledge of the UAE market and its fast-growing creator economy. He helps creators develop culturally relevant products with strong potential across the Middle East and beyond.',
   },
 ] as const;
@@ -35,7 +35,14 @@ export function LocalPartners() {
                 key={partner.name}
               >
                 <div className="szl-partner-portrait">
-                  <img src={partner.image} alt={`${partner.name}, SANZIQ partner for ${partner.country}`} loading="lazy" />
+                  <img
+                    src={partner.image}
+                    width={partner.width}
+                    height={partner.height}
+                    alt={`${partner.name}, SANZIQ partner for ${partner.country}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <div className="szl-partner-detail">
                   <p>{partner.description}</p>

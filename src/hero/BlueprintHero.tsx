@@ -173,7 +173,7 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
     <>
       <section ref={heroRef} className="szb-hero" id="hero-section" aria-labelledby="szb-title">
       <header className="szb-header">
-        <a className="szb-logo" href="#hero-section" aria-label="SANZIQ home"><img src="/images/logo.png" alt="SANZIQ" /></a>
+        <a className="szb-logo" href="#hero-section" aria-label="SANZIQ home"><img src="/images/logo.png" width="445" height="160" alt="SANZIQ" /></a>
         <div className="szb-actions">
           <button className="szb-login" type="button" onClick={onOpenLogin}>Get started <ArrowRight size={18} aria-hidden="true" /></button>
         </div>
@@ -206,7 +206,7 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
             <div className="szb-social-marquee-group" aria-hidden={duplicate} key={String(duplicate)}>
               {socialLogos.map((src, index) => (
                 <div className="szb-social-marquee-item" key={src} role="img" aria-label={`Social platform ${index + 1}`}>
-                  <img src={src} alt="" />
+                  <img src={src} alt="" decoding="async" />
                 </div>
               ))}
             </div>
@@ -215,7 +215,7 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
       </section>
       <div ref={fixedHandRef} className="szb-fixed-hand" aria-hidden="true">
         <div className="szb-fixed-hand-content">
-          <img src="/images/hand1.png" alt="" />
+          <img src="/images/hand1.png" width="411" height="607" alt="" decoding="async" />
           <video className="szb-hand-screen-video" autoPlay loop muted playsInline preload="metadata">
             <source src="/images/hand-sanziq.mov" type="video/mp4" />
             <source src="/images/hand-sanziq.mov" type="video/quicktime" />

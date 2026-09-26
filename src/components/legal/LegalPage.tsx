@@ -135,7 +135,7 @@ export function LegalPage({ kind, onOpenLogin }: LegalPageProps) {
     <div className="sz-legal-page">
       <header className="sz-legal-header">
         <a className="sz-legal-logo" href="/" aria-label="SANZIQ home">
-          <img src="/images/logo.png" alt="SANZIQ" />
+          <img src="/images/logo.png" width="445" height="160" alt="SANZIQ" />
         </a>
         <a className="sz-legal-back" href="/">
           <ArrowLeft size={17} aria-hidden="true" />
