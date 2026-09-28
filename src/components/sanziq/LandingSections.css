@@ -77,11 +77,19 @@
   .szl-eyebrow { margin-bottom: 12px; font-size: 10px; }
 }
 
+@media (max-width: 600px) {
+  .szl-page section h2:not(.szl-sr-only) {
+    font-size: clamp(27px, 8vw, 34px) !important;
+    letter-spacing: -.6px !important;
+    line-height: 1.08 !important;
+  }
+}
+
 @media (max-width: 360px) and (max-height: 650px) {
   .szl-page section h2:not(.szl-sr-only) {
-    font-size: clamp(30px, 9.4vw, 34px) !important;
-    letter-spacing: -.64px !important;
-    line-height: 1.14 !important;
+    font-size: clamp(25px, 7.8vw, 29px) !important;
+    letter-spacing: -.6px !important;
+    line-height: 1.08 !important;
   }
 }
 

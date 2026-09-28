@@ -1,4 +1,5 @@
 import { useRef, type FocusEvent, type MouseEvent, type WheelEvent } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import './WhoWeHelp.css';
 
 const creators = [
@@ -23,6 +24,15 @@ const stopVideo = (event: MouseEvent<HTMLElement> | FocusEvent<HTMLElement>) => 
 
 export function WhoWeHelp() {
   const reelRowRef = useRef<HTMLDivElement>(null);
+
+  const moveReels = (direction: -1 | 1) => {
+    const row = reelRowRef.current;
+    const card = row?.querySelector<HTMLElement>('.szl-creator-reel');
+    if (!row || !card) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(row).columnGap) || 0;
+    row.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: 'smooth' });
+  };
 
   const scrollReels = (event: WheelEvent<HTMLDivElement>) => {
     const row = reelRowRef.current;
@@ -65,6 +75,14 @@ export function WhoWeHelp() {
             </div>
           </article>
         ))}
+      </div>
+      <div className="szl-who-we-help-controls" aria-label="Creator category controls">
+        <button type="button" aria-label="Previous creator category" onClick={() => moveReels(-1)}>
+          <ArrowLeft size={21} strokeWidth={1.8} aria-hidden="true" />
+        </button>
+        <button type="button" aria-label="Next creator category" onClick={() => moveReels(1)}>
+          <ArrowRight size={21} strokeWidth={1.8} aria-hidden="true" />
+        </button>
       </div>
     </section>
   );

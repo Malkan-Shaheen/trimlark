@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import './LocalPartners.css';
 
 const partners = [
@@ -20,15 +22,26 @@ const partners = [
 ] as const;
 
 export function LocalPartners() {
+  const partnerRowRef = useRef<HTMLDivElement>(null);
+
+  const movePartners = (direction: -1 | 1) => {
+    const row = partnerRowRef.current;
+    const card = row?.querySelector<HTMLElement>('.szl-partner-card');
+    if (!row || !card) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(row).columnGap) || 0;
+    row.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: 'smooth' });
+  };
+
   return (
     <section className="szl-local-partners" aria-labelledby="local-partners-title">
       <div className="szl-local-partners-inner">
         <header className="szl-local-partners-heading" data-szl-reveal>
-          <h2 id="local-partners-title">Meet your local partner<br />at <span>SANZIQ.</span></h2>
+          <h2 id="local-partners-title">Meet your<br className="szl-partner-mobile-break" /> local partner<br />at <span>SANZIQ.</span></h2>
         </header>
 
         <div className="szl-partner-carousel" aria-label="SANZIQ local partners">
-          <div className="szl-local-partners-grid">
+          <div ref={partnerRowRef} className="szl-local-partners-grid">
             {partners.map((partner) => (
               <article
                 className="szl-partner-card"
@@ -57,8 +70,17 @@ export function LocalPartners() {
               </article>
             ))}
           </div>
+          <div className="szl-partner-controls" aria-label="Local partner controls">
+            <button type="button" aria-label="Previous local partner" onClick={() => movePartners(-1)}>
+              <ArrowLeft size={21} strokeWidth={1.8} aria-hidden="true" />
+            </button>
+            <button type="button" aria-label="Next local partner" onClick={() => movePartners(1)}>
+              <ArrowRight size={21} strokeWidth={1.8} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
+
     </section>
   );
 }

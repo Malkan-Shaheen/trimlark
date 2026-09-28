@@ -18,10 +18,18 @@ const socialLogos = [
   '/images/logo6.png',
 ] as const;
 
+const MOBILE_VISUALS = {
+  handSize: 100,
+  handX: 38,
+  handY: 118,
+} as const;
+
 export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
   const heroRef = useRef<HTMLElement>(null);
   const handAnchorRef = useRef<HTMLDivElement>(null);
   const fixedHandRef = useRef<HTMLDivElement>(null);
+  const handVideoRef = useRef<HTMLVideoElement>(null);
+  const handCanvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -32,24 +40,31 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
 
     let animationFrame = 0;
     let restingHandTop = 0;
+    let restingHandLeft = 0;
+    let restingHandWidth = 0;
+    let restingHandHeight = 0;
     const mobileViewport = window.matchMedia('(max-width: 599px)');
+
+    const setMobileHandGeometry = (targetTop: number, scale: number, baseTop = restingHandTop) => {
+      fixedHand.style.top = `${baseTop}px`;
+      fixedHand.style.left = `${restingHandLeft}px`;
+      fixedHand.style.width = `${restingHandWidth}px`;
+      fixedHand.style.transform = `translate3d(0, ${targetTop - baseTop}px, 0) scale(${scale})`;
+    };
 
     const updateHandPosition = () => {
       animationFrame = 0;
-
-      if (mobileViewport.matches) {
-        fixedHand.style.position = 'absolute';
-        fixedHand.style.opacity = hero.getBoundingClientRect().bottom <= 0 ? '0' : '0.93';
-        fixedHand.style.transform = 'translate3d(0, 0, 0)';
-        return;
-      }
 
       const howItWorks = document.getElementById('how-it-works');
 
       if (!howItWorks) {
         fixedHand.style.position = 'fixed';
         fixedHand.style.opacity = '0.93';
-        fixedHand.style.transform = 'translate3d(0, 0, 0)';
+        if (mobileViewport.matches && restingHandWidth) {
+          setMobileHandGeometry(restingHandTop, 1);
+        } else {
+          fixedHand.style.transform = 'translate3d(0, 0, 0)';
+        }
         return;
       }
 
@@ -61,8 +76,14 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
       }
 
       const viewportHeight = window.innerHeight;
-      const handHeight = fixedHand.offsetHeight;
-      const settledScale = Math.min(1, (sectionRect.height - 32) / handHeight);
+      const isMobile = mobileViewport.matches;
+      const handWidth = isMobile && restingHandWidth ? restingHandWidth : fixedHand.offsetWidth;
+      const handHeight = isMobile && restingHandHeight ? restingHandHeight : fixedHand.offsetHeight;
+      const mobileHandScale = MOBILE_VISUALS.handSize / 100;
+      const settledWidthScale = isMobile
+        ? (sectionRect.width * Math.min(0.92, 0.72 * mobileHandScale)) / handWidth
+        : 1;
+      const settledScale = Math.min(1, settledWidthScale, (sectionRect.height - 32) / handHeight);
       const settledHandHeight = handHeight * settledScale;
       const sectionSettledTop = sectionRect.height - settledHandHeight;
 
@@ -70,9 +91,17 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
         const sectionDocumentTop = sectionRect.top + window.scrollY;
 
         fixedHand.style.position = 'absolute';
-        fixedHand.style.top = `${sectionDocumentTop + sectionSettledTop}px`;
         fixedHand.style.opacity = '1';
-        fixedHand.style.transform = `translate3d(0, 0, 0) scale(${settledScale})`;
+        if (isMobile) {
+          setMobileHandGeometry(
+            sectionDocumentTop + sectionSettledTop,
+            settledScale,
+            sectionDocumentTop + restingHandTop,
+          );
+        } else {
+          fixedHand.style.top = `${sectionDocumentTop + sectionSettledTop}px`;
+          fixedHand.style.transform = `translate3d(0, 0, 0) scale(${settledScale})`;
+        }
         return;
       }
 
@@ -85,9 +114,13 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
       const currentScale = 1 + ((settledScale - 1) * easedProgress);
 
       fixedHand.style.position = 'fixed';
-      fixedHand.style.top = `${restingHandTop}px`;
       fixedHand.style.opacity = (0.93 + (0.07 * easedProgress)).toFixed(3);
-      fixedHand.style.transform = `translate3d(0, ${currentTop - restingHandTop}px, 0) scale(${currentScale})`;
+      if (isMobile) {
+        setMobileHandGeometry(currentTop, currentScale);
+      } else {
+        fixedHand.style.top = `${restingHandTop}px`;
+        fixedHand.style.transform = `translate3d(0, ${currentTop - restingHandTop}px, 0) scale(${currentScale})`;
+      }
     };
 
     const schedulePositionUpdate = () => {
@@ -108,34 +141,32 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
       fixedHand.style.width = `${anchorRect.width}px`;
 
       if (mobileViewport.matches) {
-        const isExtraSmallPhone = window.innerWidth <= 360 && window.innerHeight <= 650;
+        const { handSize, handX, handY } = MOBILE_VISUALS;
+        const activeContent = hero.querySelector<HTMLElement>('.szh-contact-panel')
+          ?? hero.querySelector<HTMLElement>('.szh-analyzer')
+          ?? hero.querySelector<HTMLElement>('.szh-discover');
+        const contentBottom = activeContent
+          ? activeContent.getBoundingClientRect().bottom - heroRect.top
+          : anchorDocumentTop - heroDocumentTop;
+        const handAspectRatio = 607 / 411;
+        const handWidth = Math.min(hero.offsetWidth * (handSize / 100), hero.offsetWidth * 1.08);
+        const handHeight = handWidth * handAspectRatio;
+        const visibleHandRatio = window.innerHeight <= 650 ? 0.54 : 0.62;
+        const contentGap = window.innerHeight <= 650 ? 8 : 14;
+        const croppedHandTop = hero.offsetHeight - (handHeight * visibleHandRatio);
+        const handLeft = heroDocumentLeft + ((hero.offsetWidth - handWidth) / 2) + handX;
 
-        if (isExtraSmallPhone) {
-          const activeForm = hero.querySelector<HTMLElement>('.szh-contact-panel, .szh-analyzer');
-          const formBottom = activeForm
-            ? activeForm.getBoundingClientRect().bottom - heroRect.top
-            : 0;
-          const handAspectRatio = fixedHand.offsetHeight / fixedHand.offsetWidth;
-          const phoneTopRatio = 0.1;
-          const formGap = 12;
-          const bottomGap = 6;
-          const availableHandHeight = Math.max(
-            0,
-            (hero.offsetHeight - bottomGap - formBottom - formGap) / (1 - phoneTopRatio),
-          );
-          const handHeight = Math.min(fixedHand.offsetHeight, availableHandHeight);
-          const handWidth = handHeight / handAspectRatio;
+        fixedHand.style.position = 'fixed';
+        fixedHand.style.width = `${handWidth}px`;
+        fixedHand.style.left = `${handLeft}px`;
 
-          fixedHand.style.width = `${handWidth}px`;
-          fixedHand.style.left = `${heroDocumentLeft + ((hero.offsetWidth - handWidth) / 2)}px`;
-
-          restingHandTop = Math.max(0, formBottom + formGap - (handHeight * phoneTopRatio));
-          fixedHand.style.top = `${heroDocumentTop + restingHandTop}px`;
-          fixedHand.style.clipPath = 'none';
-        } else {
-          const overflowBelowHero = Math.max(0, restingHandTop + fixedHand.offsetHeight - hero.offsetHeight);
-          fixedHand.style.clipPath = `inset(0 0 ${overflowBelowHero}px 0)`;
-        }
+        restingHandTop = Math.max(contentBottom + contentGap, croppedHandTop) + handY;
+        restingHandLeft = handLeft;
+        restingHandWidth = handWidth;
+        restingHandHeight = handHeight;
+        fixedHand.style.top = `${heroDocumentTop + restingHandTop}px`;
+        fixedHand.style.transform = 'translate3d(0, 0, 0) scale(1)';
+        fixedHand.style.clipPath = 'none';
       } else {
         fixedHand.style.clipPath = 'none';
       }
@@ -155,6 +186,9 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
     resizeObserver.observe(hero);
     resizeObserver.observe(handAnchor);
 
+    const mutationObserver = new MutationObserver(scheduleMeasurement);
+    mutationObserver.observe(hero, { childList: true, subtree: true });
+
     window.addEventListener('scroll', schedulePositionUpdate, { passive: true });
     window.addEventListener('resize', scheduleMeasurement);
     hero.addEventListener('animationend', scheduleMeasurement);
@@ -163,9 +197,83 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
     return () => {
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
       resizeObserver.disconnect();
+      mutationObserver.disconnect();
       window.removeEventListener('scroll', schedulePositionUpdate);
       window.removeEventListener('resize', scheduleMeasurement);
       hero.removeEventListener('animationend', scheduleMeasurement);
+    };
+  }, []);
+
+  useEffect(() => {
+    const video = handVideoRef.current;
+    const canvas = handCanvasRef.current;
+    const context = canvas?.getContext('2d', { alpha: false });
+
+    if (!video || !canvas || !context) return;
+
+    let animationFrame = 0;
+    let lastVideoTime = -1;
+    let isActive = true;
+
+    const sizeCanvas = () => {
+      const bounds = canvas.getBoundingClientRect();
+      const density = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.max(1, Math.round(bounds.width * density));
+      const height = Math.max(1, Math.round(bounds.height * density));
+
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
+      lastVideoTime = -1;
+    };
+
+    const drawVideoFrame = () => {
+      if (
+        video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA
+        && video.videoWidth > 0
+        && video.videoHeight > 0
+        && video.currentTime !== lastVideoTime
+      ) {
+        const scale = Math.max(canvas.width / video.videoWidth, canvas.height / video.videoHeight);
+        const sourceWidth = canvas.width / scale;
+        const sourceHeight = canvas.height / scale;
+        const sourceX = (video.videoWidth - sourceWidth) / 2;
+        const sourceY = (video.videoHeight - sourceHeight) / 2;
+
+        context.drawImage(
+          video,
+          sourceX,
+          sourceY,
+          sourceWidth,
+          sourceHeight,
+          0,
+          0,
+          canvas.width,
+          canvas.height,
+        );
+        lastVideoTime = video.currentTime;
+      }
+
+      if (isActive) animationFrame = window.requestAnimationFrame(drawVideoFrame);
+    };
+
+    const startPlayback = () => {
+      void video.play().catch(() => undefined);
+    };
+
+    const resizeObserver = new ResizeObserver(sizeCanvas);
+    resizeObserver.observe(canvas);
+    video.addEventListener('loadeddata', startPlayback);
+    video.addEventListener('canplay', startPlayback);
+    sizeCanvas();
+    startPlayback();
+    animationFrame = window.requestAnimationFrame(drawVideoFrame);
+
+    return () => {
+      isActive = false;
+      window.cancelAnimationFrame(animationFrame);
+      resizeObserver.disconnect();
+      video.removeEventListener('loadeddata', startPlayback);
+      video.removeEventListener('canplay', startPlayback);
     };
   }, []);
 
@@ -182,7 +290,10 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
       <div className="szb-layout">
         <div className="szb-copy">
           <div>
-            <h1 id="szb-title">Turn your audience into<br /><em>digital</em> product</h1>
+            <h1 id="szb-title" aria-label="Turn your audience into digital product">
+              <span className="szb-title-desktop" aria-hidden="true">Turn your audience into<br /><em>digital</em> product</span>
+              <span className="szb-title-mobile" aria-hidden="true">Turn your audience<br />into<br /><em>digital</em> product</span>
+            </h1>
             <Hero onAnalyze={onAnalyze} />
           </div>
           <div className="szb-video-composition">
@@ -215,13 +326,16 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
       </section>
       <div ref={fixedHandRef} className="szb-fixed-hand" aria-hidden="true">
         <div className="szb-fixed-hand-content">
+          <div className="szb-hand-screen-clip">
+            <canvas ref={handCanvasRef} className="szb-hand-screen-canvas" />
+          </div>
           <img src="/images/hand1.png" width="411" height="607" alt="" decoding="async" />
-          <video className="szb-hand-screen-video" autoPlay loop muted playsInline preload="metadata">
-            <source src="/images/hand-sanziq.mov" type="video/mp4" />
-            <source src="/images/hand-sanziq.mov" type="video/quicktime" />
-          </video>
         </div>
       </div>
+      <video ref={handVideoRef} className="szb-hand-screen-source" autoPlay loop muted playsInline preload="auto" aria-hidden="true">
+        <source src="/images/hand-sanziq.mov" type="video/mp4" />
+        <source src="/images/hand-sanziq.mov" type="video/quicktime" />
+      </video>
     </>
   );
 }
