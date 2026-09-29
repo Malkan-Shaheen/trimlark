@@ -38,6 +38,7 @@
 .szb-fixed-hand-content > img { position: absolute; z-index: 3; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; backface-visibility: hidden; transform: translate3d(0, 0, 1px); will-change: transform; }
 .szb-hand-screen-clip { position: absolute; z-index: 1; top: 10.5%; left: 17.2%; width: 49%; height: 73.5%; overflow: hidden; border-radius: 30px; background: #111; clip-path: inset(0 round 30px); isolation: isolate; contain: paint; transform: translateZ(0); -webkit-mask-image: linear-gradient(#fff, #fff); mask-image: linear-gradient(#fff, #fff); }
 .szb-hand-screen-canvas { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; border-radius: inherit; background: #111; }
+.szb-mobile-hand-canvas { display: none; }
 .szb-hand-screen-source { position: fixed; top: 0; left: -10000px; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 .szb-copy h1 { position: relative; top: -27px; }
 .szb-copy .szh-hero--embedded { position: relative; top: -4px; }
@@ -152,18 +153,34 @@
   .szb-fixed-hand {
     z-index: 9;
     isolation: isolate;
+    will-change: opacity;
   }
 
-  /* Keep mobile video and PNG in one 2D stacking context while the hand scales. */
+  /* Keep mobile video and PNG in one 2D stacking context while the hand resizes. */
   .szb-fixed-hand-content {
     transform-style: flat;
+    transform: none;
     animation: none;
-    backface-visibility: hidden;
+    backface-visibility: visible;
   }
   .szb-fixed-hand-content > img {
     z-index: 3;
     transform: none;
     will-change: auto;
+  }
+
+  .szb-mobile-hand-canvas {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .szb-fixed-hand-content > img,
+  .szb-hand-screen-clip {
+    display: none;
   }
 
   .szb-hand-screen-clip {
@@ -172,11 +189,13 @@
     left: 18.5%;
     width: 46.25%;
     height: 70.7%;
-    overflow: clip;
-    contain: strict;
-    transform: translateZ(0);
+    overflow: hidden;
+    contain: paint;
+    transform: none;
     border-radius: 20px;
     clip-path: inset(0 round 20px);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    mask-image: linear-gradient(#fff, #fff);
   }
 
   .szb-hand-screen-clip::after {
@@ -191,11 +210,12 @@
   }
 
   .szb-hand-screen-canvas {
-    backface-visibility: hidden;
-    transform: translateZ(0);
-    clip-path: inset(0 round 20px);
-    -webkit-mask-image: linear-gradient(#fff, #fff);
-    mask-image: linear-gradient(#fff, #fff);
+    backface-visibility: visible;
+    transform: none;
+    clip-path: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    image-rendering: auto;
   }
 
   .szb-social-marquee { z-index: 4; }

@@ -2,19 +2,27 @@ import 'dotenv/config';
 import express from 'express';
 import { createHmac, randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { Resend } from 'resend';
+import { adminInviteEmail } from './emails/adminInvite.js';
 import { contactAdminEmail } from './emails/contactAdmin.js';
 import { contactThankYouEmail } from './emails/contactThankYou.js';
 import { creatorLeadEmail } from './emails/creatorLead.js';
 import { creatorThankYouEmail } from './emails/creatorThankYou.js';
 import {
   canManageAdminUsers,
+  CREATOR_REQUEST_STATUSES,
+  hasBlockingCreatorLeadForEmail,
   readAdminUsers,
   readCreatorLeads,
+  readSupportInquiries,
   saveCreatorLead,
+  saveSupportInquiry,
   StorageConfigurationError,
+  updateCreatorLeadStatus,
   writeAdminUsers,
   type AdminUserRecord,
   type CreatorLead,
+  type CreatorRequestStatus,
+  type SupportInquiry,
 } from './storage.js';
 
 const app = express();
@@ -27,6 +35,7 @@ const loginHistory = new Map<string, number[]>();
 interface AdminUserSummary {
   id: string;
   name: string;
+  email: string | null;
   username: string;
   role: 'Owner' | 'Administrator';
   source: 'environment' | 'managed';
@@ -107,6 +116,7 @@ const summarizeAdminUsers = (users: AdminUserRecord[], currentUsername: string):
     {
       id: 'environment-owner',
       name: 'Workspace owner',
+      email: process.env.ADMIN_EMAIL ?? null,
       username: ownerUsername,
       role: 'Owner',
       source: 'environment',
@@ -117,6 +127,7 @@ const summarizeAdminUsers = (users: AdminUserRecord[], currentUsername: string):
     ...users.map((user) => ({
       id: user.id,
       name: user.name,
+      email: user.email ?? null,
       username: user.username,
       role: 'Administrator' as const,
       source: 'managed' as const,
@@ -194,6 +205,34 @@ app.get('/api/admin/leads', async (request, response) => {
   }
 });
 
+app.patch('/api/admin/leads', async (request, response) => {
+  if (!await requireAdmin(request, response)) return;
+  const id = typeof request.body?.id === 'string' ? request.body.id : '';
+  const status = typeof request.body?.status === 'string' ? request.body.status as CreatorRequestStatus : '';
+  if (!id || !CREATOR_REQUEST_STATUSES.includes(status as CreatorRequestStatus)) {
+    return response.status(400).json({ error: 'Choose a valid creator request status.' });
+  }
+  try {
+    const lead = await updateCreatorLeadStatus(id, status as CreatorRequestStatus);
+    if (!lead) return response.status(404).json({ error: 'Creator request not found.' });
+    return response.json({ lead });
+  } catch (error) {
+    return response.status(error instanceof StorageConfigurationError ? 503 : 500).json({
+      error: error instanceof StorageConfigurationError ? error.message : 'We could not update this request.',
+    });
+  }
+});
+
+app.get('/api/admin/inquiries', async (request, response) => {
+  if (!await requireAdmin(request, response)) return;
+  try { return response.json({ inquiries: await readSupportInquiries() }); }
+  catch (error) {
+    return response.status(error instanceof StorageConfigurationError ? 503 : 500).json({
+      error: error instanceof StorageConfigurationError ? error.message : 'We could not load support inquiries.',
+    });
+  }
+});
+
 app.get('/api/admin/users', async (request, response) => {
   const session = await requireAdmin(request, response);
   if (!session) return;
@@ -210,23 +249,33 @@ app.post('/api/admin/users', async (request, response) => {
   if (!session) return;
 
   const name = typeof request.body?.name === 'string' ? request.body.name.trim() : '';
+  const email = typeof request.body?.email === 'string' ? request.body.email.trim().toLowerCase() : '';
   const username = typeof request.body?.username === 'string' ? request.body.username.trim() : '';
   const password = typeof request.body?.password === 'string' ? request.body.password : '';
-  if (name.length < 2 || name.length > 60 || !/^[a-zA-Z0-9._-]{3,32}$/.test(username) || password.length < 10 || password.length > 128) {
-    return response.status(400).json({ error: 'Enter a name, a valid username, and a password of at least 10 characters.' });
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
+  if (name.length < 2 || name.length > 60 || !validEmail || !/^[a-zA-Z0-9._-]{3,32}$/.test(username) || password.length < 10 || password.length > 128) {
+    return response.status(400).json({ error: 'Enter a name, email, valid username, and a temporary password of at least 10 characters.' });
   }
 
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.RESEND_FROM_EMAIL;
+  const adminEmail = process.env.ADMIN_EMAIL;
+  if (!apiKey || !from || !adminEmail) return response.status(503).json({ error: 'Invitation email is not configured yet.' });
+
+  let createdUserId: string | null = null;
   try {
     const users = await readAdminUsers();
     const usernameTaken = process.env.ADMIN_USERNAME?.toLowerCase() === username.toLowerCase()
       || users.some((user) => user.username.toLowerCase() === username.toLowerCase());
     if (usernameTaken) return response.status(409).json({ error: 'That username is already in use.' });
+    if (users.some((user) => user.email?.toLowerCase() === email)) return response.status(409).json({ error: 'That email already has workspace access.' });
 
     const passwordSalt = randomBytes(16).toString('hex');
     const passwordHash = (await derivePasswordKey(password, passwordSalt)).toString('hex');
     const nextUser: AdminUserRecord = {
       id: randomUUID(),
       name,
+      email,
       username,
       passwordHash,
       passwordSalt,
@@ -234,8 +283,29 @@ app.post('/api/admin/users', async (request, response) => {
     };
     users.push(nextUser);
     await writeAdminUsers(users);
-    return response.status(201).json({ users: summarizeAdminUsers(users, session.username) });
+    createdUserId = nextUser.id;
+    const baseUrl = (process.env.PUBLIC_SITE_URL ?? `${request.protocol}://${request.get('host')}`).replace(/\/+$/, '');
+    const resend = new Resend(apiKey);
+    const { error: emailError } = await resend.emails.send({
+      from,
+      to: [email],
+      replyTo: adminEmail,
+      subject: 'Your SANZIQ administrator account',
+      html: adminInviteEmail({ name, username, temporaryPassword: password, loginUrl: `${baseUrl}/admin/login` }),
+      text: [`Hi ${name},`, '', 'Your SANZIQ administrator account is ready.', `Username: ${username}`, `Temporary password: ${password}`, `Sign in: ${baseUrl}/admin/login`, '', 'Keep these credentials private.'].join('\n'),
+    });
+    if (emailError) {
+      await writeAdminUsers(users.filter((user) => user.id !== nextUser.id));
+      return response.status(502).json({ error: 'The invitation email could not be sent, so the user was not added.' });
+    }
+    return response.status(201).json({ users: summarizeAdminUsers(users, session.username), invitedEmail: email });
   } catch (error) {
+    if (createdUserId) {
+      try {
+        const users = await readAdminUsers();
+        await writeAdminUsers(users.filter((user) => user.id !== createdUserId));
+      } catch { /* Preserve the original invitation failure. */ }
+    }
     console.error('Admin user could not be created:', error instanceof Error ? error.name : 'UnknownError');
     return response.status(error instanceof StorageConfigurationError ? 503 : 500).json({
       error: error instanceof StorageConfigurationError ? error.message : 'We could not add this user. Please try again.',
@@ -275,12 +345,22 @@ app.post('/api/creator-lead', async (request, response) => {
   recentRequests.push(now);
   requestHistory.set(ip, recentRequests);
 
-  const { username, platform, email, phone } = request.body ?? {};
+  const { username, platform, phone } = request.body ?? {};
+  const email = typeof request.body?.email === 'string' ? request.body.email.trim().toLowerCase() : '';
   const validUsername = typeof username === 'string' && /^[a-zA-Z0-9._-]{1,30}$/.test(username);
-  const validEmail = typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const validPhone = typeof phone === 'string' && /^\+[1-9]\d{6,14}$/.test(phone);
   if (!validUsername || !allowedPlatforms.has(platform) || !validEmail || !validPhone) {
     return response.status(400).json({ error: 'Please check the submitted details and try again.' });
+  }
+
+  try {
+    if (await hasBlockingCreatorLeadForEmail(email)) {
+      return response.status(409).json({ error: 'You recently sent a request. Please wait until we contact you. This may take 2–4 working days.' });
+    }
+  } catch (error) {
+    console.error('Open creator request lookup failed:', error instanceof Error ? error.name : 'UnknownError');
+    return response.status(500).json({ error: 'We could not check this request. Please try again.' });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -293,7 +373,7 @@ app.post('/api/creator-lead', async (request, response) => {
 
   try {
     const resend = new Resend(apiKey);
-    const lead: CreatorLead = { id: randomUUID(), username, platform, email, phone, createdAt: new Date().toISOString() };
+    const lead: CreatorLead = { id: randomUUID(), username, platform, email, phone, status: 'new', createdAt: new Date().toISOString() };
     await saveCreatorLead(lead);
     const { error } = await resend.batch.send([
       {
@@ -355,6 +435,8 @@ app.post('/api/contact', async (request, response) => {
 
   try {
     const resend = new Resend(apiKey);
+    const inquiry: SupportInquiry = { id: randomUUID(), name, email, subject, message, createdAt: new Date().toISOString() };
+    await saveSupportInquiry(inquiry);
     const { error } = await resend.batch.send([
       {
         from,

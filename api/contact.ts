@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import { randomUUID } from 'node:crypto';
 import { Resend } from 'resend';
+import { saveSupportInquiry, type SupportInquiry } from '../storage.js';
 
 const requestHistory = new Map<string, number[]>();
 
@@ -102,6 +103,8 @@ export default async function handler(request: Request, response: Response) {
 
   try {
     const resend = new Resend(apiKey);
+    const inquiry: SupportInquiry = { id: randomUUID(), name, email, subject, message, createdAt: new Date().toISOString() };
+    await saveSupportInquiry(inquiry);
     const { error } = await resend.batch.send([
       {
         from,

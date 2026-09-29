@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import {
   ArrowRight,
+  CircleAlert,
   ChevronDown,
   Check,
   Instagram,
@@ -36,6 +37,26 @@ const COUNTRY_CODES = [
 ] as const;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const BLOCKED_LEAD_EMAILS_KEY = 'sanziq-blocked-lead-emails';
+const LEGACY_ACTIVE_LEAD_EMAILS_KEY = 'sanziq-active-lead-emails';
+
+const readBlockedLeadEmails = () => {
+  try {
+    const current: unknown = JSON.parse(window.localStorage.getItem(BLOCKED_LEAD_EMAILS_KEY) ?? '[]');
+    const legacy: unknown = JSON.parse(window.localStorage.getItem(LEGACY_ACTIVE_LEAD_EMAILS_KEY) ?? '[]');
+    return [...new Set([...(Array.isArray(current) ? current : []), ...(Array.isArray(legacy) ? legacy : [])]
+      .filter((value): value is string => typeof value === 'string')
+      .map((value) => value.trim().toLowerCase()))];
+  } catch { return []; }
+};
+
+const hasTemporaryBlockedLeadEmail = (email: string) => readBlockedLeadEmails().includes(email.trim().toLowerCase());
+
+const rememberBlockedLeadEmail = (email: string) => {
+  const emails = new Set(readBlockedLeadEmails());
+  emails.add(email.trim().toLowerCase());
+  window.localStorage.setItem(BLOCKED_LEAD_EMAILS_KEY, JSON.stringify([...emails]));
+};
 
 function getPhoneFormatError(phone: string, countryCode: string) {
   const trimmedPhone = phone.trim();
@@ -95,6 +116,8 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
   const [hasEditedPhone, setHasEditedPhone] = useState(false);
   const [hasEditedEmail, setHasEditedEmail] = useState(false);
   const [contactError, setContactError] = useState('');
+  const [contactToastId, setContactToastId] = useState(0);
+  const [isContactToastExiting, setIsContactToastExiting] = useState(false);
   const [isSendingResults, setIsSendingResults] = useState(false);
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -103,19 +126,29 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
   const countryPickerRef = useRef<HTMLDivElement>(null);
   const countryTriggerRef = useRef<HTMLButtonElement>(null);
   const countryMenuRef = useRef<HTMLDivElement>(null);
+  const contactToastExitTimerRef = useRef<number | null>(null);
+  const contactToastRemoveTimerRef = useRef<number | null>(null);
   const busy = isSubmitting;
   const phoneFormatError = hasEditedPhone ? getPhoneFormatError(phone, countryCode) : '';
   const emailFormatError = hasEditedEmail ? getEmailFormatError(email) : '';
-  const hasValidContactDetails = Boolean(
-    phone.trim()
-    && email.trim()
-    && !getPhoneFormatError(phone, countryCode)
-    && !getEmailFormatError(email),
-  );
 
   const showError = (message: string) => {
     setInputError(message);
     inputRef.current?.focus();
+  };
+
+  const showContactError = (message: string) => {
+    setIsContactToastExiting(false);
+    setContactError(message);
+    setContactToastId((currentId) => currentId + 1);
+  };
+
+  const dismissContactError = () => {
+    if (!contactError || isContactToastExiting) return;
+    if (contactToastExitTimerRef.current) window.clearTimeout(contactToastExitTimerRef.current);
+    if (contactToastRemoveTimerRef.current) window.clearTimeout(contactToastRemoveTimerRef.current);
+    setIsContactToastExiting(true);
+    contactToastRemoveTimerRef.current = window.setTimeout(() => setContactError(''), 300);
   };
 
   const openProfileForm = () => {
@@ -167,11 +200,18 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
     setHasEditedPhone(true);
     setHasEditedEmail(true);
     if (!phone.trim() || !email.trim()) {
-      setContactError('Enter both your phone number and email address.');
+      showContactError('Enter both your phone number and email address.');
       return;
     }
-    if (getPhoneFormatError(phone, countryCode) || getEmailFormatError(email)) {
-      setContactError('Correct the highlighted contact details before sending.');
+    const phoneError = getPhoneFormatError(phone, countryCode);
+    const emailError = getEmailFormatError(email);
+    if (phoneError || emailError) {
+      showContactError(phoneError || emailError);
+      return;
+    }
+    const normalizedEmail = email.trim().toLowerCase();
+    if (hasTemporaryBlockedLeadEmail(normalizedEmail)) {
+      showContactError('You recently sent a request. Please wait until we contact you. This may take 2–4 working days.');
       return;
     }
     setContactError('');
@@ -185,7 +225,7 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
         body: JSON.stringify({
           username: username.trim().replace(/^@/, ''),
           platform: selectedPlatform,
-          email: email.trim(),
+          email: normalizedEmail,
           phone: `${countryCode}${phoneDigits}`,
         }),
       });
@@ -201,10 +241,11 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
         body: body ?? rawBody.slice(0, 300),
       });
       if (!result.ok) throw new Error(body?.error ?? 'We could not send your details. Please try again.');
+      rememberBlockedLeadEmail(normalizedEmail);
       setIsSuccessModalOpen(true);
     } catch (error) {
       console.error('[SANZIQ lead] Submission failed', error);
-      setContactError(error instanceof Error ? error.message : 'We could not send your details. Please try again.');
+      showContactError(error instanceof Error ? error.message : 'We could not send your details. Please try again.');
     } finally {
       setIsSendingResults(false);
     }
@@ -236,6 +277,17 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isSuccessModalOpen]);
+
+  useEffect(() => {
+    if (!contactError) return;
+    setIsContactToastExiting(false);
+    contactToastExitTimerRef.current = window.setTimeout(() => setIsContactToastExiting(true), 4700);
+    contactToastRemoveTimerRef.current = window.setTimeout(() => setContactError(''), 5000);
+    return () => {
+      if (contactToastExitTimerRef.current) window.clearTimeout(contactToastExitTimerRef.current);
+      if (contactToastRemoveTimerRef.current) window.clearTimeout(contactToastRemoveTimerRef.current);
+    };
+  }, [contactError, contactToastId]);
 
   useEffect(() => {
     if (!isCountryPickerOpen) return;
@@ -302,7 +354,6 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
           onClick={() => {
             setCountryCode(country.code);
             setIsCountryPickerOpen(false);
-            if (contactError) setContactError('');
           }}
         >
           <span className="szh-country-flag">{country.short}</span>
@@ -372,13 +423,16 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
                       aria-describedby={inputError ? 'szh-error' : undefined}
                     />
                   </div>
-                  <button type="submit" className="szh-submit" disabled={busy || !username.trim()} aria-busy={busy}>
-                    <span>{busy ? 'Analyzing profile...' : 'Analyze My Profile'}</span>
-                    {busy ? (
-                      <LoaderCircle size={18} className="szh-spinner" aria-hidden="true" />
-                    ) : (
-                      <ArrowRight size={18} aria-hidden="true" />
-                    )}
+                  <button type="submit" className="szh-submit szh-submit--pill" disabled={busy || !username.trim()} aria-busy={busy}>
+                    <span className="szh-submit-label--desktop">{busy ? 'Analyzing profile...' : 'Analyze My Profile'}</span>
+                    <span className="szh-submit-label--mobile">{busy ? 'Analyzing...' : 'Analyze'}</span>
+                    <span className="szh-submit-pill" aria-hidden="true">
+                      {busy ? (
+                        <LoaderCircle size={16} className="szh-spinner" />
+                      ) : (
+                        <img src="/images/send.png" width="16" height="16" alt="" />
+                      )}
+                    </span>
                   </button>
                 </div>
 
@@ -418,8 +472,6 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
                           value={phone}
                           onChange={(event) => {
                             setPhone(event.target.value);
-                            setHasEditedPhone(true);
-                            if (contactError) setContactError('');
                           }}
                           placeholder="300 123 4567"
                           autoComplete="tel-national"
@@ -427,7 +479,7 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
                           maxLength={24}
                           required
                           aria-invalid={Boolean(phoneFormatError)}
-                          aria-describedby={phoneFormatError ? 'szh-phone-format-error' : undefined}
+                          aria-describedby={phoneFormatError && contactError ? 'szh-contact-toast-message' : undefined}
                         />
                       </div>
                       <small>Choose your country code, then enter your number.</small>
@@ -439,30 +491,27 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
                           value={email}
                           onChange={(event) => {
                             setEmail(event.target.value);
-                            setHasEditedEmail(true);
-                            if (contactError) setContactError('');
                           }}
                           placeholder="you@example.com"
                           autoComplete="email"
                           maxLength={254}
                           required
                           aria-invalid={Boolean(emailFormatError)}
-                          aria-describedby={emailFormatError ? 'szh-email-format-error' : undefined}
+                          aria-describedby={emailFormatError && contactError ? 'szh-contact-toast-message' : undefined}
                         />
                     </label>
-                    <button type="submit" className="szh-submit" disabled={isSendingResults || !hasValidContactDetails} aria-busy={isSendingResults}>
+                    <button type="submit" className="szh-submit szh-submit--pill" disabled={isSendingResults} aria-busy={isSendingResults}>
                       <span>{isSendingResults ? 'Sending...' : 'Send'}</span>
-                      {isSendingResults ? <LoaderCircle size={18} className="szh-spinner" aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
+                      <span className="szh-submit-pill" aria-hidden="true">
+                        {isSendingResults ? (
+                          <LoaderCircle size={16} className="szh-spinner" />
+                        ) : (
+                          <img src="/images/send.png" width="16" height="16" alt="" />
+                        )}
+                      </span>
                     </button>
                   </div>
                   <p className="szh-contact-note">Enter your phone and email, and we’ll send your tailored product ideas directly to you.</p>
-                  {(phoneFormatError || emailFormatError) && (
-                    <div className="szh-contact-format-errors" aria-live="polite">
-                      {phoneFormatError && <p id="szh-phone-format-error">{phoneFormatError}</p>}
-                      {emailFormatError && <p id="szh-email-format-error">{emailFormatError}</p>}
-                    </div>
-                  )}
-                  {contactError && <p className="szh-error" role="alert">{contactError}</p>}
                 </form>
               </div>
             )}
@@ -471,6 +520,21 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
 
         </div>
       </div>
+
+      {contactError && createPortal(
+        <div className={`szh-error-toast${isContactToastExiting ? ' szh-error-toast--exiting' : ''}`} role="alert" aria-live="assertive" aria-atomic="true" key={contactToastId}>
+          <span className="szh-error-toast__icon" aria-hidden="true">
+            <CircleAlert size={20} strokeWidth={2.2} />
+          </span>
+          <div className="szh-error-toast__content">
+            <strong>Check your details</strong>
+            <p id="szh-contact-toast-message">{contactError}</p>
+          </div>
+          <button type="button" className="szh-error-toast__close" aria-label="Dismiss error" onClick={dismissContactError}>
+            <X size={16} strokeWidth={2.2} aria-hidden="true" />
+          </button>
+        </div>
+      , document.body)}
 
       {isSuccessModalOpen && createPortal(
         <div className="szh-success-backdrop" onMouseDown={closeSuccessModal}>

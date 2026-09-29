@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import { randomUUID } from 'node:crypto';
 import { Resend } from 'resend';
+import { hasBlockingCreatorLeadForEmail } from '../storage.js';
 
 const allowedPlatforms = new Set(['instagram', 'tiktok', 'youtube', 'snapchat']);
 
@@ -100,14 +101,20 @@ export default async function handler(request: Request, response: Response) {
     return response.status(405).json({ error: 'Method not allowed.' });
   }
 
-  const { username, platform, email, phone } = request.body ?? {};
+  const { username, platform, phone } = request.body ?? {};
+  const email = typeof request.body?.email === 'string' ? request.body.email.trim().toLowerCase() : '';
   const validUsername = typeof username === 'string' && /^[a-zA-Z0-9._-]{1,30}$/.test(username);
-  const validEmail = typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const validPhone = typeof phone === 'string' && /^\+[1-9]\d{6,14}$/.test(phone);
 
   if (!validUsername || !allowedPlatforms.has(platform) || !validEmail || !validPhone) {
     console.warn('[creator-lead] Validation failed', { requestId, validUsername, validPlatform: allowedPlatforms.has(platform), validEmail, validPhone });
     return response.status(400).json({ error: 'Please check the submitted details and try again.' });
+  }
+
+  if (await hasBlockingCreatorLeadForEmail(email)) {
+    console.info('[creator-lead] Duplicate open email rejected', { requestId });
+    return response.status(409).json({ error: 'You recently sent a request. Please wait until we contact you. This may take 2–4 working days.' });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
