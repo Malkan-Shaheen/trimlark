@@ -165,3 +165,31 @@ final result: passed
 - Desktop contact styles remain outside the mobile `max-width: 599px` override.
 
 final result: passed
+
+---
+
+# Design QA - 440 x 956 hero viewport
+
+## Comparison target
+
+- Source visual truth: the iPhone 16 Pro Max DevTools screenshot supplied by the user in the current conversation.
+- Implementation screenshot: `artifacts/mobile-hand/iphone-440-after.png`.
+- Viewport and implementation pixels: 440 x 956 CSS px and 440 x 956 captured pixels at device scale factor 1.
+- State: page at scroll position 0 with reduced motion enabled for stable layout inspection.
+
+## Comparison evidence
+
+- Full view: the black hero begins at y=0 and ends at y=956, exactly one viewport high. The social marquee begins immediately afterward at y=956.
+- Focused geometry: the shutter artwork extends internally to y=1018.02 and is clipped by the hero's `overflow: hidden`, creating the requested cropped lower edge.
+- Typography and copy: unchanged for this device-specific adjustment.
+- Spacing and layout: existing header, analyzer, hand, and CTA geometry remains intact; only the shutter's vertical offset changes.
+- Colors and tokens: the existing black hero and shutter palette are unchanged.
+- Image quality and asset fidelity: the original shutter artwork and hand/video assets remain in use without scaling or replacement changes.
+
+## Scope and findings
+
+- The override is limited to 435–445 px viewport width and 946–966 px viewport height, covering the requested 440 x 956 configuration without changing other phone sizes.
+- Computed hero height, minimum height, and maximum height are all 956 px at the target viewport.
+- No Vite error overlay or actionable P0, P1, or P2 finding remains.
+
+final result: passed

@@ -235,4 +235,16 @@
   .szb-video-composition { width: min(205vw, 738px); margin-top: -6px; }
   .szb-hand-anchor { width: 42%; transform: translate(-50%, -50%) translate(0, 10px); }
 }
+@media (min-width: 435px) and (max-width: 445px) and (min-height: 946px) and (max-height: 966px) {
+  .szb-hero {
+    height: 100vh;
+    min-height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+  }
+
+  .szb-below-video {
+    transform: translate(0, 285px) scale(1.02);
+  }
+}
 @media (prefers-reduced-motion: reduce) { .szb-hero::before, .szb-hero::after, .szb-copy, .szb-header .szb-logo, .szb-header .szb-actions, .szb-copy h1, .szb-copy .szh-hero--embedded, .szb-copy .szh-platform-choice, .szb-video-composition, .szb-fixed-hand-content, .szb-portrait-stage, .szb-social-marquee, .szb-social-marquee-track, .szb-shutter-blade path { animation: none; }.szb-fixed-hand { transition: none; } }
