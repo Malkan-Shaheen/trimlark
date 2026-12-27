@@ -65,7 +65,7 @@ const signSession = (username: string) => {
 
 const getAdminSession = (request: express.Request) => {
   const secret = process.env.ADMIN_SESSION_SECRET;
-  const token = parseCookies(request).sanziq_admin;
+  const token = parseCookies(request).trimlark_admin;
   if (!secret || !token) return null;
   const [payload, signature] = token.split('.');
   if (!payload || !signature) return null;
@@ -186,12 +186,12 @@ app.post('/api/admin/login', async (request, response) => {
   const token = signSession(authenticatedUsername);
   if (!token) return response.status(503).json({ error: 'Admin access is not configured yet.' });
   loginHistory.delete(ip);
-  response.setHeader('Set-Cookie', `sanziq_admin=${encodeURIComponent(token)}; HttpOnly; Path=/; Max-Age=28800; SameSite=Lax${useSecureCookies ? '; Secure' : ''}`);
+  response.setHeader('Set-Cookie', `trimlark_admin=${encodeURIComponent(token)}; HttpOnly; Path=/; Max-Age=28800; SameSite=Lax${useSecureCookies ? '; Secure' : ''}`);
   return response.status(200).json({ ok: true, username: authenticatedUsername });
 });
 
 app.post('/api/admin/logout', (_request, response) => {
-  response.setHeader('Set-Cookie', 'sanziq_admin=; HttpOnly; Path=/; Max-Age=0; SameSite=Lax');
+  response.setHeader('Set-Cookie', 'trimlark_admin=; HttpOnly; Path=/; Max-Age=0; SameSite=Lax');
   response.status(204).end();
 });
 
@@ -290,9 +290,9 @@ app.post('/api/admin/users', async (request, response) => {
       from,
       to: [email],
       replyTo: adminEmail,
-      subject: 'Your SANZIQ administrator account',
+      subject: 'Your Trimlark administrator account',
       html: adminInviteEmail({ name, username, temporaryPassword: password, loginUrl: `${baseUrl}/admin/login` }),
-      text: [`Hi ${name},`, '', 'Your SANZIQ administrator account is ready.', `Username: ${username}`, `Temporary password: ${password}`, `Sign in: ${baseUrl}/admin/login`, '', 'Keep these credentials private.'].join('\n'),
+      text: [`Hi ${name},`, '', 'Your Trimlark administrator account is ready.', `Username: ${username}`, `Temporary password: ${password}`, `Sign in: ${baseUrl}/admin/login`, '', 'Keep these credentials private.'].join('\n'),
     });
     if (emailError) {
       await writeAdminUsers(users.filter((user) => user.id !== nextUser.id));
@@ -380,17 +380,17 @@ app.post('/api/creator-lead', async (request, response) => {
         from,
         to: [adminEmail],
         replyTo: email,
-        subject: `New SANZIQ profile request — @${username}`,
+        subject: `New Trimlark clip plan request — @${username}`,
         html: creatorLeadEmail({ username, platform, email, phone }),
-        text: ['A creator requested a SANZIQ profile analysis.', '', `Profile: @${username}`, `Platform: ${platform}`, `Email: ${email}`, `Phone: ${phone}`].join('\n'),
+        text: ['A creator requested a Trimlark clip plan.', '', `Profile: @${username}`, `Platform: ${platform}`, `Email: ${email}`, `Phone: ${phone}`].join('\n'),
       },
       {
         from,
         to: [email],
         replyTo: adminEmail,
-        subject: 'We received your SANZIQ profile request',
+        subject: 'We received your Trimlark clip plan request',
         html: creatorThankYouEmail({ username, platform }),
-        text: `Thanks, @${username}. We received your ${platform} profile analysis request and will contact you directly when your tailored product concepts are ready.`,
+        text: `Thanks, @${username}. We received your ${platform} clip plan request and will contact you directly when your plan is ready.`,
       },
     ]);
     if (error) {
@@ -442,7 +442,7 @@ app.post('/api/contact', async (request, response) => {
         from,
         to: [adminEmail],
         replyTo: email,
-        subject: 'New SANZIQ contact form entry',
+        subject: 'New Trimlark contact form entry',
         html: contactAdminEmail({ name, email, subject, message }),
         text: ['A new contact form entry was submitted.', '', `Name: ${name}`, `Email: ${email}`, `Subject: ${subject}`, '', 'Message:', message].join('\n'),
       },
@@ -450,9 +450,9 @@ app.post('/api/contact', async (request, response) => {
         from,
         to: [email],
         replyTo: adminEmail,
-        subject: 'We received your SANZIQ support message',
+        subject: 'We received your Trimlark support message',
         html: contactThankYouEmail({ name, subject }),
-        text: `Thank you, ${name}. We received your message about "${subject}". A member of the SANZIQ team will review it and reply as soon as possible.`,
+        text: `Thank you, ${name}. We received your message about "${subject}". A member of the Trimlark team will review it and reply as soon as possible.`,
       },
     ]);
 

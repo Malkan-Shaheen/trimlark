@@ -90,7 +90,7 @@ const request = async <T,>(url: string, options?: RequestInit): Promise<T> => {
     ? await response.json().catch(() => null) as { error?: string } | T | null
     : null;
   if (!response.ok) throw new AdminRequestError((body as { error?: string } | null)?.error ?? 'Something went wrong. Please try again.', response.status);
-  if (body === null) throw new Error('The admin API is unavailable. Restart the SANZIQ server and try again.');
+  if (body === null) throw new Error('The admin API is unavailable. Restart the Trimlark server and try again.');
   return body as T;
 };
 
@@ -98,8 +98,8 @@ const formatDate = (date: string) => new Intl.DateTimeFormat(undefined, { dateSt
 const formatStatus = (status: CreatorRequestStatus) => status.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
 const formatCount = (value: number) => value > 999 ? '999+' : String(value);
 const normalizeSearch = (value: string) => value.trim().toLowerCase();
-const TEMPORARY_LEAD_STATUSES_KEY = 'sanziq-admin-temporary-lead-statuses';
-const BLOCKED_LEAD_EMAILS_KEY = 'sanziq-blocked-lead-emails';
+const TEMPORARY_LEAD_STATUSES_KEY = 'trimlark-admin-temporary-lead-statuses';
+const BLOCKED_LEAD_EMAILS_KEY = 'trimlark-blocked-lead-emails';
 
 const readTemporaryLeadStatuses = (): Record<string, CreatorRequestStatus> => {
   if (typeof window === 'undefined') return {};
@@ -494,7 +494,7 @@ export function AdminPanel() {
   if (!session.authenticated) return (
     <main className="sza-shell sza-login-shell">
       <section className="sza-login-card" aria-labelledby="admin-login-title">
-        <a className="sza-login-logo" href="/" aria-label="Return to SANZIQ home"><img src="/images/logo.png" width="445" height="160" alt="SANZIQ" /></a>
+        <a className="sza-login-logo" href="/" aria-label="Return to Trimlark home"><img src="/images/logo.png" width="445" height="160" alt="Trimlark" /></a>
         <div className="sza-login-heading"><p className="sza-kicker">Private workspace</p><h1 id="admin-login-title">Welcome back.</h1><p className="sza-login-copy">Sign in to review requests, inquiries and workspace access.</p></div>
         <form onSubmit={(event) => void login(event)} className="sza-login-form">
           <label><span>Username</span><input value={username} onChange={(event) => setUsername(event.target.value)} autoComplete="username" placeholder="Enter your username" aria-invalid={Boolean(loginError)} aria-describedby={loginError ? 'admin-login-error' : undefined} autoFocus required /></label>
@@ -528,7 +528,7 @@ export function AdminPanel() {
     <main className={`sza-shell sza-dashboard-shell${isSidebarCollapsed ? ' sza-sidebar-collapsed' : ''}`}>
       <aside className="sza-sidebar">
         <div className="sza-sidebar-head">
-          <a className="sza-wordmark" href="/" aria-label="Return to SANZIQ home"><img src="/images/logo.png" width="445" height="160" alt="SANZIQ" /><span className="sza-wordmark-compact" aria-hidden="true">S</span></a>
+          <a className="sza-wordmark" href="/" aria-label="Return to Trimlark home"><img src="/images/logo.png" width="445" height="160" alt="Trimlark" /><span className="sza-wordmark-compact" aria-hidden="true">T</span></a>
           <button type="button" className="sza-sidebar-toggle" onClick={() => setIsSidebarCollapsed((value) => !value)} aria-label={isSidebarCollapsed ? 'Open sidebar' : 'Close sidebar'} aria-expanded={!isSidebarCollapsed} title={isSidebarCollapsed ? 'Open sidebar' : 'Close sidebar'}>{isSidebarCollapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}</button>
         </div>
         <div className="sza-sidebar-divider" aria-hidden="true" />
@@ -544,7 +544,7 @@ export function AdminPanel() {
 
       <section className="sza-content" id={contentId}>
         {activeTab === 'requests' && <>
-          <header className="sza-header"><div><p className="sza-kicker">Creator intelligence</p><h1>Creator requests.</h1><p>Review every request, find a creator quickly and keep its progress up to date.</p></div><button type="button" className="sza-refresh" onClick={() => void loadLeads()} disabled={isLoadingLeads}><RefreshCw size={16} className={isLoadingLeads ? 'sza-spin' : ''} />Refresh</button></header>
+          <header className="sza-header"><div><p className="sza-kicker">Clip desk</p><h1>Creator requests.</h1><p>Review every request, find a creator quickly and keep its progress up to date.</p></div><button type="button" className="sza-refresh" onClick={() => void loadLeads()} disabled={isLoadingLeads}><RefreshCw size={16} className={isLoadingLeads ? 'sza-spin' : ''} />Refresh</button></header>
           {leadsError && <div className="sza-data-error" role="alert"><div><strong>Creator requests need attention.</strong><span>{leadsError}</span></div><button type="button" onClick={() => void loadLeads()} disabled={isLoadingLeads}><RefreshCw size={15} className={isLoadingLeads ? 'sza-spin' : ''} />Retry</button></div>}
           <div className="sza-status-filters" role="group" aria-label="Filter creator requests by status">
             <button type="button" className={`sza-status-filter sza-status-filter--all${requestStatusFilter === 'all' ? ' is-active' : ''}`} aria-pressed={requestStatusFilter === 'all'} onClick={() => setRequestStatusFilter('all')}><span className="sza-status-filter-dot" aria-hidden="true" />All <strong>({leads.length})</strong></button>
@@ -553,7 +553,7 @@ export function AdminPanel() {
           <div className="sza-stat-grid sza-stat-grid--three"><article><span>Total requests</span><strong>{leads.length}</strong><small>All creator submissions</small></article><article><span>Currently moving</span><strong>{activeLeadCount}</strong><small>Contacted, active or in progress</small></article><article><span>Converted</span><strong>{convertedLeadCount}</strong><small>Converted or completed</small></article></div>
           <SearchBar value={searchQueries.requests} onChange={(value) => updateSearch('requests', value)} placeholder="Search creator, platform, email, phone or status…" resultLabel={`${filteredLeads.length} of ${leads.length} requests`} />
           <section className="sza-leads-card" aria-labelledby="requests-heading">
-            <div className="sza-leads-title"><div><p className="sza-kicker">Pipeline</p><h2 id="requests-heading">Profile analysis requests</h2></div><span>{leads.length} total</span></div>
+            <div className="sza-leads-title"><div><p className="sza-kicker">Pipeline</p><h2 id="requests-heading">Clip plan requests</h2></div><span>{leads.length} total</span></div>
             {isLoadingLeads ? <p className="sza-empty">Refreshing requests…</p> : filteredLeads.length === 0 ? <div className="sza-empty"><Inbox size={25} /><h3>{leads.length ? 'No matching requests' : 'No creator requests yet'}</h3><p>{leads.length ? 'Try a different search term.' : 'Completed hero forms will appear here.'}</p></div> : <div className="sza-table-wrap"><table className="sza-requests-table"><thead><tr><th>Creator</th><th>Platform</th><th>Contact</th><th>Status</th><th>Submitted</th></tr></thead><tbody>{filteredLeads.map((lead) => <tr key={lead.id}><td><strong>@{lead.username}</strong><a href={profileUrlFor(lead.platform, lead.username)} target="_blank" rel="noreferrer">View profile <ChevronRight size={13} /></a></td><td><span className="sza-platform">{lead.platform}</span></td><td><a href={`mailto:${lead.email}`}><Mail size={14} />{lead.email}</a><a href={`tel:${lead.phone}`}><Phone size={14} />{lead.phone}</a></td><td><StatusDropdown lead={lead} disabled={updatingLeadId === lead.id} onChange={(status) => void changeLeadStatus(lead, status)} /></td><td>{formatDate(lead.createdAt)}</td></tr>)}</tbody></table></div>}
           </section>
         </>}

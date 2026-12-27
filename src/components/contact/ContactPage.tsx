@@ -1,10 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowLeft, LoaderCircle, Mail, MessageCircle, Send } from 'lucide-react';
-import { LandingFooter } from '../sanziq/footer/LandingFooter';
+import { LandingFooter } from '../landing/footer/LandingFooter';
 import './ContactPage.css';
 
-const SUPPORT_EMAIL = 'support@sanziq.com';
-const WHATSAPP_NUMBER = '46708636563';
+const SUPPORT_EMAIL = 'hello@trimlark.example';
+const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
 
 interface ContactPageProps {
   onOpenLogin?: () => void;
@@ -52,8 +52,8 @@ export function ContactPage({ onOpenLogin }: ContactPageProps) {
   return (
     <div className="sz-contact-page">
       <header className="sz-contact-header">
-        <a className="sz-contact-logo" href="/" aria-label="SANZIQ home">
-          <img src="/images/logo.png" width="445" height="160" alt="SANZIQ" />
+        <a className="sz-contact-logo" href="/" aria-label="Trimlark home">
+          <img src="/images/logo.png" width="445" height="160" alt="Trimlark" />
         </a>
         <a className="sz-contact-back" href="/">
           <ArrowLeft size={17} aria-hidden="true" />
@@ -66,7 +66,7 @@ export function ContactPage({ onOpenLogin }: ContactPageProps) {
           <p className="sz-contact-eyebrow">Support</p>
           <h1>How can we help?</h1>
           <p>
-            Tell us what you need and we’ll help you find the right next step for your profile, project, or account.
+            Tell us what you need and we’ll help you find the right next step for your footage, edits, or account.
           </p>
         </section>
 
@@ -88,7 +88,7 @@ export function ContactPage({ onOpenLogin }: ContactPageProps) {
               <span className="sz-contact-option__icon"><MessageCircle aria-hidden="true" /></span>
               <span>
                 <strong>WhatsApp</strong>
-                <small>Chat with the SANZIQ team</small>
+                <small>Chat with the Trimlark team</small>
               </span>
             </a>
           </section>

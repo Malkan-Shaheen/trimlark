@@ -365,7 +365,7 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
     <>
       <section ref={heroRef} className="szb-hero" id="hero-section" aria-labelledby="szb-title">
       <header className="szb-header">
-        <a className="szb-logo" href="#hero-section" aria-label="SANZIQ home"><img src="/images/logo.png" width="445" height="160" alt="SANZIQ" /></a>
+        <a className="szb-logo" href="#hero-section" aria-label="Trimlark home"><img src="/images/logo.png" width="445" height="160" alt="Trimlark" /></a>
         <div className="szb-actions">
           <button className="szb-login" type="button" onClick={onOpenLogin}>Get started <ArrowRight size={18} aria-hidden="true" /></button>
         </div>
@@ -374,9 +374,9 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
       <div className="szb-layout">
         <div className="szb-copy">
           <div>
-            <h1 id="szb-title" aria-label="Turn your audience into digital product">
-              <span className="szb-title-desktop" aria-hidden="true">Turn your audience into<br /><em>digital</em> product</span>
-              <span className="szb-title-mobile" aria-hidden="true">Turn your audience<br />into<br /><em>digital</em> product</span>
+            <h1 id="szb-title" aria-label="Turn one video into weeks of clips">
+              <span className="szb-title-desktop" aria-hidden="true">Turn one video into<br /><em>weeks</em> of clips</span>
+              <span className="szb-title-mobile" aria-hidden="true">Turn one video<br />into<br /><em>weeks</em> of clips</span>
             </h1>
             <Hero onAnalyze={onAnalyze} />
           </div>
@@ -414,12 +414,12 @@ export function BlueprintHero({ onOpenLogin, onAnalyze }: BlueprintHeroProps) {
           <div className="szb-hand-screen-clip">
             <canvas ref={handCanvasRef} className="szb-hand-screen-canvas" />
           </div>
-          <img ref={handImageRef} src="/images/hand1.png" width="411" height="607" alt="" decoding="async" />
+          <img ref={handImageRef} src="/images/phone.png" width="411" height="607" alt="" decoding="async" />
         </div>
       </div>
       <video ref={handVideoRef} className="szb-hand-screen-source" autoPlay loop muted playsInline preload="auto" aria-hidden="true">
-        <source src="/images/hand-sanziq.mov" type="video/mp4" />
-        <source src="/images/hand-sanziq.mov" type="video/quicktime" />
+        <source src="/images/phone-reel.mp4" type="video/mp4" />
+
       </video>
     </>
   );

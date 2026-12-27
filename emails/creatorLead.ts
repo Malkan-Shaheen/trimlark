@@ -22,7 +22,7 @@ const profileUrlFor = (platform: string, username: string) => {
   return urls[platform] ?? null;
 };
 
-/** Email-client-safe SANZIQ admin notification for a new creator request. */
+/** Email-client-safe Trimlark admin notification for a new creator request. */
 export function creatorLeadEmail({ username, platform, email, phone }: CreatorLeadEmailProps) {
   const profileUrl = profileUrlFor(platform, username);
   const safeUsername = escapeHtml(username);
@@ -46,37 +46,37 @@ export function creatorLeadEmail({ username, platform, email, phone }: CreatorLe
       }
     </style>
   </head>
-  <body style="margin:0;padding:0;background:#f7fcfc;color:#102325;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
-    <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">A new SANZIQ creator profile request is ready for review.</div>
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#f7fcfc" style="background:#f7fcfc;">
+  <body style="margin:0;padding:0;background:#fefaf5;color:#2a0d13;font-family:'Bricolage Grotesque','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">A new Trimlark clip plan request is ready for review.</div>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#fefaf5" style="background:#fefaf5;">
       <tr><td class="email-shell" align="center" style="padding:36px 16px;">
-        <table class="email-card" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" style="max-width:620px;overflow:hidden;border:1px solid #d7e1df;border-radius:24px;background:#ffffff;box-shadow:0 20px 55px rgba(16,35,37,.12);">
-          <tr><td class="email-pad" bgcolor="#102325" style="padding:31px 38px 35px;background:#102325;color:#ffffff;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
+        <table class="email-card" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" style="max-width:620px;overflow:hidden;border:1px solid #f6e1c2;border-radius:24px;background:#ffffff;box-shadow:0 20px 55px rgba(42,13,19,.12);">
+          <tr><td class="email-pad" bgcolor="#2a0d13" style="padding:31px 38px 35px;background:#2a0d13;color:#ffffff;font-family:'Bricolage Grotesque','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
               <tr>
-                <td width="45%" style="color:#ffffff;font-size:26px;font-weight:700;letter-spacing:-0.8px;line-height:1;white-space:nowrap;">SANZIQ</td>
-                <td width="55%" align="right"><span style="display:inline-block;padding:7px 11px;border:1px solid #dceaf3;border-radius:999px;background:#dceaf3;color:#102325;font-size:9px;font-weight:700;letter-spacing:1.1px;line-height:1;text-transform:uppercase;white-space:nowrap;">New request</span></td>
+                <td width="45%" style="color:#ffffff;font-size:26px;font-weight:700;letter-spacing:-0.8px;line-height:1;white-space:nowrap;">Trimlark</td>
+                <td width="55%" align="right"><span style="display:inline-block;padding:7px 11px;border:1px solid #ffe0ad;border-radius:999px;background:#ffe0ad;color:#2a0d13;font-size:9px;font-weight:700;letter-spacing:1.1px;line-height:1;text-transform:uppercase;white-space:nowrap;">New request</span></td>
               </tr>
             </table>
-            <h1 class="email-title" style="max-width:500px;margin:35px 0 0;color:#ffffff;font-size:38px;font-weight:600;letter-spacing:-0.96px;line-height:1.16;">A creator is ready<br />for <span style="color:#dceaf3;">profile analysis.</span></h1>
+            <h1 class="email-title" style="max-width:500px;margin:35px 0 0;color:#ffffff;font-size:38px;font-weight:600;letter-spacing:-0.96px;line-height:1.16;">A creator is ready<br />for <span style="color:#ffe0ad;">a clip plan.</span></h1>
           </td></tr>
-          <tr><td class="email-pad" style="padding:34px 38px 18px;font-family:'Sharp Sans','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
-            <p style="margin:0;color:#102325;font-size:11px;font-weight:700;letter-spacing:1.4px;line-height:1.3;text-transform:uppercase;">Creator intelligence</p>
-            <p style="margin:13px 0 0;color:#52616a;font-size:15px;font-weight:400;line-height:1.7;">A creator completed the landing-page form. Their profile and contact details are ready for your team below.</p>
+          <tr><td class="email-pad" style="padding:34px 38px 18px;font-family:'Bricolage Grotesque','Avenir Next',Avenir,'Century Gothic',Futura,Arial,sans-serif;">
+            <p style="margin:0;color:#2a0d13;font-size:11px;font-weight:700;letter-spacing:1.4px;line-height:1.3;text-transform:uppercase;">Clip desk</p>
+            <p style="margin:13px 0 0;color:#785044;font-size:15px;font-weight:400;line-height:1.7;">A creator completed the landing-page form. Their profile and contact details are ready for your team below.</p>
           </td></tr>
           <tr><td class="email-pad" style="padding:14px 38px 30px;">
-            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#f7f9f8" style="overflow:hidden;border:1px solid #d7e1df;border-radius:16px;background:#f7f9f8;">
-              <tr><td colspan="2" style="padding:14px 18px;border-bottom:1px solid #d7e1df;background:#dceaf3;color:#102325;font-size:10px;font-weight:700;letter-spacing:1.2px;line-height:1.3;text-transform:uppercase;">Request details</td></tr>
-              <tr><td style="padding:16px 18px 8px;color:#6b7b82;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;">Profile</td><td class="detail-value" align="right" style="padding:16px 18px 8px;color:#102325;font-size:15px;font-weight:600;">@${safeUsername}</td></tr>
-              <tr><td style="padding:8px 18px;color:#6b7b82;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;">Platform</td><td class="detail-value" align="right" style="padding:8px 18px;color:#102325;font-size:14px;font-weight:500;">${safePlatform}</td></tr>
-              <tr><td style="padding:8px 18px;color:#6b7b82;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;">Email</td><td class="detail-value" align="right" style="padding:8px 18px;font-size:14px;font-weight:500;"><a href="mailto:${safeEmail}" style="color:#102325;text-decoration:none;">${safeEmail}</a></td></tr>
-              <tr><td style="padding:8px 18px 17px;color:#6b7b82;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;">Phone</td><td class="detail-value" align="right" style="padding:8px 18px 17px;font-size:14px;font-weight:500;"><a href="tel:${safePhone}" style="color:#102325;text-decoration:none;">${safePhone}</a></td></tr>
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#f7f9f8" style="overflow:hidden;border:1px solid #f6e1c2;border-radius:16px;background:#f7f9f8;">
+              <tr><td colspan="2" style="padding:14px 18px;border-bottom:1px solid #f6e1c2;background:#ffe0ad;color:#2a0d13;font-size:10px;font-weight:700;letter-spacing:1.2px;line-height:1.3;text-transform:uppercase;">Request details</td></tr>
+              <tr><td style="padding:16px 18px 8px;color:#986555;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;">Profile</td><td class="detail-value" align="right" style="padding:16px 18px 8px;color:#2a0d13;font-size:15px;font-weight:600;">@${safeUsername}</td></tr>
+              <tr><td style="padding:8px 18px;color:#986555;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;">Platform</td><td class="detail-value" align="right" style="padding:8px 18px;color:#2a0d13;font-size:14px;font-weight:500;">${safePlatform}</td></tr>
+              <tr><td style="padding:8px 18px;color:#986555;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;">Email</td><td class="detail-value" align="right" style="padding:8px 18px;font-size:14px;font-weight:500;"><a href="mailto:${safeEmail}" style="color:#2a0d13;text-decoration:none;">${safeEmail}</a></td></tr>
+              <tr><td style="padding:8px 18px 17px;color:#986555;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;">Phone</td><td class="detail-value" align="right" style="padding:8px 18px 17px;font-size:14px;font-weight:500;"><a href="tel:${safePhone}" style="color:#2a0d13;text-decoration:none;">${safePhone}</a></td></tr>
             </table>
           </td></tr>
           <tr><td class="email-pad" style="padding:0 38px 38px;">
-            ${profileUrl ? `<a href="${profileUrl}" style="display:inline-block;padding:13px 20px;border:1px solid #102325;border-radius:999px;background:#102325;color:#ffffff;font-size:12px;font-weight:600;line-height:1.3;text-decoration:none;">View ${safePlatform} profile &nbsp;&rarr;</a>` : '<span style="color:#6b7b82;font-size:12px;line-height:1.5;">Use the creator handle above to view their profile.</span>'}
+            ${profileUrl ? `<a href="${profileUrl}" style="display:inline-block;padding:13px 20px;border:1px solid #2a0d13;border-radius:999px;background:#2a0d13;color:#ffffff;font-size:12px;font-weight:600;line-height:1.3;text-decoration:none;">View ${safePlatform} profile &nbsp;&rarr;</a>` : '<span style="color:#986555;font-size:12px;line-height:1.5;">Use the creator handle above to view their profile.</span>'}
           </td></tr>
-          <tr><td class="email-pad" bgcolor="#f7f9f8" style="padding:19px 38px;border-top:1px solid #d7e1df;background:#f7f9f8;color:#697a7d;font-size:11px;font-weight:400;line-height:1.5;">SANZIQ &nbsp;&middot;&nbsp; Turn your audience into digital products.</td></tr>
+          <tr><td class="email-pad" bgcolor="#f7f9f8" style="padding:19px 38px;border-top:1px solid #f6e1c2;background:#f7f9f8;color:#936253;font-size:11px;font-weight:400;line-height:1.5;">Trimlark &nbsp;&middot;&nbsp; One long video. Weeks of clips.</td></tr>
         </table>
       </td></tr>
     </table>

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { BlueprintHero } from './hero/BlueprintHero';
-import { LandingSections } from './components/sanziq/LandingSections';
+import { LandingSections } from './components/landing/LandingSections';
 import { LoginModal } from './components/LoginModal';
 import { WhatsAppCta } from './components/WhatsAppCta';
 import type { LegalPageKind } from './components/legal/LegalPage';
@@ -22,7 +22,7 @@ const simulateProfileAnalysis = (_username: string, _platform: Platform) => new 
 });
 
 function RouteLoadingFallback() {
-  return <main className="grid min-h-screen place-items-center bg-white text-sm text-[#58707f]" aria-live="polite">Loading...</main>;
+  return <main className="grid min-h-screen place-items-center bg-white text-sm text-[#8a5548]" aria-live="polite">Loading...</main>;
 }
 
 export default function App() {
@@ -71,7 +71,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#192428] antialiased selection:bg-[#2a414e] selection:text-white">
+    <div className="min-h-screen bg-white text-[#2d1418] antialiased selection:bg-[#b23a1e] selection:text-white">
       <main>
         <BlueprintHero onOpenLogin={openLogin} onAnalyze={simulateProfileAnalysis} />
         <LandingSections onOpenLogin={openLogin} />

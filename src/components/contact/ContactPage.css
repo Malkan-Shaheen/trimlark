@@ -1,8 +1,8 @@
 .sz-contact-page {
   min-height: 100vh;
   background: #fff;
-  color: #19282f;
-  font-family: 'Sharp Sans', system-ui, sans-serif;
+  color: #32161b;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
@@ -14,7 +14,7 @@
   justify-content: space-between;
   min-height: 86px;
   padding: 0 clamp(24px, 5vw, 80px);
-  border-bottom: 1px solid #e8ecee;
+  border-bottom: 1px solid #faeedc;
   background: #fff;
 }
 
@@ -33,15 +33,15 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #526771;
+  color: #7d5346;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   transition: color .2s ease, transform .2s ease;
 }
 
-.sz-contact-back:hover { color: #17262d; transform: translateX(-3px); }
-.sz-contact-back:focus-visible { outline: 2px solid #2a414e; outline-offset: 5px; }
+.sz-contact-back:hover { color: #2f1519; transform: translateX(-3px); }
+.sz-contact-back:focus-visible { outline: 2px solid #b23a1e; outline-offset: 5px; }
 
 .sz-contact-main {
   width: min(100% - 48px, 1120px);
@@ -56,7 +56,7 @@
 
 .sz-contact-eyebrow {
   margin: 0 0 18px;
-  color: #5d717d;
+  color: #8c5d4e;
   font-size: 11px;
   font-weight: 650;
   letter-spacing: .15em;
@@ -66,7 +66,7 @@
 
 .sz-contact-intro h1 {
   margin: 0;
-  color: #17262d;
+  color: #2f1519;
   font-size: 3rem;
   font-weight: 600;
   letter-spacing: -.96px;
@@ -76,7 +76,7 @@
 .sz-contact-intro > p:last-child {
   max-width: 680px;
   margin: 19px 0 0;
-  color: #637580;
+  color: #916152;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.8;
@@ -99,20 +99,20 @@
   align-items: center;
   gap: 16px;
   padding: 20px;
-  border: 1px solid #e4e9eb;
+  border: 1px solid #f9ebd6;
   border-radius: 18px;
-  color: #1b2a33;
+  color: #32141a;
   text-decoration: none;
   transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
 }
 
 .sz-contact-option:hover {
-  border-color: #d9c7d2;
-  box-shadow: 0 14px 34px rgba(42, 65, 78, .09);
+  border-color: #f8c3a8;
+  box-shadow: 0 14px 34px rgba(178, 58, 30, .09);
   transform: translateY(-2px);
 }
 
-.sz-contact-option:focus-visible { outline: 2px solid #2a414e; outline-offset: 3px; }
+.sz-contact-option:focus-visible { outline: 2px solid #b23a1e; outline-offset: 3px; }
 
 .sz-contact-option__icon {
   display: grid;
@@ -121,27 +121,27 @@
   height: 44px;
   place-items: center;
   border-radius: 50%;
-  background: #f3deeb;
-  color: #263d49;
+  background: #ffc46b;
+  color: #4d2229;
 }
 
 .sz-contact-option__icon svg { width: 20px; height: 20px; }
 .sz-contact-option strong { display: block; font-size: 14px; font-weight: 600; }
-.sz-contact-option small { display: block; margin-top: 4px; color: #6e7e87; font-size: 12px; line-height: 1.45; }
+.sz-contact-option small { display: block; margin-top: 4px; color: #9d6858; font-size: 12px; line-height: 1.45; }
 
 .sz-contact-form {
   display: grid;
   gap: 20px;
   padding: clamp(25px, 4vw, 42px);
-  border: 1px solid #e4e9eb;
+  border: 1px solid #f9ebd6;
   border-radius: 26px;
-  background: #fbfcfc;
-  box-shadow: 0 24px 60px rgba(38, 61, 73, .08);
+  background: #fefcf9;
+  box-shadow: 0 24px 60px rgba(77, 34, 41, .08);
 }
 
 .sz-contact-form__heading { margin-bottom: 4px; }
-.sz-contact-form__heading p { margin: 0; color: #1b2a33; font-size: 1.75rem; font-weight: 600; letter-spacing: -.56px; line-height: 1.16; }
-.sz-contact-form__heading span { display: block; margin-top: 7px; color: #71818a; font-size: 12px; line-height: 1.5; }
+.sz-contact-form__heading p { margin: 0; color: #32141a; font-size: 1.75rem; font-weight: 600; letter-spacing: -.56px; line-height: 1.16; }
+.sz-contact-form__heading span { display: block; margin-top: 7px; color: #a16b5a; font-size: 12px; line-height: 1.5; }
 
 .sz-contact-form__row {
   display: grid;
@@ -150,15 +150,15 @@
 }
 
 .sz-contact-form label { display: grid; gap: 9px; }
-.sz-contact-form label > span { color: #344b57; font-size: 12px; font-weight: 600; }
+.sz-contact-form label > span { color: #602b34; font-size: 12px; font-weight: 600; }
 
 .sz-contact-form input,
 .sz-contact-form textarea {
   width: 100%;
-  border: 1px solid #dce3e6;
+  border: 1px solid #f8e5cb;
   border-radius: 13px;
   background: #fff;
-  color: #1b2a33;
+  color: #32141a;
   font-size: 14px;
   outline: none;
   transition: border-color .2s ease, box-shadow .2s ease;
@@ -167,12 +167,12 @@
 .sz-contact-form input { min-height: 52px; padding: 0 16px; }
 .sz-contact-form textarea { min-height: 142px; padding: 15px 16px; line-height: 1.55; resize: vertical; }
 .sz-contact-form input::placeholder,
-.sz-contact-form textarea::placeholder { color: #98a5ab; }
+.sz-contact-form textarea::placeholder { color: #c29b81; }
 
 .sz-contact-form input:focus,
 .sz-contact-form textarea:focus {
-  border-color: #8298a3;
-  box-shadow: 0 0 0 3px rgba(243, 222, 235, .75);
+  border-color: #b18274;
+  box-shadow: 0 0 0 3px rgba(255, 196, 107, .75);
 }
 
 .sz-contact-form button {
@@ -182,9 +182,9 @@
   gap: 10px;
   min-height: 54px;
   margin-top: 2px;
-  border: 1px solid #2a414e;
+  border: 1px solid #b23a1e;
   border-radius: 999px;
-  background: #2a414e;
+  background: #b23a1e;
   color: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -194,12 +194,12 @@
 }
 
 .sz-contact-form button:hover {
-  background: #1c323e;
-  box-shadow: 0 12px 28px rgba(42, 65, 78, .2);
+  background: #3e1c22;
+  box-shadow: 0 12px 28px rgba(178, 58, 30, .2);
   transform: translateY(-2px);
 }
 
-.sz-contact-form button:focus-visible { outline: 3px solid #f3deeb; outline-offset: 3px; }
+.sz-contact-form button:focus-visible { outline: 3px solid #ffc46b; outline-offset: 3px; }
 
 .sz-contact-form button:disabled {
   cursor: wait;
@@ -216,7 +216,7 @@
 .sz-contact-form__status {
   margin: -4px 0 0;
   padding: 12px 15px;
-  border: 1px solid #eadde5;
+  border: 1px solid #fbdccc;
   border-radius: 12px;
   font-size: 12px;
   font-weight: 500;
@@ -224,8 +224,8 @@
 }
 
 .sz-contact-form__status--success {
-  background: #f8f1f6;
-  color: #102325;
+  background: #fdf2ec;
+  color: #2a0d13;
 }
 
 .sz-contact-form__status--error {

@@ -20,10 +20,10 @@ async function startLocalServer() {
     localApp.use(vite.middlewares);
   }
 
-  localApp.listen(port, '0.0.0.0', () => console.log(`SANZIQ is running on port ${port}`));
+  localApp.listen(port, '0.0.0.0', () => console.log(`Trimlark is running on port ${port}`));
 }
 
 startLocalServer().catch((error) => {
-  console.error('SANZIQ could not start:', error);
+  console.error('Trimlark could not start:', error);
   process.exitCode = 1;
 });

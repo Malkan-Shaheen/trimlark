@@ -1,9 +1,9 @@
 import './WhatsAppCta.css';
 
-const WHATSAPP_MESSAGE = 'Hi SANZIQ, I would like to learn more about turning my audience into a digital product.';
+const WHATSAPP_MESSAGE = 'Hi Trimlark, I would like to learn more about turning my long videos into clips.';
 
 export function WhatsAppCta() {
-  const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER ?? '46708636563').replace(/\D/g, '');
+  const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
   const message = encodeURIComponent(WHATSAPP_MESSAGE);
   const whatsappUrl = whatsappNumber
     ? `https://wa.me/${whatsappNumber}?text=${message}`
@@ -15,7 +15,7 @@ export function WhatsAppCta() {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with SANZIQ on WhatsApp"
+      aria-label="Chat with Trimlark on WhatsApp"
     >
       <span className="sz-whatsapp-cta__icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" focusable="false">

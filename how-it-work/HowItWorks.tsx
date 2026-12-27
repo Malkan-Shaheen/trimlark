@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import ui from "./Sanziq.module.css";
+import ui from "./Section.module.css";
 import styles from "./HowItWorks.module.css";
 
 export type StepNumber = 1 | 2 | 3 | 4;
@@ -12,10 +12,10 @@ export interface HowItWorksProps {
 }
 
 const steps = [
-  { number: 1, image: "/images/img1.jpeg", title: "We study your audience", description: "We analyse your content, expertise, audience and existing market opportunities." },
-  { number: 2, image: "/images/img5.jpg", title: "You receive tailored concepts", description: "We present digital product ideas designed specifically for your followers." },
-  { number: 3, image: "/images/img3.jpeg", title: "We build everything", description: "SANZIQ handles the content, design, storefront and launch materials." },
-  { number: 4, image: "/images/img4.jpeg", title: "You approve and launch", description: "Nothing goes live without your approval. We publish and you start earning directly." },
+  { number: 1, image: "/images/step-1.jpg", title: "You send one video", description: "A podcast, a tutorial, a stream or a vlog. Share the link and we take it from there." },
+  { number: 2, image: "/images/step-2.jpg", title: "We find the moments", description: "Our editors mark the stories, jokes and tips that work without the full episode." },
+  { number: 3, image: "/images/step-3.jpg", title: "We cut and caption", description: "Trimlark handles the framing, pacing, captions and covers for each platform." },
+  { number: 4, image: "/images/step-4.jpg", title: "You approve and post", description: "Nothing goes live without your approval. Post the clips yourself or let us schedule them." },
 ] as const;
 
 export function HowItWorks({ id = "how-it-works", className = "", onStepAction }: HowItWorksProps) {
@@ -57,7 +57,7 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
           <path d="M 174 627 C 365 540, 710 790, 976 730" />
         </svg>
 
-        <ol className={styles.steps} data-hiw-steps aria-label="The four SANZIQ steps">
+        <ol className={styles.steps} data-hiw-steps aria-label="The four Trimlark steps">
           {steps.map((step) => (
             <li
               className={`${styles.step} ${styles[`step${step.number}`]} ${(hoveredStep ?? activeStep) === step.number ? styles.stepSpeechActive : ""}`}
@@ -80,7 +80,7 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
               {step.number === 2 && (
                 <>
                   <div className={styles.miniCards} aria-hidden="true">
-                    <span className={`${styles.miniCard} ${styles.miniLogoCard}`}><img src="/images/asos.svg" alt="" /></span>
+                    <span className={`${styles.miniCard} ${styles.miniLogoCard}`}><img src="/images/instagram.svg" alt="" /></span>
                   </div>
                   <div className={`${styles.miniCards} ${styles.miniCardsReverse}`} aria-hidden="true">
                     <span className={`${styles.miniCard} ${styles.miniLogoCard}`}><img src="/images/tiktok.svg" alt="" /></span>
@@ -90,10 +90,10 @@ export function HowItWorks({ id = "how-it-works", className = "", onStepAction }
               {step.number === 3 && (
                 <>
                   <div className={styles.miniCards} aria-hidden="true">
-                    <span className={`${styles.miniCard} ${styles.miniLogoCard}`}><img src="/images/adidas.svg" alt="" /></span>
+                    <span className={`${styles.miniCard} ${styles.miniLogoCard}`}><img src="/images/youtube.svg" alt="" /></span>
                   </div>
                   <div className={`${styles.miniCards} ${styles.miniCardsReverse}`} aria-hidden="true">
-                    <span className={`${styles.miniCard} ${styles.miniLogoCard}`}><img src="/images/dyson.svg" alt="" /></span>
+                    <span className={`${styles.miniCard} ${styles.miniLogoCard}`}><img src="/images/snap.svg" alt="" /></span>
                   </div>
                 </>
               )}

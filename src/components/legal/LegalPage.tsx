@@ -1,5 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
-import { LandingFooter } from '../sanziq/footer/LandingFooter';
+import { LandingFooter } from '../landing/footer/LandingFooter';
 import './LegalPage.css';
 
 export type LegalPageKind = 'privacy' | 'terms' | 'refund-policy';
@@ -20,7 +20,7 @@ const LEGAL_CONTENT: Record<LegalPageKind, LegalPageContent> = {
   privacy: {
     eyebrow: 'Your information',
     title: 'Privacy Policy',
-    intro: 'This page explains what information SANZIQ may collect and how it may be handled when you use our website or request a profile analysis.',
+    intro: 'This page explains what information Trimlark may collect and how it may be handled when you use our website or request a clip plan.',
     sections: [
       {
         heading: 'Information we collect',
@@ -32,7 +32,7 @@ const LEGAL_CONTENT: Record<LegalPageKind, LegalPageContent> = {
       {
         heading: 'How we use information',
         paragraphs: [
-          'We use submitted information to respond to requests, prepare tailored product ideas, provide support, and improve our services. We do not sell personal information.',
+          'We use submitted information to respond to requests, prepare clip plans, provide support, and improve our services. We do not sell personal information.',
         ],
       },
       {
@@ -44,15 +44,15 @@ const LEGAL_CONTENT: Record<LegalPageKind, LegalPageContent> = {
       {
         heading: 'Your choices',
         paragraphs: [
-          'You may ask to access, correct, or delete your personal information by contacting support@sanziq.com. We will respond in accordance with applicable requirements.',
+          'You may ask to access, correct, or delete your personal information by contacting hello@trimlark.example. We will respond in accordance with applicable requirements.',
         ],
       },
     ],
   },
   terms: {
-    eyebrow: 'Using SANZIQ',
+    eyebrow: 'Using Trimlark',
     title: 'Terms of Service',
-    intro: 'These terms provide a simple overview of the rules that apply when you visit SANZIQ or use our services.',
+    intro: 'These terms provide a simple overview of the rules that apply when you visit Trimlark or use our services.',
     sections: [
       {
         heading: 'Acceptance of terms',
@@ -63,7 +63,7 @@ const LEGAL_CONTENT: Record<LegalPageKind, LegalPageContent> = {
       {
         heading: 'Our services',
         paragraphs: [
-          'SANZIQ helps creators explore and develop digital product ideas. Any examples, estimates, recommendations, or projected outcomes are illustrative and are not guarantees of results.',
+          'Trimlark edits long videos into short clips for creators. Any examples, estimates, recommendations, or projected outcomes are illustrative and are not guarantees of results.',
         ],
       },
       {
@@ -75,13 +75,13 @@ const LEGAL_CONTENT: Record<LegalPageKind, LegalPageContent> = {
       {
         heading: 'Intellectual property',
         paragraphs: [
-          'SANZIQ retains ownership of its website, branding, and original materials. Ownership and usage rights for any paid deliverables will be described in the relevant proposal or agreement.',
+          'Trimlark retains ownership of its website, branding, and original materials. Ownership and usage rights for any paid deliverables will be described in the relevant proposal or agreement.',
         ],
       },
       {
         heading: 'Changes and contact',
         paragraphs: [
-          'We may update these terms as the service evolves. Questions about these terms can be sent to support@sanziq.com.',
+          'We may update these terms as the service evolves. Questions about these terms can be sent to hello@trimlark.example.',
         ],
       },
     ],
@@ -89,7 +89,7 @@ const LEGAL_CONTENT: Record<LegalPageKind, LegalPageContent> = {
   'refund-policy': {
     eyebrow: 'Purchases and cancellations',
     title: 'Refund Policy',
-    intro: 'This page outlines the general approach to cancellations and refunds for SANZIQ services and digital deliverables.',
+    intro: 'This page outlines the general approach to cancellations and refunds for Trimlark editing services.',
     sections: [
       {
         heading: 'Before work begins',
@@ -100,13 +100,13 @@ const LEGAL_CONTENT: Record<LegalPageKind, LegalPageContent> = {
       {
         heading: 'Work in progress',
         paragraphs: [
-          'Once work has begun, any refund will take into account the work already completed and costs already incurred. Custom strategy, research, and digital work that has been delivered may be non-refundable.',
+          'Once work has begun, any refund will take into account the work already completed and costs already incurred. Editing, captioning, and design work that has been delivered may be non-refundable.',
         ],
       },
       {
         heading: 'How to request a refund',
         paragraphs: [
-          'Email support@sanziq.com with your name, purchase details, and reason for the request. Eligible refunds will be returned to the original payment method within a reasonable processing period.',
+          'Email hello@trimlark.example with your name, purchase details, and reason for the request. Eligible refunds will be returned to the original payment method within a reasonable processing period.',
         ],
       },
       {
@@ -134,8 +134,8 @@ export function LegalPage({ kind, onOpenLogin }: LegalPageProps) {
   return (
     <div className="sz-legal-page">
       <header className="sz-legal-header">
-        <a className="sz-legal-logo" href="/" aria-label="SANZIQ home">
-          <img src="/images/logo.png" width="445" height="160" alt="SANZIQ" />
+        <a className="sz-legal-logo" href="/" aria-label="Trimlark home">
+          <img src="/images/logo.png" width="445" height="160" alt="Trimlark" />
         </a>
         <a className="sz-legal-back" href="/">
           <ArrowLeft size={17} aria-hidden="true" />

@@ -37,8 +37,8 @@ const COUNTRY_CODES = [
 ] as const;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const BLOCKED_LEAD_EMAILS_KEY = 'sanziq-blocked-lead-emails';
-const LEGACY_ACTIVE_LEAD_EMAILS_KEY = 'sanziq-active-lead-emails';
+const BLOCKED_LEAD_EMAILS_KEY = 'trimlark-blocked-lead-emails';
+const LEGACY_ACTIVE_LEAD_EMAILS_KEY = 'trimlark-active-lead-emails';
 
 const readBlockedLeadEmails = () => {
   try {
@@ -162,8 +162,8 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
 
   useEffect(() => {
     const handleOpenProfileForm = () => openProfileForm();
-    window.addEventListener('sanziq:open-profile-form', handleOpenProfileForm);
-    return () => window.removeEventListener('sanziq:open-profile-form', handleOpenProfileForm);
+    window.addEventListener('trimlark:open-profile-form', handleOpenProfileForm);
+    return () => window.removeEventListener('trimlark:open-profile-form', handleOpenProfileForm);
   }, []);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -187,7 +187,7 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
       await onAnalyze(cleanUsername, selectedPlatform);
       setStep('contact');
     } catch {
-      setInputError('We could not start the analysis. Please try again.');
+      setInputError('We could not start your clip plan. Please try again.');
     } finally {
       submitLock.current = false;
       setIsSubmitting(false);
@@ -218,7 +218,7 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
     setIsSendingResults(true);
     try {
       const endpoint = '/api/creator-lead';
-      console.info('[SANZIQ lead] Submitting creator request', { endpoint, platform: selectedPlatform });
+      console.info('[Trimlark lead] Submitting creator request', { endpoint, platform: selectedPlatform });
       const result = await fetch('/api/creator-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -233,7 +233,7 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
       let body: { error?: string } | null = null;
       try { body = rawBody ? JSON.parse(rawBody) as { error?: string } : null; }
       catch { /* The response was not JSON; its preview is logged below. */ }
-      console.info('[SANZIQ lead] API response', {
+      console.info('[Trimlark lead] API response', {
         endpoint,
         status: result.status,
         statusText: result.statusText,
@@ -244,7 +244,7 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
       rememberBlockedLeadEmail(normalizedEmail);
       setIsSuccessModalOpen(true);
     } catch (error) {
-      console.error('[SANZIQ lead] Submission failed', error);
+      console.error('[Trimlark lead] Submission failed', error);
       showContactError(error instanceof Error ? error.message : 'We could not send your details. Please try again.');
     } finally {
       setIsSendingResults(false);
@@ -365,16 +365,16 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
   );
 
   return (
-    <section id="creator-form-section" className={`szh-hero szh-hero--embedded${isDiscoveryMode ? ' szh-hero--form-mode' : ''}${step === 'contact' ? ' szh-hero--contact-step' : ''}`} aria-label="Creator profile analysis form">
+    <section id="creator-form-section" className={`szh-hero szh-hero--embedded${isDiscoveryMode ? ' szh-hero--form-mode' : ''}${step === 'contact' ? ' szh-hero--contact-step' : ''}`} aria-label="Clip plan request form">
       <div className="szh-inner">
         <div className="szh-layout">
           <div className="szh-content">
             <p className="szh-description">
-              SANZIQ studies your expertise, content and audience, then develops a digital product your followers will genuinely want. You approve everything. We handle the rest.
+              Trimlark watches your long videos, finds the moments worth sharing, and cuts them into captioned clips for every platform. You approve each one. We handle the edit.
             </p>
 
             <button type="button" className="szh-discover" onClick={openProfileForm}>
-              <span>Discover My Product</span>
+              <span>Get My Clip Plan</span>
               <ArrowRight size={18} aria-hidden="true" />
             </button>
 
@@ -424,8 +424,8 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
                     />
                   </div>
                   <button type="submit" className="szh-submit szh-submit--pill" disabled={busy || !username.trim()} aria-busy={busy}>
-                    <span className="szh-submit-label--desktop">{busy ? 'Analyzing profile...' : 'Analyze My Profile'}</span>
-                    <span className="szh-submit-label--mobile">{busy ? 'Analyzing...' : 'Analyze'}</span>
+                    <span className="szh-submit-label--desktop">{busy ? 'Finding your channel...' : 'Plan My Clips'}</span>
+                    <span className="szh-submit-label--mobile">{busy ? 'Finding...' : 'Plan'}</span>
                     <span className="szh-submit-pill" aria-hidden="true">
                       {busy ? (
                         <LoaderCircle size={16} className="szh-spinner" />
@@ -511,7 +511,7 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
                       </span>
                     </button>
                   </div>
-                  <p className="szh-contact-note">Enter your phone and email, and we’ll send your tailored product ideas directly to you.</p>
+                  <p className="szh-contact-note">Enter your phone and email, and we’ll send your clip plan directly to you.</p>
                 </form>
               </div>
             )}
@@ -546,8 +546,8 @@ export const Hero = ({ onAnalyze }: HeroProps) => {
               <div className="szh-success-seal"><Check size={32} strokeWidth={2.6} /></div>
             </div>
             <span className="szh-success-eyebrow">Request received</span>
-            <h2 id="szh-success-title">Thank you! We’re reviewing your profile.</h2>
-            <p id="szh-success-description">Our team will review your content, audience and market opportunities. We’ll contact you with tailored digital product concepts as soon as they’re ready.</p>
+            <h2 id="szh-success-title">Thank you! We’re watching your videos.</h2>
+            <p id="szh-success-description">Our editors will go through your recent uploads and mark the moments worth clipping. We’ll contact you with a clip plan as soon as it’s ready.</p>
             <button type="button" className="szh-success-done" onClick={closeSuccessModal} autoFocus>
               <span>Awesome, got it</span>
               <ArrowRight size={17} aria-hidden="true" />

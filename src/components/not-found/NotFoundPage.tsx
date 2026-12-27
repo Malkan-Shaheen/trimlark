@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { LandingFooter } from '../sanziq/footer/LandingFooter';
+import { LandingFooter } from '../landing/footer/LandingFooter';
 import './NotFoundPage.css';
 
 interface NotFoundPageProps {
@@ -10,8 +10,8 @@ export function NotFoundPage({ onOpenLogin }: NotFoundPageProps) {
   return (
     <div className="sz-not-found-page">
       <header className="sz-not-found-header">
-        <a className="sz-not-found-logo" href="/" aria-label="SANZIQ home">
-          <img src="/images/logo.png" width="445" height="160" alt="SANZIQ" />
+        <a className="sz-not-found-logo" href="/" aria-label="Trimlark home">
+          <img src="/images/logo.png" width="445" height="160" alt="Trimlark" />
         </a>
         <a className="sz-not-found-back" href="/">
           <ArrowLeft size={17} aria-hidden="true" />
@@ -35,7 +35,7 @@ export function NotFoundPage({ onOpenLogin }: NotFoundPageProps) {
           <p className="sz-not-found-eyebrow">Page not found</p>
           <h1 id="not-found-title">This page took a different turn.</h1>
           <p className="sz-not-found-copy">
-            The page you're looking for may have moved or no longer exists. Let's get you back to SANZIQ.
+            The page you're looking for may have moved or no longer exists. Let's get you back to Trimlark.
           </p>
           <div className="sz-not-found-actions">
             <a className="sz-not-found-primary" href="/">

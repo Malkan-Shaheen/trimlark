@@ -1,9 +1,0 @@
-.szl-final-cta { position: relative; height: 155vh; margin-top: -2px; background: #1b2a33; color: #1c2a33; }
-.szl-final-cta-panel { position: sticky; top: 0; display: grid; place-items: center; height: 100svh; margin-inline: auto; overflow: hidden; background: #fbf7f1; will-change: width, transform, border-radius; }
-.szl-final-cta-inner { position: relative; width: min(100% - 48px, 710px); margin-inline: auto; text-align: center; }
-.szl-final-cta h2 { max-width: 680px; margin: 0 auto; font-family: var(--szl-serif); font-size: clamp(42px, 5.2vw, 68px); font-weight: 700; letter-spacing: -.06em; line-height: 1.02; }
-.szl-final-cta-inner > p:not(.szl-eyebrow) { max-width: 510px; margin: 20px auto 0; color: #5c6d70; font-size: 15px; line-height: 1.75; }
-.szl-final-cta-button { min-height: 54px; margin-top: 31px; padding: 15px 24px; background: #2a414e; border-color: #2a414e; font-size: 13px; box-shadow: 0 9px 19px rgba(42, 65, 78, .18); }
-.szl-final-cta-button:hover { background: #1c323e; border-color: #1c323e; }
-@media (max-width: 650px) { .szl-final-cta { height: 135vh; }.szl-final-cta-inner { width: calc(100% - 40px); }.szl-final-cta h2 { font-size: clamp(39px, 11vw, 56px); }.szl-final-cta-inner > p:not(.szl-eyebrow) { font-size: 14px; }.szl-final-cta-button { width: 100%; } }
-@media (prefers-reduced-motion: reduce) { .szl-final-cta { height: 100svh; }.szl-final-cta-panel { width: 92% !important; transform: translateY(-4vh) !important; border-bottom-left-radius: 28px !important; border-bottom-right-radius: 28px !important; } }

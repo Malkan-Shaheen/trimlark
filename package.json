@@ -1,8 +1,8 @@
 {
-  "name": "sanziq",
+  "name": "trimlark",
   "private": true,
   "version": "0.0.0",
-  "description": "SANZIQ creator-product discovery experience, built with React, TypeScript, Vite, and Tailwind CSS.",
+  "description": "Trimlark video clipping studio concept site, built with React, TypeScript, Vite, and Tailwind CSS.",
   "type": "module",
   "scripts": {
     "dev": "tsx local-server.ts",

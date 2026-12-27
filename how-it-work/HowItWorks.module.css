@@ -4,25 +4,25 @@
 
 .phone { position: absolute; z-index: 3; bottom: clamp(-95px, -8vh, -38px); left: 50%; width: min(430px, 48vw); transform: translateX(-50%); transform-origin: 50% 100%; will-change: transform; }
 .phone > img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
-.phoneScreen { position: absolute; z-index: 2; top: 11.4%; left: 17%; width: 49%; height: 71.6%; overflow: hidden; border-radius: clamp(22px, 3vw, 36px); background: #dbe9f2; box-shadow: inset 0 0 0 1px rgba(255,255,255,.13); }.phoneScreen::before { position: absolute; z-index: 4; top: clamp(7px, 1.15vw, 12px); left: 50%; width: clamp(38px, 6.5vw, 62px); height: clamp(10px, 1.5vw, 14px); border-radius: 999px; content: ""; background: #101619; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); transform: translateX(-50%); }
+.phoneScreen { position: absolute; z-index: 2; top: 11.4%; left: 17%; width: 49%; height: 71.6%; overflow: hidden; border-radius: clamp(22px, 3vw, 36px); background: #f9ead4; box-shadow: inset 0 0 0 1px rgba(255,255,255,.13); }.phoneScreen::before { position: absolute; z-index: 4; top: clamp(7px, 1.15vw, 12px); left: 50%; width: clamp(38px, 6.5vw, 62px); height: clamp(10px, 1.5vw, 14px); border-radius: 999px; content: ""; background: #1c0d0f; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); transform: translateX(-50%); }
 .phoneScreenImage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: center; }
 [data-hiw-screen-two] { opacity: 0; visibility: hidden; }
 
 .stepLines { position: absolute; z-index: 2; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; opacity: .68; pointer-events: none; }
-.stepLines path { fill: none; stroke: #2a414e; stroke-width: 2; stroke-dasharray: 2 11; stroke-linecap: round; opacity: .68; }
+.stepLines path { fill: none; stroke: #b23a1e; stroke-width: 2; stroke-dasharray: 2 11; stroke-linecap: round; opacity: .68; }
 .steps { position: absolute; z-index: 4; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 0; list-style: none; pointer-events: none; }
 .step { position: absolute; width: clamp(148px, 14.5vw, 202px); aspect-ratio: 1; overflow: visible; opacity: 1; pointer-events: auto; transform: none; }
-.stepSurface { position: absolute; inset: 0; overflow: visible; border: 1px solid #e5ddd1; border-radius: 16px; background: #fffdf8; box-shadow: 0 15px 30px rgba(29, 42, 39, .1); translate: calc(var(--hiw-pointer-x) * var(--card-pointer-x, 1) * 70px) calc(var(--hiw-pointer-y) * var(--card-pointer-y, 1) * 70px); transition: translate .7s cubic-bezier(.16, 1, .3, 1); will-change: translate, transform; animation: hiw-card-float var(--card-float-duration, 15s) linear infinite var(--card-float-delay, 0s); }
+.stepSurface { position: absolute; inset: 0; overflow: visible; border: 1px solid #e5ddd1; border-radius: 16px; background: #fffdf8; box-shadow: 0 15px 30px rgba(49, 22, 27, .1); translate: calc(var(--hiw-pointer-x) * var(--card-pointer-x, 1) * 70px) calc(var(--hiw-pointer-y) * var(--card-pointer-y, 1) * 70px); transition: translate .7s cubic-bezier(.16, 1, .3, 1); will-change: translate, transform; animation: hiw-card-float var(--card-float-duration, 15s) linear infinite var(--card-float-delay, 0s); }
 .stepImage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 round 15px); transition: transform .55s cubic-bezier(.22, .8, .2, 1), filter .45s ease; }
-.stepNumber { position: absolute; z-index: 2; top: 10px; left: 10px; padding: 5px 7px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(255,253,248,.88); color: #2a414e; font-size: 9px; font-weight: 800; letter-spacing: .14em; line-height: 1; }
-.stepContent { position: absolute; z-index: 1; display: flex; box-sizing: border-box; width: calc(100% + 14px); flex-direction: column; padding: 10px 11px; border: 1px solid rgba(229, 221, 209, .9); border-radius: 12px; background: rgba(255, 253, 248, .96); box-shadow: 0 9px 18px rgba(22, 32, 36, .18); opacity: 0; transition: opacity .28s ease, transform .42s cubic-bezier(.22, .8, .2, 1); }
+.stepNumber { position: absolute; z-index: 2; top: 10px; left: 10px; padding: 5px 7px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(255,253,248,.88); color: #b23a1e; font-size: 9px; font-weight: 800; letter-spacing: .14em; line-height: 1; }
+.stepContent { position: absolute; z-index: 1; display: flex; box-sizing: border-box; width: calc(100% + 14px); flex-direction: column; padding: 10px 11px; border: 1px solid rgba(229, 221, 209, .9); border-radius: 12px; background: rgba(255, 253, 248, .96); box-shadow: 0 9px 18px rgba(40, 18, 22, .18); opacity: 0; transition: opacity .28s ease, transform .42s cubic-bezier(.22, .8, .2, 1); }
 .stepContent::after { position: absolute; bottom: -6px; left: 18px; width: 12px; height: 12px; border-right: 1px solid rgba(229, 221, 209, .9); border-bottom: 1px solid rgba(229, 221, 209, .9); background: rgba(255, 253, 248, .96); content: ''; transform: rotate(45deg); }
 .step:hover .stepImage, .step:focus-within .stepImage { filter: saturate(.84); transform: scale(1.08); }
 .step:hover .stepContent, .step:focus-within .stepContent { opacity: 1; transform: translateY(0); }
 .stepSpeechActive .stepContent { opacity: 1; transform: translateY(0) scale(1); }
-.step h3 { position: relative; z-index: 1; margin: 0; color: #1b2a33; font-family: var(--sq-serif); font-size: clamp(15px, 1.15vw, 18px); font-weight: 400; letter-spacing: -.045em; line-height: 1.04; }
-.step p { position: relative; z-index: 1; margin: 5px 0 0; color: #5e6d71; font-size: 9px; line-height: 1.38; }
-.step button { position: relative; z-index: 1; margin-top: 8px; padding: 0; border: 0; background: none; color: #2a414e; font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; text-align: left; }
+.step h3 { position: relative; z-index: 1; margin: 0; color: #32141a; font-family: var(--sq-serif); font-size: clamp(15px, 1.15vw, 18px); font-weight: 400; letter-spacing: -.045em; line-height: 1.04; }
+.step p { position: relative; z-index: 1; margin: 5px 0 0; color: #84584b; font-size: 9px; line-height: 1.38; }
+.step button { position: relative; z-index: 1; margin-top: 8px; padding: 0; border: 0; background: none; color: #b23a1e; font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; text-align: left; }
 .step1 { --card-pointer-x: .62; --card-pointer-y: .58; --card-float-duration: 15s; --card-float-delay: -2s; }
 .step2 { --card-pointer-x: 1.02; --card-pointer-y: .86; --card-float-duration: 17s; --card-float-delay: -7s; }
 .step3 { --card-pointer-x: .78; --card-pointer-y: .72; --card-float-duration: 16s; --card-float-delay: -10s; }
@@ -44,20 +44,20 @@
 .miniCardsReverse { right: calc(100% + 13px); left: auto; }
 .step2 .miniCards:not(.miniCardsReverse) { right: calc(100% + 10px); left: auto; }
 .step2 .miniCardsReverse { right: auto; left: calc(100% + 10px); }
-.miniCard { display: grid; width: 58px; height: 58px; overflow: hidden; border: 1px solid rgba(229, 221, 209, .95); border-radius: 10px; box-shadow: 0 12px 22px rgba(29, 42, 39, .13); }
-.miniTextCard { place-items: center; background: #e9e5ff; color: #1b2a33; font-size: 7px; font-weight: 800; letter-spacing: .06em; }
-.miniLogoCard { place-items: center; padding: 9px; background: #eef1ff; }
+.miniCard { display: grid; width: 58px; height: 58px; overflow: hidden; border: 1px solid rgba(229, 221, 209, .95); border-radius: 10px; box-shadow: 0 12px 22px rgba(49, 22, 27, .13); }
+.miniTextCard { place-items: center; background: #fcf4e8; color: #32141a; font-size: 7px; font-weight: 800; letter-spacing: .06em; }
+.miniLogoCard { place-items: center; padding: 9px; background: #fdf8f0; }
 .miniLogoCard img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .miniAccentCard { place-items: center; background: #f3dfaa; color: #846317; font-size: 7px; font-weight: 800; letter-spacing: .06em; }
 .miniImageCard img { width: 100%; height: 100%; object-fit: cover; }
 .step2 .miniCards:not(.miniCardsReverse) { top: 42%; animation: hiw-mini-orbit 13s linear infinite -3s; }
 .step2 .miniCardsReverse { top: 46%; animation: hiw-mini-orbit 15s linear infinite -8s reverse; }
-.step2 .miniCards:not(.miniCardsReverse) .miniLogoCard { background: #e7e3ff; }
+.step2 .miniCards:not(.miniCardsReverse) .miniLogoCard { background: #fcf3e6; }
 .step2 .miniCardsReverse .miniLogoCard { background: #f9e1bd; }
 .step3 .miniCards:not(.miniCardsReverse) { top: 43%; animation: hiw-mini-orbit 16s linear infinite -10s reverse; }
 .step3 .miniCardsReverse { top: 54%; animation: hiw-mini-orbit 14s linear infinite -5s; }
 .step3 .miniCards:not(.miniCardsReverse) .miniLogoCard { background: #dcefe6; }
-.step3 .miniCardsReverse .miniLogoCard { background: #f6dce5; }
+.step3 .miniCardsReverse .miniLogoCard { background: #fce3d6; }
 @keyframes hiw-mini-orbit {
   0%, 100% { transform: translateY(-50%) translate(0, -12px) rotate(-1.5deg); }
   25% { transform: translateY(-50%) translate(16px, 0) rotate(1.5deg); }
@@ -141,7 +141,7 @@
     border: 1px solid rgba(229, 221, 209, .9);
     border-radius: 10px;
     background: rgba(255, 253, 248, .96);
-    box-shadow: 0 8px 16px rgba(22, 32, 36, .15);
+    box-shadow: 0 8px 16px rgba(40, 18, 22, .15);
     opacity: 0;
     transform: translateY(8px) scale(.94);
     transform-origin: center top;

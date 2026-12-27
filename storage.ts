@@ -60,8 +60,8 @@ const leadsFile = path.join(dataDirectory, 'creator-leads.json');
 const inquiriesFile = path.join(dataDirectory, 'support-inquiries.json');
 const adminUsersFile = path.join(dataDirectory, 'admin-users.json');
 const isVercelRuntime = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
-const creatorLeadSubject = 'New SANZIQ profile request';
-const supportInquirySubject = 'New SANZIQ contact form entry';
+const creatorLeadSubject = 'New Trimlark clip plan request';
+const supportInquirySubject = 'New Trimlark contact form entry';
 
 export const canManageAdminUsers = () => !isVercelRuntime;
 

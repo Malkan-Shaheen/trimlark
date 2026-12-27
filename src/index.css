@@ -1,51 +1,10 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: 'Beltard Signature';
-  src: url('../beltard-signature-font/Beltard-Demo-BF6aadfebe4fe8e.otf') format('opentype');
+  font-family: 'Bricolage Grotesque';
+  src: url('./fonts/bricolage-grotesque.woff2') format('woff2');
   font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-/* Local Sharp Sans family supplied with the project. */
-@font-face {
-  font-family: 'Sharp Sans';
-  src: url('../sharp-sans-font-family/SharpSans-Book-BF6465806ebd20e.otf') format('opentype');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sharp Sans';
-  src: url('../sharp-sans-font-family/SharpSans-Medium-BF6465806e7d4f6.otf') format('opentype');
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sharp Sans';
-  src: url('../sharp-sans-font-family/SharpSans-Semibold-BF6465806e69ce7.otf') format('opentype');
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sharp Sans';
-  src: url('../sharp-sans-font-family/SharpSans-Bold-BF6465806eb1a52.otf') format('opentype');
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sharp Sans';
-  src: url('../sharp-sans-font-family/SharpSans-Extrabold-BF6465806ea09d8.otf') format('opentype');
-  font-style: normal;
-  font-weight: 800;
+  font-weight: 200 800;
   font-display: swap;
 }
 
@@ -54,18 +13,18 @@
   --color-brand-gold-hover: #B38216;
   --color-brand-gold-light: #FBF5E9;
   --color-brand-gold-muted: rgba(196, 145, 27, 0.18);
-  --color-brand-plum: #270015;
-  --color-brand-plum-dark: #1A000E;
-  --color-brand-plum-light: #3D0524;
-  --color-brand-slate: #2A424E;
-  --color-brand-slate-dark: #1B2F38;
-  --color-brand-charcoal: #1C2A33;
+  --color-brand-plum: #1a0d0f;
+  --color-brand-plum-dark: #12080a;
+  --color-brand-plum-light: #2d1519;
+  --color-brand-slate: #53252d;
+  --color-brand-slate-dark: #391a1f;
+  --color-brand-charcoal: #32141a;
   --color-brand-cream: #FFFFFF;
   --color-brand-cream-warm: #F4EFE6;
-  --font-serif: 'Sharp Sans', system-ui, sans-serif;
-  --font-script: 'Sharp Sans', system-ui, sans-serif;
-  --font-sans: 'Sharp Sans', system-ui, sans-serif;
-  --font-display: 'Sharp Sans', system-ui, sans-serif;
+  --font-serif: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-script: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
 }
 
 body {
@@ -73,12 +32,12 @@ body {
   background-color: var(--color-brand-cream);
   color: var(--color-brand-charcoal);
   overflow-x: hidden;
-  scrollbar-color: #f3deeb rgba(0, 0, 0, .8);
+  scrollbar-color: #ffc46b rgba(0, 0, 0, .8);
 }
 
 ::selection {
   color: #fff;
-  background: #2a414e;
+  background: #b23a1e;
 }
 
 /* One type system for the entire application, including section-specific UI. */
@@ -101,10 +60,10 @@ body {
 ::-webkit-scrollbar-thumb {
   border: 1px solid rgba(0, 0, 0, .5);
   border-radius: 4px;
-  background: #f3deeb;
+  background: #ffc46b;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #fff1fa;
+  background: #ffd799;
 }
 
 /* Support for prefers-reduced-motion */
